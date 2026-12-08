@@ -1,0 +1,147 @@
+{
+  "winner_key": "strat_ordinal_unweighted",
+  "label": "Ordinal (Frank & Hall, LGBM)",
+  "model_type": "OrdinalDiabetesClassifier",
+  "strategy": "ordinal",
+  "multipliers": [
+    1.0,
+    14.46357249630498,
+    2.5256633522082104
+  ],
+  "params": {
+    "backbone": "LGBMClassifier",
+    "backbone_params": {
+      "num_leaves": 84,
+      "max_depth": 7,
+      "learning_rate": 0.02424211924350167,
+      "min_child_samples": 36,
+      "subsample": 0.6094928980388308,
+      "colsample_bytree": 0.8682008237779497,
+      "reg_alpha": 4.046371288347628,
+      "reg_lambda": 4.479988669811894,
+      "n_estimators": 300
+    },
+    "class_weight_gt0": null,
+    "class_weight_gt1": null
+  },
+  "train_shape": [
+    202944,
+    21
+  ],
+  "test_shape": [
+    50736,
+    21
+  ],
+  "train_fit_time_sec": 3.174,
+  "nested_cv_metrics": {
+    "macro_f1": 0.4671819687313761,
+    "recall_0": 0.8666136334390099,
+    "recall_1": 0.06855600539811066,
+    "recall_2": 0.5105562824910704,
+    "precision_0": 0.9113041124875444,
+    "precision_1": 0.04279696714406066,
+    "precision_2": 0.4193023728616654,
+    "f1_0": 0.8883971937398812,
+    "f1_1": 0.05269709543568465,
+    "f1_2": 0.46045161701856224,
+    "balanced_accuracy": 0.48190864044273035,
+    "cohen_kappa_weighted": 0.38448695528463617,
+    "accuracy": 0.8024331835383159,
+    "roc_auc_ovr_macro": 0.7798089368061794,
+    "pr_auc_ovr_macro": 0.4761843954822705,
+    "pr_auc_1": 0.03362939859892893,
+    "macro_f1_std": 0.0026963236659948587,
+    "fit_time_sec": 13.876
+  },
+  "oof_metrics": {
+    "macro_f1": 0.46831421836364107,
+    "recall_0": 0.8685965302230905,
+    "recall_1": 0.06828609986504723,
+    "recall_2": 0.510662375782438,
+    "precision_0": 0.9108289631060815,
+    "precision_1": 0.04569261332851725,
+    "precision_2": 0.4201093913650646,
+    "f1_0": 0.8892115797447282,
+    "f1_1": 0.05475005410084397,
+    "f1_2": 0.46098102124535106,
+    "balanced_accuracy": 0.48251500195685854,
+    "cohen_kappa_weighted": 0.3843681651451458,
+    "accuracy": 0.804113450015768,
+    "roc_auc_ovr_macro": 0.7798089368061794,
+    "pr_auc_ovr_macro": 0.4761843954822705,
+    "pr_auc_1": 0.03362939859892893
+  },
+  "test_metrics": {
+    "macro_f1": 0.46829451116208176,
+    "recall_0": 0.8671065253503661,
+    "recall_1": 0.07235421166306695,
+    "recall_2": 0.5103975102560475,
+    "precision_0": 0.9111045553998575,
+    "precision_1": 0.048585931834662796,
+    "precision_2": 0.41566820276497696,
+    "f1_0": 0.8885612217986526,
+    "f1_1": 0.05813449023861171,
+    "f1_2": 0.4581878214489809,
+    "balanced_accuracy": 0.48328608242316023,
+    "cohen_kappa_weighted": 0.3818555989060072,
+    "accuracy": 0.8029012929675181,
+    "roc_auc_ovr_macro": 0.7796790297962636,
+    "pr_auc_ovr_macro": 0.4764566665504513,
+    "pr_auc_1": 0.03653968660460266
+  },
+  "test_default_argmax_metrics": {
+    "macro_f1": 0.39641038203695406,
+    "recall_0": 0.9794108701247046,
+    "recall_1": 0.0,
+    "recall_2": 0.17866742113453105,
+    "precision_0": 0.8629532664041725,
+    "precision_1": 0.0,
+    "precision_2": 0.5671306690615178,
+    "f1_0": 0.9175013698630137,
+    "f1_1": 0.0,
+    "f1_2": 0.27172977624784855,
+    "balanced_accuracy": 0.38602609708641183,
+    "cohen_kappa_weighted": 0.21979702850245475,
+    "accuracy": 0.8499684642068748,
+    "roc_auc_ovr_macro": 0.7796790297962636,
+    "pr_auc_ovr_macro": 0.4764566665504513,
+    "pr_auc_1": 0.03653968660460266
+  },
+  "cv_vs_test_macro_f1_delta": 0.001113,
+  "confusion_matrix_counts": [
+    [
+      37061,
+      921,
+      4759
+    ],
+    [
+      546,
+      67,
+      313
+    ],
+    [
+      3070,
+      391,
+      3608
+    ]
+  ],
+  "confusion_matrix_row_normalized": [
+    [
+      0.867107,
+      0.021548,
+      0.111345
+    ],
+    [
+      0.589633,
+      0.072354,
+      0.338013
+    ],
+    [
+      0.434291,
+      0.055312,
+      0.510398
+    ]
+  ],
+  "disclaimer": "This application is for educational and research purposes only and does not replace professional medical diagnosis.",
+  "evaluated_at": "2026-12-07T20:15:22+00:00"
+}

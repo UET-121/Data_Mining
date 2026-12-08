@@ -1,0 +1,92 @@
+{
+  "winner_key": "strat_ordinal_unweighted",
+  "label": "Ordinal (Frank & Hall, LGBM)",
+  "model_type": "OrdinalDiabetesClassifier",
+  "strategy": "ordinal",
+  "dataset_variant": "raw",
+  "use_class_weights": false,
+  "class_weights": null,
+  "params": {
+    "backbone": "LGBMClassifier",
+    "backbone_params": {
+      "num_leaves": 84,
+      "max_depth": 7,
+      "learning_rate": 0.02424211924350167,
+      "min_child_samples": 36,
+      "subsample": 0.6094928980388308,
+      "colsample_bytree": 0.8682008237779497,
+      "reg_alpha": 4.046371288347628,
+      "reg_lambda": 4.479988669811894,
+      "n_estimators": 300
+    },
+    "class_weight_gt0": null,
+    "class_weight_gt1": null
+  },
+  "multipliers": [
+    1.0,
+    14.46357249630498,
+    2.5256633522082104
+  ],
+  "oof_multipliers": [
+    1.0,
+    14.164795458183676,
+    2.510629418933277
+  ],
+  "nested_cv_metrics": {
+    "macro_f1": 0.4671819687313761,
+    "recall_0": 0.8666136334390099,
+    "recall_1": 0.06855600539811066,
+    "recall_2": 0.5105562824910704,
+    "precision_0": 0.9113041124875444,
+    "precision_1": 0.04279696714406066,
+    "precision_2": 0.4193023728616654,
+    "f1_0": 0.8883971937398812,
+    "f1_1": 0.05269709543568465,
+    "f1_2": 0.46045161701856224,
+    "balanced_accuracy": 0.48190864044273035,
+    "cohen_kappa_weighted": 0.38448695528463617,
+    "accuracy": 0.8024331835383159,
+    "roc_auc_ovr_macro": 0.7798089368061794,
+    "pr_auc_ovr_macro": 0.4761843954822705,
+    "pr_auc_1": 0.03362939859892893,
+    "macro_f1_std": 0.0026963236659948587,
+    "fit_time_sec": 13.876
+  },
+  "oof_metrics": {
+    "macro_f1": 0.46831421836364107,
+    "recall_0": 0.8685965302230905,
+    "recall_1": 0.06828609986504723,
+    "recall_2": 0.510662375782438,
+    "precision_0": 0.9108289631060815,
+    "precision_1": 0.04569261332851725,
+    "precision_2": 0.4201093913650646,
+    "f1_0": 0.8892115797447282,
+    "f1_1": 0.05475005410084397,
+    "f1_2": 0.46098102124535106,
+    "balanced_accuracy": 0.48251500195685854,
+    "cohen_kappa_weighted": 0.3843681651451458,
+    "accuracy": 0.804113450015768,
+    "roc_auc_ovr_macro": 0.7798089368061794,
+    "pr_auc_ovr_macro": 0.4761843954822705,
+    "pr_auc_1": 0.03362939859892893
+  },
+  "default_argmax_metrics": {
+    "macro_f1": 0.3983044699541263,
+    "recall_0": 0.978802306945403,
+    "recall_1": 0.0,
+    "recall_2": 0.18350602963539273,
+    "precision_0": 0.8633992559838607,
+    "precision_1": 0.0,
+    "precision_2": 0.568283868141496,
+    "f1_0": 0.917486121581797,
+    "f1_1": 0.0,
+    "f1_2": 0.2774272882805817,
+    "balanced_accuracy": 0.3874361121935986,
+    "cohen_kappa_weighted": 0.2241466672245065,
+    "accuracy": 0.850121215704825,
+    "roc_auc_ovr_macro": 0.7798089368061794,
+    "pr_auc_ovr_macro": 0.4761843954822705,
+    "pr_auc_1": 0.03362939859892893
+  },
+  "rationale": "Selected 'Ordinal (Frank & Hall, LGBM)' (strategy='ordinal', model_type='OrdinalDiabetesClassifier') based strictly on Stratified 5-Fold / Nested CV on train.parquet (n=202,944). It achieved the highest Nested-CV Macro-F1 = 0.4672 \u00b1 0.0027 (vs runner-up 'CatBoost Tuned (Optuna-Weighted)' at 0.4670), with ROC-AUC OvR Macro = 0.7798, PR-AUC (Class 1) = 0.0336, Balanced Accuracy = 0.4819, and minority recalls Recall_1=0.0686, Recall_2=0.5106 using nested-CV multipliers [1.0, 14.4636, 2.5257]."
+}
