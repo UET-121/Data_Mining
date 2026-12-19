@@ -1,0 +1,16 @@
+{
+  "source": "track_b1",
+  "title": "Track B1 - CDC BRFSS 2015 full raw",
+  "kaggle_slug": "cdc/behavioral-risk-factor-surveillance-system",
+  "files": {
+    "2015.csv": {
+      "size": 541280489,
+      "sha256": "a7d3380aca5aeae94186770983c3089fb6c4b2074aa112418112c11891d16420",
+      "n_cols": 330
+    },
+    "2015_formats.json": {
+      "size": 80516,
+      "sha256": "b180b17b06e31b94726c2a351bbd12a15ac64eb11112ee3b9d5b86e8e363c072"
+    }
+  }
+}
