@@ -1,0 +1,128 @@
+{
+  "winner_key": "flat_soft_voting_weighted",
+  "label": "SoftVoting (LGBM+XGB+CB, Optuna-Weighted)",
+  "model_type": "SoftVotingClassifier",
+  "strategy": "flat",
+  "dataset_variant": "raw",
+  "use_class_weights": true,
+  "class_weights": {
+    "lgbm": {
+      "0": 1.0,
+      "1": 13.864846779388106,
+      "2": 2.3165477004855397
+    },
+    "xgb": {
+      "0": 1.0,
+      "1": 10.887748514122823,
+      "2": 2.4708215873888184
+    },
+    "catboost": {
+      "0": 1.0,
+      "1": 5.090025079493055,
+      "2": 2.514990138115304
+    }
+  },
+  "params": {
+    "estimators": {
+      "lgbm": {
+        "num_leaves": 84,
+        "max_depth": 7,
+        "learning_rate": 0.02424211924350167,
+        "min_child_samples": 36,
+        "subsample": 0.6094928980388308,
+        "colsample_bytree": 0.8682008237779498,
+        "reg_alpha": 4.046371288347626,
+        "reg_lambda": 4.479988669811894,
+        "n_estimators": 300
+      },
+      "xgb": {
+        "max_depth": 5,
+        "learning_rate": 0.04369770533954138,
+        "min_child_weight": 5,
+        "subsample": 0.9521847473838619,
+        "colsample_bytree": 0.849918187950047,
+        "reg_alpha": 0.8184965141384467,
+        "reg_lambda": 0.00023425382758123108,
+        "n_estimators": 200
+      },
+      "catboost": {
+        "depth": 6,
+        "learning_rate": 0.04793819615223105,
+        "l2_leaf_reg": 5.243180891902851,
+        "iterations": 250
+      }
+    },
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "multipliers": [
+    1.0,
+    2.0345734143546297,
+    1.1156744001156156
+  ],
+  "oof_multipliers": [
+    1.0,
+    2.0379711487761503,
+    1.1229937176006475
+  ],
+  "nested_cv_metrics": {
+    "macro_f1": 0.4683274167357694,
+    "recall_0": 0.8583369403727144,
+    "recall_1": 0.0699055330634278,
+    "recall_2": 0.5337199844396506,
+    "precision_0": 0.9141840790440947,
+    "precision_1": 0.044440631434454356,
+    "precision_2": 0.4123722607792776,
+    "f1_0": 0.8853807167853264,
+    "f1_1": 0.054337564250498266,
+    "f1_2": 0.4652639691714836,
+    "balanced_accuracy": 0.48732081929193094,
+    "cohen_kappa_weighted": 0.38607786108030295,
+    "accuracy": 0.7987129454430779,
+    "roc_auc_ovr_macro": 0.7846547256951476,
+    "pr_auc_ovr_macro": 0.476093802819598,
+    "pr_auc_1": 0.03442803435967209,
+    "macro_f1_std": 0.004284899752075723,
+    "fit_time_sec": 148.225
+  },
+  "oof_metrics": {
+    "macro_f1": 0.4688964924835683,
+    "recall_0": 0.8575355927048116,
+    "recall_1": 0.0709851551956815,
+    "recall_2": 0.5369027831806769,
+    "precision_0": 0.9145441502136552,
+    "precision_1": 0.0458267990939188,
+    "precision_2": 0.41143631436314365,
+    "f1_0": 0.8851228767127423,
+    "f1_1": 0.05569673867005506,
+    "f1_2": 0.46586986206790737,
+    "balanced_accuracy": 0.48847451036039,
+    "cohen_kappa_weighted": 0.3862403506752712,
+    "accuracy": 0.7985010643330179,
+    "roc_auc_ovr_macro": 0.7846547256951476,
+    "pr_auc_ovr_macro": 0.476093802819598,
+    "pr_auc_1": 0.03442803435967209
+  },
+  "default_argmax_metrics": {
+    "macro_f1": 0.45517137008409136,
+    "recall_0": 0.8868052549689405,
+    "recall_1": 0.0016194331983805667,
+    "recall_2": 0.525515436573894,
+    "precision_0": 0.9056533894052711,
+    "precision_1": 0.08823529411764706,
+    "precision_2": 0.41892196662156067,
+    "f1_0": 0.8961302258501149,
+    "f1_1": 0.0031804929764113437,
+    "f1_2": 0.46620339142574785,
+    "balanced_accuracy": 0.4713133749137383,
+    "cohen_kappa_weighted": 0.37862486951034224,
+    "accuracy": 0.8203051087984863,
+    "roc_auc_ovr_macro": 0.7846547256951476,
+    "pr_auc_ovr_macro": 0.476093802819598,
+    "pr_auc_1": 0.03442803435967209
+  },
+  "rationale": "Selected 'SoftVoting (LGBM+XGB+CB, Optuna-Weighted)' (strategy='flat', model_type='SoftVotingClassifier') based strictly on Stratified 5-Fold / Nested CV on train.parquet (n=202,944). It achieved the highest Nested-CV Macro-F1 = 0.4683 \u00b1 0.0043 (vs runner-up 'Ordinal (Frank & Hall, LGBM)' at 0.4672), with ROC-AUC OvR Macro = 0.7847, PR-AUC (Class 1) = 0.0344, Balanced Accuracy = 0.4873, and minority recalls Recall_1=0.0699, Recall_2=0.5337 using nested-CV multipliers [1.0, 2.0346, 1.1157]."
+}

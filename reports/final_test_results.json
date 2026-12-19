@@ -1,0 +1,167 @@
+{
+  "winner_key": "flat_soft_voting_weighted",
+  "label": "SoftVoting (LGBM+XGB+CB, Optuna-Weighted)",
+  "model_type": "SoftVotingClassifier",
+  "strategy": "flat",
+  "multipliers": [
+    1.0,
+    2.0345734143546297,
+    1.1156744001156156
+  ],
+  "params": {
+    "estimators": {
+      "lgbm": {
+        "num_leaves": 84,
+        "max_depth": 7,
+        "learning_rate": 0.02424211924350167,
+        "min_child_samples": 36,
+        "subsample": 0.6094928980388308,
+        "colsample_bytree": 0.8682008237779498,
+        "reg_alpha": 4.046371288347626,
+        "reg_lambda": 4.479988669811894,
+        "n_estimators": 300
+      },
+      "xgb": {
+        "max_depth": 5,
+        "learning_rate": 0.04369770533954138,
+        "min_child_weight": 5,
+        "subsample": 0.9521847473838619,
+        "colsample_bytree": 0.849918187950047,
+        "reg_alpha": 0.8184965141384467,
+        "reg_lambda": 0.00023425382758123108,
+        "n_estimators": 200
+      },
+      "catboost": {
+        "depth": 6,
+        "learning_rate": 0.04793819615223105,
+        "l2_leaf_reg": 5.243180891902851,
+        "iterations": 250
+      }
+    },
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "train_shape": [
+    202944,
+    21
+  ],
+  "test_shape": [
+    50736,
+    21
+  ],
+  "train_fit_time_sec": 41.774,
+  "nested_cv_metrics": {
+    "macro_f1": 0.4683274167357694,
+    "recall_0": 0.8583369403727144,
+    "recall_1": 0.0699055330634278,
+    "recall_2": 0.5337199844396506,
+    "precision_0": 0.9141840790440947,
+    "precision_1": 0.044440631434454356,
+    "precision_2": 0.4123722607792776,
+    "f1_0": 0.8853807167853264,
+    "f1_1": 0.054337564250498266,
+    "f1_2": 0.4652639691714836,
+    "balanced_accuracy": 0.48732081929193094,
+    "cohen_kappa_weighted": 0.38607786108030295,
+    "accuracy": 0.7987129454430779,
+    "roc_auc_ovr_macro": 0.7846547256951476,
+    "pr_auc_ovr_macro": 0.476093802819598,
+    "pr_auc_1": 0.03442803435967209,
+    "macro_f1_std": 0.004284899752075723,
+    "fit_time_sec": 148.225
+  },
+  "oof_metrics": {
+    "macro_f1": 0.4688964924835683,
+    "recall_0": 0.8575355927048116,
+    "recall_1": 0.0709851551956815,
+    "recall_2": 0.5369027831806769,
+    "precision_0": 0.9145441502136552,
+    "precision_1": 0.0458267990939188,
+    "precision_2": 0.41143631436314365,
+    "f1_0": 0.8851228767127423,
+    "f1_1": 0.05569673867005506,
+    "f1_2": 0.46586986206790737,
+    "balanced_accuracy": 0.48847451036039,
+    "cohen_kappa_weighted": 0.3862403506752712,
+    "accuracy": 0.7985010643330179,
+    "roc_auc_ovr_macro": 0.7846547256951476,
+    "pr_auc_ovr_macro": 0.476093802819598,
+    "pr_auc_1": 0.03442803435967209
+  },
+  "test_metrics": {
+    "macro_f1": 0.4656078949731457,
+    "recall_0": 0.858332748414871,
+    "recall_1": 0.06695464362850972,
+    "recall_2": 0.52624133540812,
+    "precision_0": 0.913177677104595,
+    "precision_1": 0.043085476025017375,
+    "precision_2": 0.40776060506412365,
+    "f1_0": 0.8849062292709401,
+    "f1_1": 0.05243128964059197,
+    "f1_2": 0.45948616600790515,
+    "balanced_accuracy": 0.48384290915050016,
+    "cohen_kappa_weighted": 0.38047034111822975,
+    "accuracy": 0.7976190476190477,
+    "roc_auc_ovr_macro": 0.783994069297294,
+    "pr_auc_ovr_macro": 0.47508529248823156,
+    "pr_auc_1": 0.03559842029630805
+  },
+  "test_default_argmax_metrics": {
+    "macro_f1": 0.4525300402848718,
+    "recall_0": 0.8866895954703914,
+    "recall_1": 0.0,
+    "recall_2": 0.5198755128023765,
+    "precision_0": 0.9049620325708009,
+    "precision_1": 0.0,
+    "precision_2": 0.4154889768230639,
+    "f1_0": 0.8957326368782424,
+    "f1_1": 0.0,
+    "f1_2": 0.461857483976373,
+    "balanced_accuracy": 0.46885503609092266,
+    "cohen_kappa_weighted": 0.3743831488637205,
+    "accuracy": 0.8193984547461368,
+    "roc_auc_ovr_macro": 0.783994069297294,
+    "pr_auc_ovr_macro": 0.47508529248823156,
+    "pr_auc_1": 0.03559842029630805
+  },
+  "cv_vs_test_macro_f1_delta": -0.00272,
+  "confusion_matrix_counts": [
+    [
+      36686,
+      981,
+      5074
+    ],
+    [
+      535,
+      62,
+      329
+    ],
+    [
+      2953,
+      396,
+      3720
+    ]
+  ],
+  "confusion_matrix_row_normalized": [
+    [
+      0.858333,
+      0.022952,
+      0.118715
+    ],
+    [
+      0.577754,
+      0.066955,
+      0.355292
+    ],
+    [
+      0.417739,
+      0.056019,
+      0.526241
+    ]
+  ],
+  "disclaimer": "This application is for educational and research purposes only and does not replace professional medical diagnosis.",
+  "evaluated_at": "2026-12-08T23:39:59+00:00"
+}

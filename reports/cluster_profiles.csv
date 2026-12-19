@@ -1,0 +1,7 @@
+cluster_id,size,pct_total,mean_BMI,mean_Age,mean_GenHlth,mean_PhysHlth,mean_MentHlth,mean_Income,mean_Education,pct_HighBP,pct_HighChol,pct_HeartDiseaseorAttack,pct_Smoker,pct_PhysActivity,pct_DiffWalk,pct_Stroke,pct_Male,pct_no_diabetes,pct_prediabetes,pct_diabetes,pct_at_risk,risk_ratio_vs_train,cluster_name,risk_tier
+0,23897,11.78,38.55,7.23,2.9,2.07,1.76,6.37,5.01,59.58,47.09,8.25,42.94,66.78,19.22,2.94,46.7,73.0,2.8,24.2,27.0,1.71,Middle-Aged: Elevated BMI / Obesity & Cardiometabolic Burden,Very High Risk
+1,16130,7.95,29.85,9.35,3.94,26.51,2.97,4.77,4.67,65.05,57.69,25.17,58.84,51.2,63.76,11.93,41.33,67.28,2.72,29.99,32.72,2.08,Middle-Aged: Poor Physical Health & Mobility Limits & Elevated Heart Disease,Very High Risk
+2,47610,23.46,25.76,4.49,1.86,0.97,1.66,7.04,5.43,10.16,15.96,0.58,29.14,87.27,1.21,0.36,44.85,97.92,0.41,1.68,2.08,0.13,Younger Adults: Active & Low Cardiometabolic Risk & Higher-Income Healthy,Low Risk
+3,61852,30.48,26.28,9.8,2.04,1.06,0.75,7.14,5.6,44.55,49.36,7.97,43.01,86.76,6.07,2.76,48.19,88.8,1.6,9.6,11.2,0.71,Older Adults: Higher-Income Healthy,Moderate Risk
+4,14196,7.0,30.17,7.5,3.59,14.47,27.0,4.51,4.67,54.28,53.81,16.41,60.32,57.06,46.48,8.73,34.21,73.77,2.98,23.25,26.23,1.66,Middle-Aged: High Mental Distress & Poor Physical Health & Mobility Limits,Very High Risk
+5,39259,19.34,27.35,9.7,2.83,1.64,1.17,4.02,4.04,56.75,50.37,14.18,54.3,66.3,21.33,6.34,39.06,78.07,2.53,19.4,21.93,1.39,Older Adults: Lower Socioeconomic Status & Cardiometabolic Burden,Elevated Risk

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="GlucoLens">
+  <rect x="4" y="4" width="32" height="32" rx="9" fill="#0F766E"/>
+  <circle cx="20" cy="20" r="8.5" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+  <path d="M20 14.5c-2.2 2.8-3.4 4.7-3.4 6.2a3.4 3.4 0 0 0 6.8 0c0-1.5-1.2-3.4-3.4-6.2z" fill="#7DE3EE"/>
+  <path d="M26.5 26.5l4.2 4.2" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

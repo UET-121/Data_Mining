@@ -1,0 +1,25 @@
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#0F766E"
+backgroundColor = "#F5F7F9"
+secondaryBackgroundColor = "#EEF3F5"
+textColor = "#0F172A"
+linkColor = "#0F766E"
+borderColor = "#D9E2EA"
+showWidgetBorder = true
+baseRadius = "0.625rem"
+buttonRadius = "0.625rem"
+font = "Inter, 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif"
+headingFont = "Inter, 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif"
+headingFontWeights = [700, 650, 600, 600, 600, 600]
+greenColor = "#15803D"
+orangeColor = "#B45309"
+redColor = "#B42318"
+blueColor = "#0E7490"

@@ -1,0 +1,249 @@
+# Three-Class Diabetes Prediction Using BRFSS 2015 Dataset
+
+End-to-end data mining pipeline (Weeks 1–5) investigating three-class diabetes prediction (`0 = No Diabetes`, `1 = Prediabetes`, `2 = Diabetes`), severe class imbalance, three-class decomposition architectures, unsupervised health-profile clustering, association rule discovery, SHAP explainability, fairness auditing, and an interactive Streamlit demonstration app on the CDC BRFSS 2015 dataset (`253,680` respondents × `22` columns).
+
+> **Medical Disclaimer:** This application is for educational and research purposes only and does not replace professional medical diagnosis.
+
+---
+
+## Project Structure
+
+```text
+Data_Mining/
+├── .streamlit/
+│   └── config.toml                   # Healthcare teal theme & top-nav configuration
+├── app/
+│   ├── assets/                       # GlucoLens SVG logo & page icon
+│   ├── ui/                           # Modular design system (theme, content, state, components, charts, views)
+│   └── streamlit_app.py              # GlucoLens multi-page Streamlit entrypoint
+├── data/
+│   ├── raw/                          # Raw CSV (excluded from git)
+│   └── processed/                    # Stratified 80/20 splits & row indices (excluded from git)
+├── docs/
+│   ├── PLAN.md                       # Master 5-member project specification (v1)
+│   ├── v2_pipeline_guide.md          # V2 guide: multi-source preprocessing, analysis process & models
+│   ├── research_notes.md             # Literature review & preprocessing governance
+│   └── technical_notes_unsupervised_app.md
+├── PLAN_v2.md                        # Authoritative V2 Revision 2 specification
+├── scripts/                          # Reproducible CLI scripts (download_<source>.py, refit_v2_local.py)
+├── models/                           # Serialized joblib artifacts (excluded from git)
+│   ├── cluster_model.joblib
+│   └── final_model_bundle.joblib
+├── notebooks/
+│   ├── 01_eda.ipynb                  # EDA, duplicate impact, Chi2/ANOVA/Kruskal-Wallis tests
+│   ├── 02_preprocessing.ipynb        # Split verification, feature engineering, MI/Chi2/RFE
+│   ├── 03_baseline.ipynb             # 8 baselines, dedup comparison, 10 imbalance strategies
+│   ├── 04_clustering.ipynb           # K-Means, K-Prototypes, Ward Agglomerative, PCA 2D
+│   ├── 05_association.ipynb          # Discretization, FP-Growth vs Apriori (Classes 1 & 2)
+│   ├── 06_advanced_models.ipynb      # Ensembles, GBDTs, Optuna, Flat/Hier/Ordinal/OvR, thresholds
+│   └── 07_explainability.ipynb       # Single final test eval, SHAP, error & fairness analysis
+├── reports/
+│   ├── figures/                      # Saved plots for EDA, modeling, clustering, rules, SHAP
+│   ├── experiments.csv               # Unified experiment registry (82 CV rows + 1 final test row)
+│   └── *.csv / *.json                # Statistical tests, feature rankings, profiles, fairness, error
+├── src/data_mining/
+│   ├── config.py                     # Paths, seed (42), feature schemas, disclaimer
+│   ├── data.py                       # Kaggle download, validation, leakage-free stratified splits
+│   ├── features.py                   # BMI clipping [12, 70], domain features, ColumnTransformer
+│   ├── imbalance.py                  # Leak-free imblearn pipelines & SampleWeightClassifier
+│   ├── models.py                     # Model factories, SoftVotingClassifier, Optuna HPO
+│   ├── hierarchical.py               # ThresholdAdjusted, Hierarchical, Ordinal, OvR classifiers
+│   ├── evaluate.py                   # Metrics, Stratified 5-Fold CV, nested threshold tuning
+│   ├── clustering.py                 # Unsupervised clustering & HealthProfileClusterer
+│   ├── rules.py                      # Boolean discretization & FP-Growth/Apriori mining
+│   └── explain.py                    # Probability-space TreeSHAP & local waterfall helper
+├── tests/                            # Unit, anti-leakage, serialization, and artifact tests
+└── pyproject.toml
+```
+
+---
+
+## Setup & Reproduction
+
+### 1. Install Dependencies via `uv`
+
+```bash
+uv sync
+```
+
+Verify core tests pass:
+
+```bash
+uv run pytest -v
+```
+
+### 2. Download & Prepare Data Splits
+
+```bash
+uv run python -c "from data_mining.data import download_dataset, load_raw_data, split_and_save; df = load_raw_data(download_dataset()); split_and_save(df, deduplicate=False); split_and_save(df, deduplicate=True, suffix='_dedup')"
+```
+
+### 3. Execute Notebooks in Order (Weeks 1–5)
+
+```bash
+uv run jupyter nbconvert --to notebook --execute --inplace notebooks/01_eda.ipynb
+uv run jupyter nbconvert --to notebook --execute --inplace notebooks/02_preprocessing.ipynb
+uv run jupyter nbconvert --to notebook --execute --inplace notebooks/03_baseline.ipynb
+uv run jupyter nbconvert --to notebook --execute --inplace notebooks/04_clustering.ipynb
+uv run jupyter nbconvert --to notebook --execute --inplace notebooks/05_association.ipynb
+uv run jupyter nbconvert --to notebook --execute --inplace notebooks/06_advanced_models.ipynb
+uv run jupyter nbconvert --to notebook --execute --inplace notebooks/07_explainability.ipynb
+```
+
+### 4. Launch Streamlit Demo App
+
+```bash
+uv run streamlit run app/streamlit_app.py
+```
+
+---
+
+## Data Download Script Guidelines (Quy cách Push Script Download Data)
+
+Raw datasets, processed splits, trained binaries, and credentials are **never** committed to Git (see `.gitignore`). Members share **reproducible download scripts** instead.
+
+### 1. What to Push vs. What NOT to Push
+
+| DO push to Git | DO NOT push to Git |
+|---|---|
+| `src/data_mining/data.py` (reusable download/load/split helpers) | `data/raw/*`, `data/processed/*` (except `.gitkeep`) |
+| `scripts/download_<source>.py` (thin CLI wrapper per data source) | `*.csv`, `*.parquet`, `*.zip`, `*.xpt`, `*.joblib`, `*.cbm`, `*.ubj` |
+| Lightweight manifests (schema JSON, SHA-256 checksums, column notes) | `kaggle.json`, `.env`, API keys, browser cookies, session tokens |
+| Unit tests with tiny synthetic fixtures (`tests/`) | Hardcoded personal paths (e.g., `/home/<user>/...`, `C:\Users\<user>\...`) |
+
+### 2. Standard Conventions for Download Scripts
+
+Every new script placed in `scripts/download_<source>.py` must follow these rules:
+
+1. **Reuse project paths & helpers:** Read target paths from `data_mining.config` (e.g., `DATA_RAW_DIR`) and call shared logic from `src/data_mining/`.
+2. **Idempotent & configurable CLI:** Support `--dest-dir` and `--force`; skip re-downloading when the target file already exists and passes size/checksum checks.
+3. **Atomic write & verification:** Download to `<file>.tmp`, verify archive validity (`zipfile.is_zipfile`), expected filename/schema, and SHA-256 checksum, then rename atomically with `os.replace()`. Clean up `.tmp` on failure.
+4. **Zero hardcoded secrets:** Read authentication only from standard locations (`~/.kaggle/kaggle.json` or environment variables like `KAGGLE_USERNAME` / `KAGGLE_KEY` / `KAGGLE_API_TOKEN`). Never read, print, or log secret file contents.
+5. **Actionable failure messages:** On HTTP `401`/`403`, non-archive HTML payloads, or timeouts, exit with a clear message pointing to the manual fallback instructions below.
+6. **Syntax/lint check before pushing:** Run `uv run ruff check scripts/ src/` and `uv run pytest -v`.
+
+### 3. Data Source Registry (Target Local Paths)
+
+| Track | Source | Expected File in `data/raw/` | Verification |
+|---|---|---|---|
+| **Track A** | `alexteboul/diabetes-health-indicators-dataset` | `diabetes_012_health_indicators_BRFSS2015.csv` | `22,738,151` bytes, `sha256[:16] = a971809d0786d2d7`, `253,680 × 22` |
+| **Track B1** | `cdc/behavioral-risk-factor-surveillance-system` | `2015.csv` + `2015_formats.json` | Schema & SHA-256 recorded in `reports/v2/track_b1_split_manifest.json` |
+| **Track B2** | `julnazz/diabetes-health-indicators-dataset` | `diabetes_012_health_indicators_BRFSS2021.csv` | `16,968,928` bytes, 4-layer schema audit in `track_b2_provenance.json` |
+
+---
+
+## Pulling Data When Sources Block Automatic `curl` / `wget`
+
+Some sources return HTTP `401`/`403`, redirect to a login page, or serve an HTML challenge instead of a CSV/ZIP. Use one of the sanctioned methods below (do **not** commit cookies or attempt to bypass anti-bot/CAPTCHA checks).
+
+### Option A — Official Kaggle CLI (Recommended for Kaggle Datasets)
+
+1. Go to Kaggle → **Account / Settings** → **API** → **Create New Token** to download `kaggle.json`.
+2. Place `kaggle.json` in the standard user config path (never inside this repo):
+   - **Linux / macOS:**
+     ```bash
+     mkdir -p ~/.kaggle && mv ~/Downloads/kaggle.json ~/.kaggle/kaggle.json && chmod 600 ~/.kaggle/kaggle.json
+     ```
+   - **Windows (PowerShell):**
+     ```powershell
+     New-Item -ItemType Directory -Force "$env:USERPROFILE\.kaggle" | Out-Null
+     Move-Item "$env:USERPROFILE\Downloads\kaggle.json" "$env:USERPROFILE\.kaggle\kaggle.json" -Force
+     ```
+3. Download and extract into `data/raw/`:
+   ```bash
+   # Track A (BRFSS 2015 - 21 features)
+   kaggle datasets download -d alexteboul/diabetes-health-indicators-dataset -p data/raw --unzip
+
+   # Track B1 (CDC BRFSS 2015 full raw, ~541 MB)
+   kaggle datasets download -d cdc/behavioral-risk-factor-surveillance-system -f 2015.csv -p data/raw --unzip
+   kaggle datasets download -d cdc/behavioral-risk-factor-surveillance-system -f 2015_formats.json -p data/raw --unzip
+
+   # Track B2 (BRFSS 2021 temporal validation)
+   kaggle datasets download -d julnazz/diabetes-health-indicators-dataset -p data/raw --unzip
+   ```
+   *(If running inside a **Kaggle Notebook** with `enable_internet: false`, attach datasets via `dataset_sources` in `kernel-metadata.json` and read them from `/kaggle/input/<slug>/`.)*
+
+### Option B — Manual Browser Download (Login / Terms / Anti-Bot Firewall)
+
+1. Open the dataset URL in your web browser, sign in / accept the dataset terms, and download the archive manually.
+2. Extract only the required file(s) and place them at the exact path listed in the **Data Source Registry** above (e.g., `data/raw/diabetes_012_health_indicators_BRFSS2015.csv`).
+3. Verify the file checksum and generate processed splits locally:
+   ```bash
+   sha256sum data/raw/diabetes_012_health_indicators_BRFSS2015.csv
+   uv run python -c "from data_mining.data import load_raw_data, split_and_save; df = load_raw_data(); split_and_save(df, deduplicate=False); split_and_save(df, deduplicate=True, suffix='_dedup')"
+   ```
+
+### Option C — Team Internal Mirror
+
+If a team member shares an approved copy (Private Kaggle Dataset, shared Google Drive, or GitHub Release asset for small files):
+1. Download the file into `data/raw/`.
+2. Verify integrity against the published checksum file before running any notebook:
+   ```bash
+   sha256sum -c CHECKSUMS.sha256
+   ```
+
+---
+
+## GitHub Branching Workflow (Cách Làm Việc trên GitHub bằng Branch)
+
+### 1. Branching Model
+
+- **`main`:** Always stable and reviewed. **Never commit or push directly to `main`.**
+- **Work branches:** Create a short-lived branch per task (`feat/<topic>`, `fix/<topic>`, `docs/<topic>`, `exp/<topic>`) or work on your personal integration branch (e.g., `leduc`, `dat`) and merge into `main` via **Pull Request (PR)**.
+
+### 2. Step-by-Step Workflow
+
+```bash
+# 1. Sync main before starting new work
+git checkout main
+git pull origin main
+
+# 2. Create and switch to a new branch
+git checkout -b docs/v2-pipeline-guide
+
+# 3. Make changes, then verify locally (lint + tests)
+uv run ruff check src app tests
+uv run pytest -v
+
+# 4. Double-check that NO data, models, or secrets are staged
+git status -s
+
+# 5. Stage specific files and commit using Conventional Commits
+#    Prefixes: feat:, fix:, docs:, refactor:, test:, chore:
+git add README.md docs/v2_pipeline_guide.md
+git commit -m "docs: add V2 pipeline guide and data/git workflows"
+
+# 6. Sync latest main before pushing to avoid PR conflicts
+git fetch origin
+git rebase origin/main        # or: git merge origin/main
+
+# 7. Push branch to GitHub (first push sets upstream)
+git push -u origin docs/v2-pipeline-guide
+```
+
+After pushing:
+1. Open a **Pull Request** on GitHub targeting `main`, summarizing *what changed*, *how it was tested*, and *any metric deltas*.
+2. Request peer review, resolve feedback via new commits on the same branch (avoid force-pushing after review starts unless coordinated), then merge.
+3. Clean up the merged branch locally:
+   ```bash
+   git checkout main
+   git pull origin main
+   git branch -d docs/v2-pipeline-guide
+   ```
+
+### 3. Conflict-Avoidance Tips for Data Mining Projects
+
+- **Notebooks (`.ipynb`):** Put reusable logic in `src/data_mining/*.py` instead of long notebook cells. Avoid two members editing the same `.ipynb` simultaneously; coordinate via branch/PR and clear noisy outputs if unnecessary.
+- **Experiment CSVs (`reports/*.csv`):** Keep raw per-run logs separate (e.g., per-kernel or per-branch) and merge deterministically into the canonical registry (`reports/v2/experiments_v2.csv`) rather than editing shared summary CSVs manually.
+- **Never commit large artifacts:** Always check `git status -s` and `git diff --stat` before `git commit` so datasets, `models/*.joblib`, or `kaggle.json` never enter Git history.
+
+---
+
+## Key Verified Results Summary
+
+- **Dataset Validation:** `253,680` rows × `22` columns (`0` missing values); class distribution: `0 = 213,703` (`84.24%`), `1 = 4,631` (`1.83%`), `2 = 35,346` (`13.93%`); `23,899` full duplicates (`98.95%` in Class 0) and `1,834` identical-feature groups with conflicting labels (`6,120` rows). Retaining raw rows outperformed pre-split deduplication on Stratified 5-Fold CV (`Macro-F1`: `0.4266` vs `0.4217` LR; `0.4212` vs `0.4186` LightGBM).
+- **Selected Model (Strict CV Selection):** `OrdinalDiabetesClassifier` (Frank & Hall, 2001) with Optuna-tuned unweighted `LGBMClassifier` binary tasks (`y > 0` and `y > 1`) + nested-CV class multipliers `[1.0, 14.4636, 2.5257]`:
+  - **Nested 5-Fold CV (`n = 202,944`):** `Macro-F1 = 0.4672 ± 0.0027`, `Balanced Accuracy = 0.4819`, `Recall (0 / 1 / 2) = 0.8666 / 0.0686 / 0.5106`, `ROC-AUC OvR = 0.7798`.
+  - **Single Held-Out Test Evaluation (`n = 50,736`):** `Macro-F1 = 0.4683`, `Balanced Accuracy = 0.4833`, `Recall (0 / 1 / 2) = 0.8671 / 0.0724 / 0.5104`, `Precision (0 / 1 / 2) = 0.9111 / 0.0486 / 0.4157`, `ROC-AUC OvR = 0.7797`, `PR-AUC OvR = 0.4765`, `PR-AUC (Class 1) = 0.0365`, `Weighted Kappa = 0.3819`, `Accuracy = 0.8029` (reference only).
+- **Explainability & Why Prediabetes Is Difficult:** Top global SHAP & Permutation features are `GenHlth`, `BMI`, `CardioRiskScore`, and `Age`. Of `926` held-out Class-1 cases, `58.96%` (`546`) are misclassified as Class 0 (milder clinical profile) and `33.80%` (`313`) as Class 2 (high cardiometabolic burden matching overt diabetes), leaving no clean intermediate feature manifold.
+- **Unsupervised Discovery:** `k = 6` clustering (fitted strictly without `Diabetes_012`) uncovered profiles ranging from `2.08%` at-risk (`Cluster 2: Younger Adults Active & Healthy`) up to `32.72%` at-risk (`Cluster 1: Poor Physical Health & Mobility Limits`). FP-Growth rules highlight `GenHlth_Poor + HighBP=1 + HighChol=1 -> Diabetes=2` (`lift = 3.23`) and `Age_Middle_40_64 + GenHlth_Poor + HighChol=1 -> Diabetes=1` (`lift = 2.28`).

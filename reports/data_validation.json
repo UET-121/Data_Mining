@@ -1,0 +1,216 @@
+{
+  "n_rows": 253680,
+  "n_cols": 22,
+  "columns": [
+    "Diabetes_012",
+    "HighBP",
+    "HighChol",
+    "CholCheck",
+    "BMI",
+    "Smoker",
+    "Stroke",
+    "HeartDiseaseorAttack",
+    "PhysActivity",
+    "Fruits",
+    "Veggies",
+    "HvyAlcoholConsump",
+    "AnyHealthcare",
+    "NoDocbcCost",
+    "GenHlth",
+    "MentHlth",
+    "PhysHlth",
+    "DiffWalk",
+    "Sex",
+    "Age",
+    "Education",
+    "Income"
+  ],
+  "missing_total": 0,
+  "missing_per_column": {
+    "Diabetes_012": 0,
+    "HighBP": 0,
+    "HighChol": 0,
+    "CholCheck": 0,
+    "BMI": 0,
+    "Smoker": 0,
+    "Stroke": 0,
+    "HeartDiseaseorAttack": 0,
+    "PhysActivity": 0,
+    "Fruits": 0,
+    "Veggies": 0,
+    "HvyAlcoholConsump": 0,
+    "AnyHealthcare": 0,
+    "NoDocbcCost": 0,
+    "GenHlth": 0,
+    "MentHlth": 0,
+    "PhysHlth": 0,
+    "DiffWalk": 0,
+    "Sex": 0,
+    "Age": 0,
+    "Education": 0,
+    "Income": 0
+  },
+  "class_counts": {
+    "0": 213703,
+    "1": 4631,
+    "2": 35346
+  },
+  "class_labels": {
+    "0": "No Diabetes",
+    "1": "Prediabetes",
+    "2": "Diabetes"
+  },
+  "class_proportions": {
+    "0": 0.842412,
+    "1": 0.018255,
+    "2": 0.139333
+  },
+  "full_duplicates_count": 23899,
+  "full_duplicates_pct": 9.4209,
+  "full_duplicates_by_class": {
+    "0": 23648,
+    "1": 2,
+    "2": 249
+  },
+  "feature_only_duplicates_count": 25772,
+  "conflicting_feature_groups": 1834,
+  "conflicting_feature_rows": 6120,
+  "bmi_min": 12,
+  "bmi_max": 98,
+  "bmi_gt_70_count": 584,
+  "bmi_lt_12_count": 0,
+  "feature_ranges": {
+    "Diabetes_012": {
+      "min": 0,
+      "max": 2,
+      "nunique": 3,
+      "dtype": "int8"
+    },
+    "HighBP": {
+      "min": 0,
+      "max": 1,
+      "nunique": 2,
+      "dtype": "int8"
+    },
+    "HighChol": {
+      "min": 0,
+      "max": 1,
+      "nunique": 2,
+      "dtype": "int8"
+    },
+    "CholCheck": {
+      "min": 0,
+      "max": 1,
+      "nunique": 2,
+      "dtype": "int8"
+    },
+    "BMI": {
+      "min": 12,
+      "max": 98,
+      "nunique": 84,
+      "dtype": "int16"
+    },
+    "Smoker": {
+      "min": 0,
+      "max": 1,
+      "nunique": 2,
+      "dtype": "int8"
+    },
+    "Stroke": {
+      "min": 0,
+      "max": 1,
+      "nunique": 2,
+      "dtype": "int8"
+    },
+    "HeartDiseaseorAttack": {
+      "min": 0,
+      "max": 1,
+      "nunique": 2,
+      "dtype": "int8"
+    },
+    "PhysActivity": {
+      "min": 0,
+      "max": 1,
+      "nunique": 2,
+      "dtype": "int8"
+    },
+    "Fruits": {
+      "min": 0,
+      "max": 1,
+      "nunique": 2,
+      "dtype": "int8"
+    },
+    "Veggies": {
+      "min": 0,
+      "max": 1,
+      "nunique": 2,
+      "dtype": "int8"
+    },
+    "HvyAlcoholConsump": {
+      "min": 0,
+      "max": 1,
+      "nunique": 2,
+      "dtype": "int8"
+    },
+    "AnyHealthcare": {
+      "min": 0,
+      "max": 1,
+      "nunique": 2,
+      "dtype": "int8"
+    },
+    "NoDocbcCost": {
+      "min": 0,
+      "max": 1,
+      "nunique": 2,
+      "dtype": "int8"
+    },
+    "GenHlth": {
+      "min": 1,
+      "max": 5,
+      "nunique": 5,
+      "dtype": "int8"
+    },
+    "MentHlth": {
+      "min": 0,
+      "max": 30,
+      "nunique": 31,
+      "dtype": "int16"
+    },
+    "PhysHlth": {
+      "min": 0,
+      "max": 30,
+      "nunique": 31,
+      "dtype": "int16"
+    },
+    "DiffWalk": {
+      "min": 0,
+      "max": 1,
+      "nunique": 2,
+      "dtype": "int8"
+    },
+    "Sex": {
+      "min": 0,
+      "max": 1,
+      "nunique": 2,
+      "dtype": "int8"
+    },
+    "Age": {
+      "min": 1,
+      "max": 13,
+      "nunique": 13,
+      "dtype": "int8"
+    },
+    "Education": {
+      "min": 1,
+      "max": 6,
+      "nunique": 6,
+      "dtype": "int8"
+    },
+    "Income": {
+      "min": 1,
+      "max": 8,
+      "nunique": 8,
+      "dtype": "int8"
+    }
+  }
+}
