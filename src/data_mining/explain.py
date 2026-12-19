@@ -28,6 +28,7 @@ from data_mining.hierarchical import (
     ThresholdAdjustedClassifier,
 )
 from data_mining.imbalance import SampleWeightClassifier
+from data_mining.models import SoftVotingClassifier
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -193,6 +194,26 @@ def _get_cached_binary_explainers(
     return exp_a, exp_b
 
 
+def _get_cached_voting_explainers(
+    model: SoftVotingClassifier,
+) -> list[tuple[float, Any, shap.TreeExplainer]]:
+    """Retrieve or build tree_path_dependent TreeExplainers for each SoftVotingClassifier member."""
+    for entry in _EXPLAINER_CACHE:
+        if entry.get("model") is model and "voting_explainers" in entry:
+            return entry["voting_explainers"]
+
+    voting_explainers: list[tuple[float, Any, shap.TreeExplainer]] = []
+    for weight, est in zip(model.weights_, model.estimators_):
+        base_est = _unwrap_tree_estimator(est)
+        exp = shap.TreeExplainer(base_est)
+        voting_explainers.append((float(weight), est, exp))
+
+    if len(_EXPLAINER_CACHE) >= _MAX_EXPLAINER_CACHE_SIZE:
+        _EXPLAINER_CACHE.pop(0)
+    _EXPLAINER_CACHE.append({"model": model, "voting_explainers": voting_explainers})
+    return voting_explainers
+
+
 def warm_shap_explainer(bundle: dict[str, Any]) -> None:
     """Pre-build and cache TreeExplainer objects from a loaded model bundle."""
     estimator = bundle.get("estimator")
@@ -201,6 +222,10 @@ def warm_shap_explainer(bundle: dict[str, Any]) -> None:
     bg = bundle["shap_background"]
     if isinstance(estimator, (OrdinalDiabetesClassifier, HierarchicalDiabetesClassifier)):
         _get_cached_binary_explainers(estimator, bg)
+    else:
+        unwrapped = _unwrap_tree_estimator(estimator)
+        if isinstance(unwrapped, SoftVotingClassifier):
+            _get_cached_voting_explainers(unwrapped)
 
 
 def compute_ordinal_shap_diagnostics(
@@ -324,8 +349,36 @@ def compute_tree_shap(
         )
         return shap_3d, expected_values, X_sample
 
-    base_est = _unwrap_tree_estimator(model)
-    explainer = shap.TreeExplainer(base_est)
+    unwrapped = _unwrap_tree_estimator(model)
+    if isinstance(unwrapped, SoftVotingClassifier) or (
+        hasattr(unwrapped, "estimators_") and hasattr(unwrapped, "weights_")
+    ):
+        n_classes = len(CLASS_IDS)
+        n_samples, n_features = X_sample.shape
+        shap_3d = np.zeros((n_samples, n_features, n_classes), dtype=np.float64)
+        expected_values = np.zeros(n_classes, dtype=np.float64)
+
+        for weight, est, explainer in _get_cached_voting_explainers(unwrapped):
+            sv_raw = normalize_shap_values(explainer.shap_values(X_sample), n_classes=n_classes)
+            p_base = np.asarray(est.predict_proba(bg), dtype=np.float64).mean(axis=0)
+            p_sample = np.asarray(est.predict_proba(X_sample), dtype=np.float64)
+
+            # Rescale log-odds TreeSHAP per (sample, class) into probability space
+            # so sum_j phi_j == P(x) - E[P(bg)] holds exactly for each member.
+            sv_prob = np.zeros_like(sv_raw, dtype=np.float64)
+            margin_sum = sv_raw.sum(axis=1)  # (n_samples, n_classes)
+            delta_p = p_sample - p_base.reshape(1, n_classes)
+            nonzero = np.abs(margin_sum) > 1e-12
+            scale = np.zeros_like(margin_sum, dtype=np.float64)
+            scale[nonzero] = delta_p[nonzero] / margin_sum[nonzero]
+            sv_prob = sv_raw * scale[:, np.newaxis, :]
+
+            shap_3d += weight * sv_prob
+            expected_values += weight * p_base
+
+        return shap_3d, expected_values, X_sample
+
+    explainer = shap.TreeExplainer(unwrapped)
     shap_3d = normalize_shap_values(explainer.shap_values(X_sample), n_classes=len(CLASS_IDS))
     expected_values = normalize_expected_value(explainer.expected_value, n_classes=len(CLASS_IDS))
     return shap_3d, expected_values, X_sample
