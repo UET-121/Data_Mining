@@ -130,6 +130,16 @@ Every new script placed in `scripts/download_<source>.py` must follow these rule
 | **Track B1** | `cdc/behavioral-risk-factor-surveillance-system` | `2015.csv` + `2015_formats.json` | Schema & SHA-256 recorded in `reports/v2/track_b1_split_manifest.json` |
 | **Track B2** | `julnazz/diabetes-health-indicators-dataset` | `diabetes_012_health_indicators_BRFSS2021.csv` | `16,968,928` bytes, 4-layer schema audit in `track_b2_provenance.json` |
 
+### 4. Running the Download Scripts
+
+```bash
+uv run python scripts/download_track_a.py     # Track A
+uv run python scripts/download_track_b1.py    # Track B1 (~541 MB)
+uv run python scripts/download_track_b2.py    # Track B2
+```
+
+Each script skips files that already exist and pass verification, so a file downloaded manually (Option B below) is simply verified. Add `--write-manifest` once to create `data/manifests/<track>.json` (sizes + SHA-256, no data) and commit it; later runs verify against it. Use `--force` to re-download and `--dest-dir` to change the target folder.
+
 ---
 
 ## Pulling Data When Sources Block Automatic `curl` / `wget`
