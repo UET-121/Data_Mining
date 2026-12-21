@@ -1,0 +1,12 @@
+{
+  "source": "track_b2",
+  "title": "Track B2 - BRFSS 2021 temporal validation",
+  "kaggle_slug": "julnazz/diabetes-health-indicators-dataset",
+  "files": {
+    "diabetes_012_health_indicators_BRFSS2021.csv": {
+      "size": 16968928,
+      "sha256": "81820afa1c3c87310e6df585e246ae36645dd67754ce1444221c175fa5484798",
+      "n_cols": 22
+    }
+  }
+}

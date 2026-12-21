@@ -1,0 +1,12 @@
+{
+  "source": "track_a",
+  "title": "Track A - BRFSS 2015, 21 features, 3-class (Teboul)",
+  "kaggle_slug": "alexteboul/diabetes-health-indicators-dataset",
+  "files": {
+    "diabetes_012_health_indicators_BRFSS2015.csv": {
+      "size": 22738151,
+      "sha256": "a971809d0786d2d7d7f6070f83dfe8af9d860ea33a79e0e2701c8a49f78f9861",
+      "n_cols": 22
+    }
+  }
+}

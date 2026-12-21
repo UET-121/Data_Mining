@@ -13,3 +13,14 @@ data/processed/*
 !data/processed/.gitkeep
 models/*.joblib
 *.zip
+*.parquet
+*.xpt
+*.XPT
+*.joblib
+*.cbm
+*.ubj
+*.tmp
+*.part
+kaggle.json
+access_token
+.env

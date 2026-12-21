@@ -1,0 +1,14 @@
+group,dataset,rows,cols,disk_mb,est_ram_mb
+track_a,train.parquet,202944,22,1.09,4.84
+track_a,test.parquet,50736,22,0.283,1.21
+track_a,train_dedup.parquet,183824,22,1.004,4.38
+track_a,test_dedup.parquet,45957,22,0.261,1.1
+brfss_staging,brfss_2011.parquet,504256,52,10.932,94.74
+brfss_staging,brfss_2013.parquet,490872,52,11.662,92.22
+brfss_staging,brfss_2015.parquet,440439,52,10.38,82.75
+brfss_staging,brfss_2017.parquet,448571,52,10.591,84.27
+brfss_staging,brfss_2019.parquet,417231,52,9.993,78.39
+brfss_staging,brfss_2023.parquet,431971,52,9.875,81.16
+brfss_staging,brfss_extended_clean.parquet,2292620,52,50.231,430.72
+brfss_spark_gold,brfss_gold_partitioned/,2292620,52,51.993,446.31
+nhanes,nhanes_adults_clean.parquet,17846,29,0.611,2.11
