@@ -1,0 +1,205 @@
+{
+  "build": {
+    "cycles": [
+      "2017-2020",
+      "2021-2023"
+    ],
+    "output_file": "/home/leduc1009/Data_Mining/data/processed/nhanes/nhanes_adults_clean.parquet",
+    "rows_total_adults": 17846,
+    "cycle_stats": {
+      "2017-2020": {
+        "rows_total_in_demo": 15560,
+        "rows_dropped_under_18": 5867,
+        "rows_adults": 9693,
+        "rows_pregnant": 87
+      },
+      "2021-2023": {
+        "rows_total_in_demo": 11933,
+        "rows_dropped_under_18": 3780,
+        "rows_adults": 8153,
+        "rows_pregnant": 41
+      }
+    }
+  },
+  "audit_meta": {
+    "rows_excluded_pregnant": 128,
+    "rows_non_pregnant": 17718
+  },
+  "pooled_rates": [
+    {
+      "cycle": "pooled",
+      "lab_reference": "lab_hba1c_012",
+      "weight_col": "wt_hba1c",
+      "n_samples": 14391,
+      "prevalence_self_unweighted_pct": {
+        "0": 71.32,
+        "1": 13.76,
+        "2": 14.92
+      },
+      "prevalence_lab_unweighted_pct": {
+        "0": 57.24,
+        "1": 24.82,
+        "2": 17.93
+      },
+      "prevalence_self_weighted_pct": {
+        "0": 75.43,
+        "1": 12.92,
+        "2": 11.65
+      },
+      "prevalence_lab_weighted_pct": {
+        "0": 64.74,
+        "1": 21.35,
+        "2": 13.91
+      },
+      "prediabetes_missed_as_class0_unweighted_pct": 71.19,
+      "prediabetes_missed_as_class0_weighted_pct": 69.87,
+      "prediabetes_self_report_recall_unweighted_pct": 28.81,
+      "prediabetes_self_report_recall_weighted_pct": 30.13,
+      "diabetes_undiagnosed_any_unweighted_pct": 16.82,
+      "diabetes_undiagnosed_any_weighted_pct": 16.21,
+      "diabetes_missed_as_class0_unweighted_pct": 7.67,
+      "diabetes_missed_as_class0_weighted_pct": 6.99,
+      "diabetes_self_report_recall_unweighted_pct": 83.18,
+      "diabetes_self_report_recall_weighted_pct": 83.79,
+      "cohen_kappa_quadratic": 0.7456
+    },
+    {
+      "cycle": "pooled",
+      "lab_reference": "lab_ada_combined_012",
+      "weight_col": "wt_fasting",
+      "n_samples": 6944,
+      "prevalence_self_unweighted_pct": {
+        "0": 70.85,
+        "1": 14.3,
+        "2": 14.85
+      },
+      "prevalence_lab_unweighted_pct": {
+        "0": 32.83,
+        "1": 46.77,
+        "2": 20.39
+      },
+      "prevalence_self_weighted_pct": {
+        "0": 75.63,
+        "1": 13.25,
+        "2": 11.12
+      },
+      "prevalence_lab_weighted_pct": {
+        "0": 37.68,
+        "1": 46.81,
+        "2": 15.51
+      },
+      "prediabetes_missed_as_class0_unweighted_pct": 79.96,
+      "prediabetes_missed_as_class0_weighted_pct": 81.3,
+      "prediabetes_self_report_recall_unweighted_pct": 20.04,
+      "prediabetes_self_report_recall_weighted_pct": 18.7,
+      "diabetes_undiagnosed_any_unweighted_pct": 27.19,
+      "diabetes_undiagnosed_any_weighted_pct": 28.27,
+      "diabetes_missed_as_class0_unweighted_pct": 13.21,
+      "diabetes_missed_as_class0_weighted_pct": 13.59,
+      "diabetes_self_report_recall_unweighted_pct": 72.81,
+      "diabetes_self_report_recall_weighted_pct": 71.73,
+      "cohen_kappa_quadratic": 0.5752
+    }
+  ],
+  "signal_ceiling": [
+    {
+      "experiment": "1_survey_only__to__self_report",
+      "n_samples": 14737,
+      "n_features": 10,
+      "multipliers": [
+        1.0,
+        2.9373,
+        1.9701
+      ],
+      "macro_f1": 0.5115,
+      "balanced_accuracy": 0.5174,
+      "roc_auc_ovr_macro": 0.7644,
+      "pr_auc_ovr_macro": 0.5364,
+      "pr_auc_1": 0.2174,
+      "recall_0": 0.7835,
+      "recall_1": 0.2904,
+      "recall_2": 0.4781,
+      "accuracy": 0.6656
+    },
+    {
+      "experiment": "2_survey_only__to__lab_hba1c",
+      "n_samples": 14737,
+      "n_features": 10,
+      "multipliers": [
+        1.0,
+        1.8181,
+        1.7178
+      ],
+      "macro_f1": 0.5477,
+      "balanced_accuracy": 0.5517,
+      "roc_auc_ovr_macro": 0.7681,
+      "pr_auc_ovr_macro": 0.578,
+      "pr_auc_1": 0.3515,
+      "recall_0": 0.6906,
+      "recall_1": 0.4558,
+      "recall_2": 0.5087,
+      "accuracy": 0.5975
+    },
+    {
+      "experiment": "3_survey_plus_waist_hip__to__lab_hba1c",
+      "n_samples": 14737,
+      "n_features": 16,
+      "multipliers": [
+        1.0,
+        1.9586,
+        1.9943
+      ],
+      "macro_f1": 0.5529,
+      "balanced_accuracy": 0.5607,
+      "roc_auc_ovr_macro": 0.7753,
+      "pr_auc_ovr_macro": 0.586,
+      "pr_auc_1": 0.3513,
+      "recall_0": 0.6799,
+      "recall_1": 0.4633,
+      "recall_2": 0.5388,
+      "accuracy": 0.5994
+    },
+    {
+      "experiment": "4a_fasting_cohort_no_fpg__to__lab_hba1c",
+      "n_samples": 7413,
+      "n_features": 16,
+      "multipliers": [
+        1.0,
+        1.9817,
+        2.135
+      ],
+      "macro_f1": 0.5252,
+      "balanced_accuracy": 0.534,
+      "roc_auc_ovr_macro": 0.7604,
+      "pr_auc_ovr_macro": 0.5571,
+      "pr_auc_1": 0.3636,
+      "recall_0": 0.6823,
+      "recall_1": 0.4164,
+      "recall_2": 0.5034,
+      "accuracy": 0.5838
+    },
+    {
+      "experiment": "4b_fasting_cohort_plus_fpg__to__lab_hba1c",
+      "n_samples": 7413,
+      "n_features": 17,
+      "multipliers": [
+        1.0,
+        1.7301,
+        1.295
+      ],
+      "macro_f1": 0.6642,
+      "balanced_accuracy": 0.6547,
+      "roc_auc_ovr_macro": 0.8456,
+      "pr_auc_ovr_macro": 0.7126,
+      "pr_auc_1": 0.4291,
+      "recall_0": 0.7753,
+      "recall_1": 0.5403,
+      "recall_2": 0.6484,
+      "accuracy": 0.6939
+    }
+  ],
+  "figures": [
+    "/home/leduc1009/Data_Mining/reports/v2/figures/nhanes_self_report_vs_lab.png",
+    "/home/leduc1009/Data_Mining/reports/v2/figures/nhanes_signal_ceiling.png"
+  ]
+}

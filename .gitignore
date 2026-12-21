@@ -15,6 +15,7 @@ models/*.joblib
 *.zip
 *.parquet
 *.xpt
+*.XPT
 *.joblib
 *.cbm
 *.ubj

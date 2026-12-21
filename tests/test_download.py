@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import zipfile
+from collections.abc import Sequence
 from pathlib import Path
 
 import pytest
@@ -118,3 +119,151 @@ def test_registry_matches_readme() -> None:
     )
     assert download.SOURCES["track_b2"].files[0].size == 16_968_928
     assert {f.name for f in download.SOURCES["track_b1"].files} == {"2015.csv", "2015_formats.json"}
+
+
+# --------------------------------------------------------------------------- extended CDC tests
+SYNTH_XPT = download.XPT_MAGIC + b" " * 120
+
+
+def _brfss_zip_fetcher(member_name: str = "LLCP2017.XPT ", payload: bytes = SYNTH_XPT):
+    def _fetch(urls: Sequence[str], dest: Path) -> str:
+        with zipfile.ZipFile(dest, "w") as zf:
+            zf.writestr(member_name, payload)
+        return urls[0]
+
+    return _fetch
+
+
+def _plain_fetcher(payload: bytes = SYNTH_XPT):
+    def _fetch(urls: Sequence[str], dest: Path) -> str:
+        dest.write_bytes(payload)
+        return urls[0]
+
+    return _fetch
+
+
+def _boom_url_fetcher(urls: Sequence[str], dest: Path) -> str:
+    raise AssertionError("network must not be used")
+
+
+def test_brfss_trailing_space_zip_skip_force_and_manifest(tmp_path: Path) -> None:
+    raw = tmp_path / "brfss"
+    manifests = tmp_path / "manifests"
+
+    rc = download.run_brfss_years(
+        years=[2017],
+        dest_dir=raw,
+        write_manifest=True,
+        fetcher=_brfss_zip_fetcher("LLCP2017.XPT "),
+        manifest_dir=manifests,
+    )
+    assert rc == 0
+    xpt_path = raw / "2017" / "LLCP2017.XPT"
+    assert xpt_path.read_bytes() == SYNTH_XPT
+    assert sorted(p.name for p in (raw / "2017").iterdir()) == ["LLCP2017.XPT"]
+
+    assert (
+        download.run_brfss_years(
+            years=[2017], dest_dir=raw, fetcher=_boom_url_fetcher, manifest_dir=manifests
+        )
+        == 0
+    )
+
+    m_path = manifests / "brfss_years.json"
+    data = json.loads(m_path.read_text(encoding="utf-8"))
+    data["years"]["2017"]["sha256"] = "0" * 64
+    m_path.write_text(json.dumps(data), encoding="utf-8")
+    assert (
+        download.run_brfss_years(
+            years=[2017], dest_dir=raw, fetcher=_boom_url_fetcher, manifest_dir=manifests
+        )
+        == 2
+    )
+
+    assert (
+        download.run_brfss_years(
+            years=[2017],
+            dest_dir=raw,
+            force=True,
+            write_manifest=True,
+            fetcher=_brfss_zip_fetcher("llcp2017.xpt "),
+            manifest_dir=manifests,
+        )
+        == 0
+    )
+
+
+def test_brfss_rejects_overlap_html_and_bad_xpt(tmp_path: Path) -> None:
+    raw = tmp_path / "brfss"
+    manifests = tmp_path / "manifests"
+
+    assert download.run_brfss_years(years=[2015], dest_dir=raw, manifest_dir=manifests) == 2
+    assert download.run_brfss_years(years=[2021], dest_dir=raw, manifest_dir=manifests) == 2
+
+    assert (
+        download.run_brfss_years(
+            years=[2019],
+            dest_dir=raw,
+            fetcher=_plain_fetcher(b"<!DOCTYPE html><html>blocked</html>"),
+            manifest_dir=manifests,
+        )
+        == 2
+    )
+    assert list((raw / "2019").iterdir()) == []
+
+    assert (
+        download.run_brfss_years(
+            years=[2019],
+            dest_dir=raw,
+            fetcher=_brfss_zip_fetcher("LLCP2019.XPT", b"NOT_AN_XPT_FILE"),
+            manifest_dir=manifests,
+        )
+        == 2
+    )
+    assert list((raw / "2019").iterdir()) == []
+
+
+def test_nhanes_download_verify_html_and_manifest(tmp_path: Path) -> None:
+    raw = tmp_path / "nhanes"
+    manifests = tmp_path / "manifests"
+
+    assert (
+        download.run_nhanes(
+            cycles=["2021-2023"],
+            dest_dir=raw,
+            write_manifest=True,
+            fetcher=_plain_fetcher(SYNTH_XPT),
+            manifest_dir=manifests,
+        )
+        == 0
+    )
+    assert (raw / "2021-2023" / "DEMO_L.xpt").read_bytes() == SYNTH_XPT
+
+    assert (
+        download.run_nhanes(
+            cycles=["2021-2023"], dest_dir=raw, fetcher=_boom_url_fetcher, manifest_dir=manifests
+        )
+        == 0
+    )
+
+    m_path = manifests / "nhanes.json"
+    data = json.loads(m_path.read_text(encoding="utf-8"))
+    data["cycles"]["2021-2023"]["DEMO_L.xpt"]["sha256"] = "f" * 64
+    m_path.write_text(json.dumps(data), encoding="utf-8")
+    assert (
+        download.run_nhanes(
+            cycles=["2021-2023"], dest_dir=raw, fetcher=_boom_url_fetcher, manifest_dir=manifests
+        )
+        == 2
+    )
+
+    assert (
+        download.run_nhanes(
+            cycles=["2017-2020"],
+            dest_dir=raw,
+            fetcher=_plain_fetcher(b"<html>denied</html>"),
+            manifest_dir=manifests,
+        )
+        == 2
+    )
+    assert list((raw / "2017-2020").iterdir()) == []

@@ -97,4 +97,4 @@ Documented in `notebooks/02_preprocessing.ipynb` and aligned with `docs/PLAN.md`
 
 For the Revision 2 upgrade spanning multi-source preprocessing (**Track A**, **Track B1** CDC BRFSS 2015 full raw data, and **Track B2** BRFSS 2021 temporal external validation), True Nested Cross-Fitting (`5 Outer × 4 Inner`), model architecture selection (`CatBoost`, `XGBoost`, `LightGBM`, Deep Tabular, `Spline LR`), and honest 3-tier SHAP governance, see:
 - [v2_pipeline_guide.md](v2_pipeline_guide.md) — distilled implementation guide for preprocessing, analysis process, and recommended models.
-- [PLAN_v2.md](../PLAN_v2.md) — full authoritative Revision 2 specification and adversarial review log.
+- [PLAN_v2.md](PLAN_v2.md) — full authoritative Revision 2 specification and adversarial review log.

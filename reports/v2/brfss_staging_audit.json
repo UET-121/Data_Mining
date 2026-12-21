@@ -1,0 +1,769 @@
+{
+  "schema_version": "1.0.0",
+  "deduplicate": true,
+  "harmonized_feature_count": 45,
+  "harmonized_features": [
+    "HighBP",
+    "HighChol",
+    "CholCheck",
+    "BMI",
+    "Smoker",
+    "Stroke",
+    "HeartDiseaseorAttack",
+    "PhysActivity",
+    "Fruits",
+    "Veggies",
+    "HvyAlcoholConsump",
+    "AnyHealthcare",
+    "NoDocbcCost",
+    "GenHlth",
+    "MentHlth",
+    "PhysHlth",
+    "DiffWalk",
+    "Sex",
+    "Age",
+    "Education",
+    "Income",
+    "Height_cm",
+    "Weight_kg",
+    "SleepHours",
+    "Race",
+    "Marital",
+    "Employment",
+    "RentHome",
+    "Veteran",
+    "Children",
+    "UseSmokelessTobacco",
+    "PhysActivityIndex",
+    "DrinkAny30d",
+    "Income_raw",
+    "PoorHlth",
+    "DiffConcentrate",
+    "DiffDress",
+    "DiffAlone",
+    "Arthritis",
+    "Asthma",
+    "Depression",
+    "COPD",
+    "SkinCancer",
+    "OtherCancer",
+    "KidneyDisease"
+  ],
+  "years": {
+    "2011": {
+      "year": 2011,
+      "raw_file": "/home/leduc1009/Data_Mining/data/raw/brfss/2011/LLCP2011.XPT",
+      "output_file": "/home/leduc1009/Data_Mining/data/processed/brfss_staging/brfss_2011.parquet",
+      "output_size_mb": 10.93,
+      "rows_in": 506467,
+      "rows_dropped_invalid_target": 1937,
+      "rows_gestational_only_kept_as_0": 4828,
+      "deduplication": {
+        "rows_before": 504530,
+        "exact_duplicates_dropped": 274,
+        "exact_duplicates_by_class": {
+          "0": 270,
+          "1": 1,
+          "2": 3
+        },
+        "rows_after": 504256
+      },
+      "conflict_groups": 10,
+      "conflict_rows": 20,
+      "class_counts": {
+        "0": 433620,
+        "1": 8178,
+        "2": 62458
+      },
+      "absent_core21_cols": [
+        "DiffWalk"
+      ],
+      "anthropometry": {
+        "n_checked": 476733,
+        "pct_within_0_5": 99.9994,
+        "max_abs_err": 0.6757
+      },
+      "polarity": {
+        "passed": true,
+        "p_d2_highbp_1_vs_0": [
+          0.23342,
+          0.05112
+        ],
+        "p_d2_genhlth_5_vs_1": [
+          0.349106,
+          0.020702
+        ],
+        "p_d2_age_13_vs_1": [
+          0.170269,
+          0.010729
+        ],
+        "p_d2_physact_1_vs_0": [
+          0.103198,
+          0.179274
+        ]
+      },
+      "missing_pct": {
+        "HighBP": 0.258,
+        "HighChol": 14.663,
+        "CholCheck": 3.024,
+        "BMI": 5.458,
+        "Smoker": 0.448,
+        "Stroke": 0.256,
+        "HeartDiseaseorAttack": 0.877,
+        "PhysActivity": 4.518,
+        "Fruits": 3.712,
+        "Veggies": 3.938,
+        "HvyAlcoholConsump": 7.287,
+        "AnyHealthcare": 0.325,
+        "NoDocbcCost": 0.258,
+        "GenHlth": 0.394,
+        "MentHlth": 1.925,
+        "PhysHlth": 2.401,
+        "DiffWalk": 100.0,
+        "Sex": 0.0,
+        "Age": 0.975,
+        "Education": 0.378,
+        "Income": 14.522,
+        "Height_cm": 1.375,
+        "Weight_kg": 4.23,
+        "SleepHours": 95.563,
+        "Race": 1.201,
+        "Marital": 0.514,
+        "Employment": 0.509,
+        "RentHome": 1.586,
+        "Veteran": 0.099,
+        "Children": 0.482,
+        "UseSmokelessTobacco": 0.082,
+        "PhysActivityIndex": 100.0,
+        "DrinkAny30d": 6.628,
+        "Income_raw": 14.522,
+        "PoorHlth": 1.364,
+        "DiffConcentrate": 100.0,
+        "DiffDress": 100.0,
+        "DiffAlone": 100.0,
+        "Arthritis": 0.621,
+        "Asthma": 0.294,
+        "Depression": 0.436,
+        "COPD": 0.516,
+        "SkinCancer": 0.237,
+        "OtherCancer": 0.212,
+        "KidneyDisease": 0.315
+      }
+    },
+    "2013": {
+      "year": 2013,
+      "raw_file": "/home/leduc1009/Data_Mining/data/raw/brfss/2013/LLCP2013.XPT",
+      "output_file": "/home/leduc1009/Data_Mining/data/processed/brfss_staging/brfss_2013.parquet",
+      "output_size_mb": 11.66,
+      "rows_in": 491773,
+      "rows_dropped_invalid_target": 831,
+      "rows_gestational_only_kept_as_0": 4607,
+      "deduplication": {
+        "rows_before": 490942,
+        "exact_duplicates_dropped": 70,
+        "exact_duplicates_by_class": {
+          "0": 69,
+          "1": 0,
+          "2": 1
+        },
+        "rows_after": 490872
+      },
+      "conflict_groups": 1,
+      "conflict_rows": 2,
+      "class_counts": {
+        "0": 419932,
+        "1": 8596,
+        "2": 62344
+      },
+      "absent_core21_cols": [],
+      "anthropometry": {
+        "n_checked": 464206,
+        "pct_within_0_5": 99.9998,
+        "max_abs_err": 0.5302
+      },
+      "polarity": {
+        "passed": true,
+        "p_d2_highbp_1_vs_0": [
+          0.237613,
+          0.051585
+        ],
+        "p_d2_genhlth_5_vs_1": [
+          0.352907,
+          0.022711
+        ],
+        "p_d2_age_13_vs_1": [
+          0.18132,
+          0.010392
+        ],
+        "p_d2_physact_1_vs_0": [
+          0.105337,
+          0.187509
+        ]
+      },
+      "missing_pct": {
+        "HighBP": 0.265,
+        "HighChol": 14.519,
+        "CholCheck": 2.881,
+        "BMI": 5.432,
+        "Smoker": 3.017,
+        "Stroke": 0.263,
+        "HeartDiseaseorAttack": 0.9,
+        "PhysActivity": 6.904,
+        "Fruits": 8.375,
+        "Veggies": 10.038,
+        "HvyAlcoholConsump": 4.835,
+        "AnyHealthcare": 0.381,
+        "NoDocbcCost": 0.245,
+        "GenHlth": 0.396,
+        "MentHlth": 1.744,
+        "PhysHlth": 2.216,
+        "DiffWalk": 2.577,
+        "Sex": 0.0,
+        "Age": 0.942,
+        "Education": 0.45,
+        "Income": 14.475,
+        "Height_cm": 1.528,
+        "Weight_kg": 4.185,
+        "SleepHours": 1.485,
+        "Race": 1.724,
+        "Marital": 0.681,
+        "Employment": 0.677,
+        "RentHome": 1.699,
+        "Veteran": 0.142,
+        "Children": 0.45,
+        "UseSmokelessTobacco": 2.839,
+        "PhysActivityIndex": 10.369,
+        "DrinkAny30d": 3.979,
+        "Income_raw": 14.475,
+        "PoorHlth": 1.202,
+        "DiffConcentrate": 2.62,
+        "DiffDress": 2.448,
+        "DiffAlone": 2.695,
+        "Arthritis": 0.567,
+        "Asthma": 0.282,
+        "Depression": 0.424,
+        "COPD": 0.512,
+        "SkinCancer": 0.229,
+        "OtherCancer": 0.199,
+        "KidneyDisease": 0.303
+      }
+    },
+    "2015": {
+      "year": 2015,
+      "raw_file": "/home/leduc1009/Data_Mining/data/raw/2015.csv",
+      "output_file": "/home/leduc1009/Data_Mining/data/processed/brfss_staging/brfss_2015.parquet",
+      "output_size_mb": 10.38,
+      "rows_in": 441456,
+      "rows_dropped_invalid_target": 798,
+      "rows_gestational_only_kept_as_0": 3608,
+      "deduplication": {
+        "rows_before": 440658,
+        "exact_duplicates_dropped": 219,
+        "exact_duplicates_by_class": {
+          "0": 219,
+          "1": 0,
+          "2": 0
+        },
+        "rows_after": 440439
+      },
+      "conflict_groups": 12,
+      "conflict_rows": 24,
+      "class_counts": {
+        "0": 375493,
+        "1": 7690,
+        "2": 57256
+      },
+      "absent_core21_cols": [],
+      "anthropometry": {
+        "n_checked": 403265,
+        "pct_within_0_5": 99.9998,
+        "max_abs_err": 0.5572
+      },
+      "polarity": {
+        "passed": true,
+        "p_d2_highbp_1_vs_0": [
+          0.241334,
+          0.054188
+        ],
+        "p_d2_genhlth_5_vs_1": [
+          0.355859,
+          0.024236
+        ],
+        "p_d2_age_13_vs_1": [
+          0.180435,
+          0.009402
+        ],
+        "p_d2_physact_1_vs_0": [
+          0.108452,
+          0.192556
+        ]
+      },
+      "missing_pct": {
+        "HighBP": 0.286,
+        "HighChol": 14.172,
+        "CholCheck": 3.458,
+        "BMI": 8.44,
+        "Smoker": 3.953,
+        "Stroke": 0.262,
+        "HeartDiseaseorAttack": 0.858,
+        "PhysActivity": 8.584,
+        "Fruits": 9.874,
+        "Veggies": 11.552,
+        "HvyAlcoholConsump": 5.802,
+        "AnyHealthcare": 0.41,
+        "NoDocbcCost": 0.266,
+        "GenHlth": 0.279,
+        "MentHlth": 1.667,
+        "PhysHlth": 2.198,
+        "DiffWalk": 3.284,
+        "Sex": 0.0,
+        "Age": 1.187,
+        "Education": 0.4,
+        "Income": 17.963,
+        "Height_cm": 3.462,
+        "Weight_kg": 6.969,
+        "SleepHours": 100.0,
+        "Race": 1.666,
+        "Marital": 0.685,
+        "Employment": 0.847,
+        "RentHome": 0.7,
+        "Veteran": 0.183,
+        "Children": 0.813,
+        "UseSmokelessTobacco": 3.798,
+        "PhysActivityIndex": 12.031,
+        "DrinkAny30d": 4.88,
+        "Income_raw": 17.963,
+        "PoorHlth": 1.132,
+        "DiffConcentrate": 3.295,
+        "DiffDress": 3.132,
+        "DiffAlone": 3.429,
+        "Arthritis": 0.596,
+        "Asthma": 0.306,
+        "Depression": 0.462,
+        "COPD": 0.502,
+        "SkinCancer": 0.254,
+        "OtherCancer": 0.214,
+        "KidneyDisease": 0.318
+      }
+    },
+    "2017": {
+      "year": 2017,
+      "raw_file": "/home/leduc1009/Data_Mining/data/raw/brfss/2017/LLCP2017.XPT",
+      "output_file": "/home/leduc1009/Data_Mining/data/processed/brfss_staging/brfss_2017.parquet",
+      "output_size_mb": 10.59,
+      "rows_in": 450016,
+      "rows_dropped_invalid_target": 797,
+      "rows_gestational_only_kept_as_0": 3283,
+      "deduplication": {
+        "rows_before": 449219,
+        "exact_duplicates_dropped": 648,
+        "exact_duplicates_by_class": {
+          "0": 537,
+          "1": 18,
+          "2": 93
+        },
+        "rows_after": 448571
+      },
+      "conflict_groups": 8,
+      "conflict_rows": 16,
+      "class_counts": {
+        "0": 380010,
+        "1": 8214,
+        "2": 60347
+      },
+      "absent_core21_cols": [],
+      "anthropometry": {
+        "n_checked": 412296,
+        "pct_within_0_5": 99.9995,
+        "max_abs_err": 0.66
+      },
+      "polarity": {
+        "passed": true,
+        "p_d2_highbp_1_vs_0": [
+          0.248404,
+          0.057464
+        ],
+        "p_d2_genhlth_5_vs_1": [
+          0.359511,
+          0.025713
+        ],
+        "p_d2_age_13_vs_1": [
+          0.188072,
+          0.011277
+        ],
+        "p_d2_physact_1_vs_0": [
+          0.110762,
+          0.200557
+        ]
+      },
+      "missing_pct": {
+        "HighBP": 0.284,
+        "HighChol": 7.043,
+        "CholCheck": 4.816,
+        "BMI": 8.087,
+        "Smoker": 4.051,
+        "Stroke": 0.27,
+        "HeartDiseaseorAttack": 0.882,
+        "PhysActivity": 7.584,
+        "Fruits": 8.716,
+        "Veggies": 10.518,
+        "HvyAlcoholConsump": 6.683,
+        "AnyHealthcare": 0.39,
+        "NoDocbcCost": 0.285,
+        "GenHlth": 0.252,
+        "MentHlth": 1.59,
+        "PhysHlth": 2.065,
+        "DiffWalk": 3.436,
+        "Sex": 0.062,
+        "Age": 1.337,
+        "Education": 0.369,
+        "Income": 16.633,
+        "Height_cm": 3.614,
+        "Weight_kg": 6.6,
+        "SleepHours": 89.011,
+        "Race": 1.93,
+        "Marital": 0.686,
+        "Employment": 0.813,
+        "RentHome": 0.638,
+        "Veteran": 0.156,
+        "Children": 0.78,
+        "UseSmokelessTobacco": 3.839,
+        "PhysActivityIndex": 11.117,
+        "DrinkAny30d": 5.69,
+        "Income_raw": 16.633,
+        "PoorHlth": 1.056,
+        "DiffConcentrate": 3.505,
+        "DiffDress": 3.336,
+        "DiffAlone": 3.614,
+        "Arthritis": 0.581,
+        "Asthma": 0.294,
+        "Depression": 0.435,
+        "COPD": 0.473,
+        "SkinCancer": 0.234,
+        "OtherCancer": 0.208,
+        "KidneyDisease": 0.31
+      }
+    },
+    "2019": {
+      "year": 2019,
+      "raw_file": "/home/leduc1009/Data_Mining/data/raw/brfss/2019/LLCP2019.XPT",
+      "output_file": "/home/leduc1009/Data_Mining/data/processed/brfss_staging/brfss_2019.parquet",
+      "output_size_mb": 9.99,
+      "rows_in": 418268,
+      "rows_dropped_invalid_target": 845,
+      "rows_gestational_only_kept_as_0": 3782,
+      "deduplication": {
+        "rows_before": 417423,
+        "exact_duplicates_dropped": 192,
+        "exact_duplicates_by_class": {
+          "0": 189,
+          "1": 0,
+          "2": 3
+        },
+        "rows_after": 417231
+      },
+      "conflict_groups": 13,
+      "conflict_rows": 26,
+      "class_counts": {
+        "0": 350684,
+        "1": 9149,
+        "2": 57398
+      },
+      "absent_core21_cols": [],
+      "anthropometry": {
+        "n_checked": 381201,
+        "pct_within_0_5": 99.999,
+        "max_abs_err": 0.6288
+      },
+      "polarity": {
+        "passed": true,
+        "p_d2_highbp_1_vs_0": [
+          0.251143,
+          0.05969
+        ],
+        "p_d2_genhlth_5_vs_1": [
+          0.357386,
+          0.028174
+        ],
+        "p_d2_age_13_vs_1": [
+          0.191378,
+          0.011461
+        ],
+        "p_d2_physact_1_vs_0": [
+          0.114513,
+          0.203841
+        ]
+      },
+      "missing_pct": {
+        "HighBP": 0.342,
+        "HighChol": 6.899,
+        "CholCheck": 5.844,
+        "BMI": 8.635,
+        "Smoker": 4.385,
+        "Stroke": 0.266,
+        "HeartDiseaseorAttack": 0.981,
+        "PhysActivity": 5.217,
+        "Fruits": 10.607,
+        "Veggies": 12.711,
+        "HvyAlcoholConsump": 6.572,
+        "AnyHealthcare": 0.484,
+        "NoDocbcCost": 0.278,
+        "GenHlth": 0.24,
+        "MentHlth": 2.082,
+        "PhysHlth": 2.471,
+        "DiffWalk": 3.621,
+        "Sex": 0.0,
+        "Age": 1.566,
+        "Education": 0.419,
+        "Income": 19.003,
+        "Height_cm": 4.422,
+        "Weight_kg": 7.054,
+        "SleepHours": 100.0,
+        "Race": 2.105,
+        "Marital": 0.808,
+        "Employment": 1.521,
+        "RentHome": 0.787,
+        "Veteran": 0.549,
+        "Children": 2.009,
+        "UseSmokelessTobacco": 4.114,
+        "PhysActivityIndex": 10.863,
+        "DrinkAny30d": 5.486,
+        "Income_raw": 19.003,
+        "PoorHlth": 1.547,
+        "DiffConcentrate": 3.697,
+        "DiffDress": 3.552,
+        "DiffAlone": 3.889,
+        "Arthritis": 0.557,
+        "Asthma": 0.313,
+        "Depression": 0.498,
+        "COPD": 0.493,
+        "SkinCancer": 0.28,
+        "OtherCancer": 0.237,
+        "KidneyDisease": 0.333
+      }
+    },
+    "2023": {
+      "year": 2023,
+      "raw_file": "/home/leduc1009/Data_Mining/data/raw/brfss/2023/LLCP2023.XPT",
+      "output_file": "/home/leduc1009/Data_Mining/data/processed/brfss_staging/brfss_2023.parquet",
+      "output_size_mb": 9.88,
+      "rows_in": 433323,
+      "rows_dropped_invalid_target": 984,
+      "rows_gestational_only_kept_as_0": 3253,
+      "deduplication": {
+        "rows_before": 432339,
+        "exact_duplicates_dropped": 368,
+        "exact_duplicates_by_class": {
+          "0": 324,
+          "1": 0,
+          "2": 44
+        },
+        "rows_after": 431971
+      },
+      "conflict_groups": 7,
+      "conflict_rows": 14,
+      "class_counts": {
+        "0": 361635,
+        "1": 10594,
+        "2": 59742
+      },
+      "absent_core21_cols": [
+        "Fruits",
+        "Veggies"
+      ],
+      "anthropometry": {
+        "n_checked": 391590,
+        "pct_within_0_5": 99.9995,
+        "max_abs_err": 0.6288
+      },
+      "polarity": {
+        "passed": true,
+        "p_d2_highbp_1_vs_0": [
+          0.248971,
+          0.061855
+        ],
+        "p_d2_genhlth_5_vs_1": [
+          0.355071,
+          0.031281
+        ],
+        "p_d2_age_13_vs_1": [
+          0.192292,
+          0.011651
+        ],
+        "p_d2_physact_1_vs_0": [
+          0.109851,
+          0.224235
+        ]
+      },
+      "missing_pct": {
+        "HighBP": 0.398,
+        "HighChol": 12.648,
+        "CholCheck": 6.067,
+        "BMI": 9.348,
+        "Smoker": 5.17,
+        "Stroke": 0.282,
+        "HeartDiseaseorAttack": 0.999,
+        "PhysActivity": 0.277,
+        "Fruits": 100.0,
+        "Veggies": 100.0,
+        "HvyAlcoholConsump": 7.534,
+        "AnyHealthcare": 4.272,
+        "NoDocbcCost": 0.34,
+        "GenHlth": 0.283,
+        "MentHlth": 1.848,
+        "PhysHlth": 2.47,
+        "DiffWalk": 4.079,
+        "Sex": 0.0,
+        "Age": 1.754,
+        "Education": 0.509,
+        "Income": 19.911,
+        "Height_cm": 5.058,
+        "Weight_kg": 7.827,
+        "SleepHours": 100.0,
+        "Race": 2.172,
+        "Marital": 0.958,
+        "Employment": 1.739,
+        "RentHome": 0.913,
+        "Veteran": 0.565,
+        "Children": 2.061,
+        "UseSmokelessTobacco": 4.876,
+        "PhysActivityIndex": 13.887,
+        "DrinkAny30d": 6.869,
+        "Income_raw": 19.911,
+        "PoorHlth": 1.295,
+        "DiffConcentrate": 4.138,
+        "DiffDress": 4.041,
+        "DiffAlone": 4.436,
+        "Arthritis": 0.522,
+        "Asthma": 0.335,
+        "Depression": 0.533,
+        "COPD": 0.414,
+        "SkinCancer": 0.614,
+        "OtherCancer": 0.479,
+        "KidneyDisease": 0.373
+      }
+    }
+  },
+  "extended_merged": {
+    "years": [
+      2011,
+      2013,
+      2017,
+      2019,
+      2023
+    ],
+    "output_file": "/home/leduc1009/Data_Mining/data/processed/brfss_staging/brfss_extended_clean.parquet",
+    "output_size_mb": 50.23,
+    "deduplication": {
+      "rows_before": 2292901,
+      "exact_duplicates_dropped": 281,
+      "exact_duplicates_by_class": {
+        "0": 281,
+        "1": 0,
+        "2": 0
+      },
+      "rows_after": 2292620
+    },
+    "conflict_groups": 59,
+    "conflict_rows": 118,
+    "rows_by_year": {
+      "2011": 504256,
+      "2013": 490872,
+      "2017": 448558,
+      "2019": 416965,
+      "2023": 431969
+    },
+    "class_counts": {
+      "0": 1945600,
+      "1": 44731,
+      "2": 302289
+    },
+    "universal_core_cols": [
+      "HighBP",
+      "HighChol",
+      "CholCheck",
+      "BMI",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "MentHlth",
+      "PhysHlth",
+      "Sex",
+      "Age",
+      "Education",
+      "Income"
+    ],
+    "universal_core_count": 18,
+    "missing_pct_overall": {
+      "HighBP": 0.306,
+      "HighChol": 11.35,
+      "CholCheck": 4.431,
+      "BMI": 7.274,
+      "Smoker": 3.306,
+      "Stroke": 0.267,
+      "HeartDiseaseorAttack": 0.925,
+      "PhysActivity": 4.954,
+      "Fruits": 25.083,
+      "Veggies": 26.225,
+      "HvyAlcoholConsump": 6.558,
+      "AnyHealthcare": 1.122,
+      "NoDocbcCost": 0.28,
+      "GenHlth": 0.318,
+      "MentHlth": 1.835,
+      "PhysHlth": 2.322,
+      "DiffWalk": 24.643,
+      "Sex": 0.012,
+      "Age": 1.293,
+      "Education": 0.424,
+      "Income": 16.753,
+      "Height_cm": 3.091,
+      "Weight_kg": 5.872,
+      "SleepHours": 75.782,
+      "Race": 1.803,
+      "Marital": 0.721,
+      "Employment": 1.02,
+      "RentHome": 1.153,
+      "Veteran": 0.289,
+      "Children": 1.107,
+      "UseSmokelessTobacco": 3.041,
+      "PhysActivityIndex": 30.98,
+      "DrinkAny30d": 5.712,
+      "Income_raw": 16.753,
+      "PoorHlth": 1.29,
+      "DiffConcentrate": 24.69,
+      "DiffDress": 24.576,
+      "DiffAlone": 24.819,
+      "Arthritis": 0.571,
+      "Asthma": 0.302,
+      "Depression": 0.463,
+      "COPD": 0.483,
+      "SkinCancer": 0.313,
+      "OtherCancer": 0.263,
+      "KidneyDisease": 0.325
+    },
+    "polarity": {
+      "passed": true,
+      "p_d2_highbp_1_vs_0": [
+        0.243452,
+        0.056033
+      ],
+      "p_d2_genhlth_5_vs_1": [
+        0.354451,
+        0.025233
+      ],
+      "p_d2_age_13_vs_1": [
+        0.184247,
+        0.011103
+      ],
+      "p_d2_physact_1_vs_0": [
+        0.108473,
+        0.19795
+      ]
+    }
+  }
+}
