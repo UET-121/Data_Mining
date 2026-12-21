@@ -13,3 +13,4 @@ data/processed/*
 !data/processed/.gitkeep
 models/*.joblib
 *.zip
+graphify-out/*
