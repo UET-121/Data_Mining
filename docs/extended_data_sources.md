@@ -60,8 +60,6 @@ Nhãn dựng lại theo quy ước Teboul mà repo đã ghi trong `PLAN_v2.md`: 
 5. **Ánh xạ biến:** lập bảng tên biến theo năm × 21 biến lõi, dùng chung bộ giải mã của `brfss_raw.py` (Task 9 trong `PLAN_v2.md`).
 6. **NHANES:** tải các file `DEMO`, `DIQ`, `GHB`, `GLU`, `BMX`, `BPQ` của hai chu kỳ, rồi nối theo `SEQN`.
 
-Câu hỏi cần nhóm chốt: dùng dữ liệu nhiều năm để *train* (trộn các năm) hay chỉ để *kiểm định theo thời gian* (train trên năm cũ, test trên năm mới)?
-
 ## Nguồn tham khảo
 
 - [CDC – BRFSS Annual Survey Data (danh sách các năm)](https://www.cdc.gov/brfss/annual_data/annual_data.htm)

@@ -1,0 +1,40 @@
+{
+  "source": "brfss_years",
+  "title": "CDC BRFSS LLCP extended annual XPT files (non-overlapping years)",
+  "excluded_overlap_years": [
+    2015,
+    2021
+  ],
+  "years": {
+    "2011": {
+      "file": "2011/LLCP2011.XPT",
+      "source_url": "https://www.cdc.gov/brfss/annual_data/2011/files/LLCP2011XPT.ZIP",
+      "size": 1191274720,
+      "sha256": "a33c376f20eed72cfb552713dbb26204d7035b6f4bbfb7092da8b691ed791efc"
+    },
+    "2013": {
+      "file": "2013/LLCP2013.XPT",
+      "source_url": "https://www.cdc.gov/brfss/annual_data/2013/files/LLCP2013XPT.ZIP",
+      "size": 893107600,
+      "sha256": "e4bdf71290ac70353e6cc52a74f06cef00265d66cae4266a65c71be54ead5011"
+    },
+    "2017": {
+      "file": "2017/LLCP2017.XPT",
+      "source_url": "https://www.cdc.gov/brfss/annual_data/2017/files/LLCP2017XPT.zip",
+      "size": 1288446720,
+      "sha256": "09bbdc4bcef8b801cd8c4383b861658ddc89179fadfcd661eef33118aeab2bc9"
+    },
+    "2019": {
+      "file": "2019/LLCP2019.XPT",
+      "source_url": "https://www.cdc.gov/brfss/annual_data/2019/files/LLCP2019XPT.zip",
+      "size": 1136901120,
+      "sha256": "0bd464a81ce6f516fa1dbfc2c71babcfc04a5e2d5c2ac93b05e9933a25bb28fb"
+    },
+    "2023": {
+      "file": "2023/LLCP2023.XPT",
+      "source_url": "https://www.cdc.gov/brfss/annual_data/2023/files/LLCP2023XPT.zip",
+      "size": 1205554400,
+      "sha256": "3d3bf8ef5195bde227828ddc4c90745b76e8b304f8f5b9a043b6d99895fd1615"
+    }
+  }
+}

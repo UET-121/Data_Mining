@@ -1,6 +1,6 @@
 # Hướng dẫn Quy trình V2: Tiền xử lý Đa nguồn, Phân tích Dữ liệu & Kiến trúc Mô hình
 
-> **Nguồn chuẩn (Authoritative Spec):** [PLAN_v2.md](../PLAN_v2.md) (**Revision 2** — hậu kiểm định phản biện cross-model).  
+> **Nguồn chuẩn (Authoritative Spec):** [PLAN_v2.md](PLAN_v2.md) (**Revision 2** — hậu kiểm định phản biện cross-model).  
 > **Kế thừa & bảo toàn v1:** [PLAN.md](PLAN.md) và toàn bộ mã nguồn/artifact v1 (`src/data_mining/features.py`, `models/final_model_bundle.joblib`, `reports/experiments.csv`) được giữ nguyên làm mốc đối chiếu bắt buộc.  
 > **Trạng thái:** Tài liệu kỹ thuật hướng dẫn triển khai V2 (*Proposed*).  
 > **Tuyên bố y khoa:** *"This application is for educational and research purposes only and does not replace professional medical diagnosis."*

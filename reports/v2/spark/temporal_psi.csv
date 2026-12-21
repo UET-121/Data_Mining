@@ -1,0 +1,17 @@
+feature,base_year,target_year,psi,shift_severity
+Age,2011,2023,0.04797,low
+Age,2017,2023,0.016963,low
+GenHlth,2011,2023,0.010396,low
+GenHlth,2017,2023,0.004329,low
+HighBP,2011,2023,0.000956,low
+HighBP,2017,2023,0.000485,low
+HighChol,2011,2023,0.00428,low
+HighChol,2017,2023,0.042465,low
+Income,2011,2023,0.203463,moderate
+Income,2017,2023,0.095024,low
+Sex,2011,2023,0.024893,low
+Sex,2017,2023,0.007161,low
+PhysActivity,2011,2023,0.122897,moderate
+PhysActivity,2017,2023,0.251571,high
+BMI,2011,2023,0.038571,low
+BMI,2017,2023,0.004181,low

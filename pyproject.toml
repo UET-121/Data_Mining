@@ -28,6 +28,7 @@ dependencies = [
     "pyarrow>=17.0",
     "nbformat>=5.10",
     "nbclient>=0.10",
+    "pyspark>=4.3.0",
 ]
 
 [dependency-groups]

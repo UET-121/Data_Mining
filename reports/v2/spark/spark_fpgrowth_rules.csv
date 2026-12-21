@@ -1,0 +1,51 @@
+antecedent_str,consequent_str,support,confidence,lift,consequent_base_rate
+BMI_Obese + HeartDisease=1 + KidneyDisease=1,Diabetes=2,0.00295,0.647822,4.6784,0.131853
+BMI_Obese + GenHlth_Poor + KidneyDisease=1,Diabetes=2,0.005232,0.603668,4.3595,0.131853
+BMI_Obese + HighChol=1 + KidneyDisease=1,Diabetes=2,0.005412,0.581704,4.2009,0.131853
+GenHlth_Poor + HeartDisease=1 + KidneyDisease=1,Diabetes=2,0.004243,0.56683,4.0935,0.131853
+BMI_Obese + KidneyDisease=1 + LowIncome,Diabetes=2,0.002133,0.562847,4.0647,0.131853
+HeartDisease=1 + KidneyDisease=1 + NoPhysActivity,Diabetes=2,0.002901,0.561785,4.057,0.131853
+BMI_Obese + KidneyDisease=1 + NoPhysActivity,Diabetes=2,0.003939,0.561366,4.054,0.131853
+BMI_Obese + HighBP=1 + KidneyDisease=1,Diabetes=2,0.006776,0.561085,4.052,0.131853
+GenHlth_Poor + HighChol=1 + KidneyDisease=1,Diabetes=2,0.006835,0.554046,4.0011,0.131853
+HeartDisease=1 + HighChol=1 + KidneyDisease=1,Diabetes=2,0.004257,0.553748,3.999,0.131853
+Age_65plus + BMI_Obese + KidneyDisease=1,Diabetes=2,0.00447,0.552548,3.9903,0.131853
+HeartDisease=1 + HighBP=1 + KidneyDisease=1,Diabetes=2,0.005111,0.546483,3.9465,0.131853
+BMI_Obese + GenHlth_Poor + HeartDisease=1,Diabetes=2,0.009707,0.53749,3.8816,0.131853
+GenHlth_Poor + HighBP=1 + KidneyDisease=1,Diabetes=2,0.008459,0.531931,3.8414,0.131853
+HighChol=1 + KidneyDisease=1 + LowIncome,Diabetes=2,0.002786,0.525171,3.7926,0.131853
+HeartDisease=1 + KidneyDisease=1,Diabetes=2,0.005702,0.52086,3.7615,0.131853
+HighChol=1 + KidneyDisease=1 + NoPhysActivity,Diabetes=2,0.00485,0.516112,3.7272,0.131853
+BMI_Obese + KidneyDisease=1,Diabetes=2,0.007667,0.514699,3.717,0.131853
+GenHlth_Poor + KidneyDisease=1 + NoPhysActivity,Diabetes=2,0.005174,0.510554,3.687,0.131853
+BMI_Obese + HeartDisease=1 + LowIncome,Diabetes=2,0.004351,0.510206,3.6845,0.131853
+Age_65plus + HeartDisease=1 + KidneyDisease=1,Diabetes=2,0.003897,0.509339,3.6783,0.131853
+HighBP=1 + KidneyDisease=1 + LowIncome,Diabetes=2,0.003457,0.50685,3.6603,0.131853
+Age_65plus + GenHlth_Poor + KidneyDisease=1,Diabetes=2,0.005695,0.504771,3.6453,0.131853
+HighBP=1 + KidneyDisease=1 + NoPhysActivity,Diabetes=2,0.006147,0.503037,3.6328,0.131853
+Age_40_64 + BMI_Obese + KidneyDisease=1,Diabetes=2,0.003025,0.502511,3.629,0.131853
+Age_65plus + BMI_Obese + HighChol=1,Diabetes=1,0.002123,0.039861,1.9453,0.019511
+BMI_Obese + GenHlth_Poor + HighBP=1,Diabetes=1,0.002257,0.03971,1.938,0.019511
+Age_40_64 + GenHlth_Poor + HighBP=1,Diabetes=1,0.00209,0.039329,1.9194,0.019511
+BMI_Obese + HighBP=1 + HighChol=1,Diabetes=1,0.003593,0.039177,1.912,0.019511
+BMI_Obese + GenHlth_Poor,Diabetes=1,0.003138,0.038602,1.8839,0.019511
+HighChol=1 + LowIncome,Diabetes=1,0.00224,0.038072,1.8581,0.019511
+BMI_Obese + HighChol=1,Diabetes=1,0.004907,0.037907,1.85,0.019511
+Age_65plus + BMI_Obese + HighBP=1,Diabetes=1,0.002618,0.037815,1.8455,0.019511
+GenHlth_Poor + HighBP=1 + HighChol=1,Diabetes=1,0.002888,0.03763,1.8365,0.019511
+GenHlth_Poor + HighChol=1,Diabetes=1,0.003787,0.037461,1.8282,0.019511
+Age_40_64 + BMI_Obese + HighChol=1,Diabetes=1,0.002476,0.037456,1.828,0.019511
+BMI_Obese + GenHlth_Fair + HighBP=1,Diabetes=1,0.002279,0.036513,1.7819,0.019511
+Age_65plus + BMI_Obese,Diabetes=1,0.003416,0.036473,1.78,0.019511
+BMI_Obese + HighBP=1 + NoPhysActivity,Diabetes=1,0.002185,0.036165,1.765,0.019511
+BMI_Obese + HighBP=1,Diabetes=1,0.005793,0.03573,1.7437,0.019511
+Age_40_64 + BMI_Obese + HighBP=1,Diabetes=1,0.002816,0.035728,1.7436,0.019511
+Age_40_64 + GenHlth_Poor,Diabetes=1,0.003124,0.035169,1.7164,0.019511
+GenHlth_Poor + HighBP=1,Diabetes=1,0.004376,0.035075,1.7118,0.019511
+HighBP=1 + LowIncome,Diabetes=1,0.002605,0.034993,1.7078,0.019511
+GenHlth_Fair + HighBP=1 + HighChol=1,Diabetes=1,0.002937,0.034759,1.6963,0.019511
+HighBP=1 + HighChol=1 + NoPhysActivity,Diabetes=1,0.002635,0.034593,1.6883,0.019511
+Age_65plus + GenHlth_Fair + HighChol=1,Diabetes=1,0.002211,0.034261,1.672,0.019511
+GenHlth_Poor + HighBP=1 + NoPhysActivity,Diabetes=1,0.002008,0.034156,1.6669,0.019511
+Age_40_64 + HighBP=1 + HighChol=1,Diabetes=1,0.003104,0.034112,1.6648,0.019511
+GenHlth_Poor + LowIncome,Diabetes=1,0.002112,0.034016,1.6601,0.019511

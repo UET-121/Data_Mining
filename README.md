@@ -17,15 +17,24 @@ Data_Mining/
 │   ├── ui/                           # Modular design system (theme, content, state, components, charts, views)
 │   └── streamlit_app.py              # GlucoLens multi-page Streamlit entrypoint
 ├── data/
-│   ├── raw/                          # Raw CSV (excluded from git)
-│   └── processed/                    # Stratified 80/20 splits & row indices (excluded from git)
+│   ├── manifests/                    # Committable sizes + SHA-256 manifests (Tracks A/B1/B2, BRFSS, NHANES)
+│   ├── raw/                          # Raw CSV/XPT (excluded from git)
+│   └── processed/                    # Splits, BRFSS staging/Spark Gold & NHANES Parquets (excluded from git)
 ├── docs/
 │   ├── PLAN.md                       # Master 5-member project specification (v1)
+│   ├── PLAN_v2.md                    # Authoritative V2 Revision 2 specification
 │   ├── v2_pipeline_guide.md          # V2 guide: multi-source preprocessing, analysis process & models
+│   ├── extended_data_sources.md      # Survey of non-overlapping extended data sources (BRFSS 2011-2023, NHANES, NHIS)
 │   ├── research_notes.md             # Literature review & preprocessing governance
 │   └── technical_notes_unsupervised_app.md
-├── PLAN_v2.md                        # Authoritative V2 Revision 2 specification
-├── scripts/                          # Reproducible CLI scripts (download_<source>.py, refit_v2_local.py)
+├── scripts/                          # Reproducible CLI scripts (download, staging, Spark ETL, NHANES, Parquet EDA)
+│   ├── download_track_{a,b1,b2}.py   # Track A/B1/B2 Kaggle downloaders & manifest verifiers
+│   ├── download_brfss_years.py       # CDC BRFSS extended annual XPT verifier/downloader
+│   ├── download_nhanes.py            # CDC/NCHS NHANES XPT downloader
+│   ├── build_brfss_staging.py        # Chunk-streaming XPT/CSV -> clean Zstd Parquet harmonizer
+│   ├── spark_brfss_etl.py            # PySpark 4.1.1 ETL, PSI/audits, Gold Parquet & MLlib (local[*] / hdfs://)
+│   ├── run_nhanes_validation.py      # NHANES self-report vs ADA lab audit & signal-ceiling CV
+│   └── analyze_parquet_eda.py        # Pre-modeling deep EDA across all Parquet datasets
 ├── models/                           # Serialized joblib artifacts (excluded from git)
 │   ├── cluster_model.joblib
 │   └── final_model_bundle.joblib
@@ -38,12 +47,16 @@ Data_Mining/
 │   ├── 06_advanced_models.ipynb      # Ensembles, GBDTs, Optuna, Flat/Hier/Ordinal/OvR, thresholds
 │   └── 07_explainability.ipynb       # Single final test eval, SHAP, error & fairness analysis
 ├── reports/
-│   ├── figures/                      # Saved plots for EDA, modeling, clustering, rules, SHAP
-│   ├── experiments.csv               # Unified experiment registry (82 CV rows + 1 final test row)
-│   └── *.csv / *.json                # Statistical tests, feature rankings, profiles, fairness, error
+│   ├── figures/                      # Saved v1 plots for EDA, modeling, clustering, rules, SHAP
+│   ├── experiments.csv               # Unified v1 experiment registry
+│   ├── *.csv / *.json                # v1 statistical tests, feature rankings, profiles, fairness, error
+│   └── v2/                           # Isolated V2 audits & plots (eda/, spark/, nhanes/, figures/)
 ├── src/data_mining/
 │   ├── config.py                     # Paths, seed (42), feature schemas, disclaimer
-│   ├── data.py                       # Kaggle download, validation, leakage-free stratified splits
+│   ├── data.py                       # Track A loading, validation, leakage-free stratified splits
+│   ├── download.py                   # Unified downloaders & manifest verifiers (Kaggle + CDC BRFSS/NHANES)
+│   ├── brfss_raw.py                  # Chunk-streaming multi-year CDC BRFSS harmonizer (2011-2023)
+│   ├── nhanes.py                     # NHANES ADA lab labeling, discordance audit & signal-ceiling CV
 │   ├── features.py                   # BMI clipping [12, 70], domain features, ColumnTransformer
 │   ├── imbalance.py                  # Leak-free imblearn pipelines & SampleWeightClassifier
 │   ├── models.py                     # Model factories, SoftVotingClassifier, Optuna HPO
@@ -129,16 +142,57 @@ Every new script placed in `scripts/download_<source>.py` must follow these rule
 | **Track A** | `alexteboul/diabetes-health-indicators-dataset` | `diabetes_012_health_indicators_BRFSS2015.csv` | `22,738,151` bytes, `sha256[:16] = a971809d0786d2d7`, `253,680 × 22` |
 | **Track B1** | `cdc/behavioral-risk-factor-surveillance-system` | `2015.csv` + `2015_formats.json` | Schema & SHA-256 recorded in `reports/v2/track_b1_split_manifest.json` |
 | **Track B2** | `julnazz/diabetes-health-indicators-dataset` | `diabetes_012_health_indicators_BRFSS2021.csv` | `16,968,928` bytes, 4-layer schema audit in `track_b2_provenance.json` |
+| **BRFSS Extended** | CDC public (`brfss/annual_data`) | `brfss/<year>/LLCP<year>.XPT` (`2011, 2013, 2017, 2019, 2023`) | XPT header + SHA-256 in `data/manifests/brfss_years.json` (excludes `2015`/`2021`) |
+| **NHANES** | CDC/NCHS public (`Nchs/Data/Nhanes`) | `nhanes/<cycle>/*.xpt` (`2017-2020`, `2021-2023`: `DEMO`, `DIQ`, `GHB`, `GLU`, `BMX`, `BPQ`) | XPT header + SHA-256 in `data/manifests/nhanes.json` |
 
 ### 4. Running the Download Scripts
 
 ```bash
-uv run python scripts/download_track_a.py     # Track A
-uv run python scripts/download_track_b1.py    # Track B1 (~541 MB)
-uv run python scripts/download_track_b2.py    # Track B2
+uv run python scripts/download_track_a.py       # Track A
+uv run python scripts/download_track_b1.py      # Track B1 (~541 MB)
+uv run python scripts/download_track_b2.py      # Track B2
+uv run python scripts/download_nhanes.py        # NHANES 2017-2020 & 2021-2023 (lab ground truth)
+uv run python scripts/download_brfss_years.py   # CDC BRFSS 2011/2013/2017/2019/2023 (~5.5-6 GB XPT)
 ```
 
-Each script skips files that already exist and pass verification, so a file downloaded manually (Option B below) is simply verified. Add `--write-manifest` once to create `data/manifests/<track>.json` (sizes + SHA-256, no data) and commit it; later runs verify against it. Use `--force` to re-download and `--dest-dir` to change the target folder.
+Each script skips files that already exist and pass verification, so a file downloaded manually (Option B below) is simply verified. Add `--write-manifest` once to create/update `data/manifests/<source>.json` (sizes + SHA-256, no data) and commit it; later runs verify against it. Use `--force` to re-download, `--dest-dir` to change the target folder, `--years` on `download_brfss_years.py`, and `--cycles` on `download_nhanes.py`.
+
+### 5. V2 Data Pipeline: Staging, PySpark/Hadoop ETL, NHANES & Parquet EDA
+
+Run in exact order after downloading/verifying raw sources (Steps 4 above):
+
+```bash
+# 1. Bronze — Stream raw BRFSS XPT/CSV (2011, 2013, 2015, 2017, 2019, 2023) -> clean Zstd Parquet
+uv run python scripts/build_brfss_staging.py
+
+# 2. Silver/Gold + Unsupervised Discovery (supports BOTH Pure Python & PySpark/Hadoop)
+
+#    Option A — Pure Python (NO Spark, Java, or Hadoop required — Windows/macOS/Linux):
+uv run python scripts/spark_brfss_etl.py --backend python
+#    (or omit --backend: default `--backend auto` falls back to Python automatically if Spark/Java is missing)
+
+#    Option B — PySpark 4.1.1 local[*] (for machines with Spark + Java 21):
+SPARK_LOCAL_IP=127.0.0.1 \
+PYSPARK_PYTHON=.venv/bin/python \
+PYSPARK_DRIVER_PYTHON=.venv/bin/python \
+spark-submit --master "local[*]" --driver-memory 8g scripts/spark_brfss_etl.py --backend spark
+
+#    Option C — PySpark + Hadoop HDFS (requires --backend spark for hdfs:// URIs):
+#    hdfs dfs -mkdir -p /data/brfss/bronze
+#    hdfs dfs -put data/processed/brfss_staging/brfss_*.parquet /data/brfss/bronze/
+#    spark-submit --master "local[*]" --driver-memory 8g scripts/spark_brfss_etl.py \
+#      --backend spark \
+#      --input-dir hdfs://localhost:9000/data/brfss/bronze \
+#      --output-dir hdfs://localhost:9000/data/brfss/gold
+
+# 3. NHANES lab-validated audit (self-report vs HbA1c/FPG) & signal-ceiling 5-fold CV
+uv run python scripts/run_nhanes_validation.py
+
+# 4. Pre-modeling deep EDA across all processed Parquet datasets
+uv run python scripts/analyze_parquet_eda.py
+```
+
+Outputs are isolated under `reports/v2/` (`brfss_staging_audit.json`, `spark/`, `nhanes/`, `eda/`, and `figures/`) while `reports/figures/` and v1 artifacts remain untouched.
 
 ---
 
