@@ -1,0 +1,12 @@
+section,space_or_pair,euclidean_dist,mahalanobis_d,cosine_dist,sep_ratio_sum_radii,bayes_auc_phi,bayes_max_pos_f1,bayes_max_macro_f1,n_features,dm_0_1,dm_1_2,dm_0_2,dm_0_atrisk
+track_a_raw_pair,0 vs 1,1.4226,0.9292,1.975,0.1606,0.744426,,,,,,,
+track_a_raw_pair,1 vs 2,0.6766,0.4969,0.0295,0.0722,0.637344,,,,,,,
+track_a_raw_pair,0 vs 2,2.0158,1.2966,1.9998,0.2252,0.82039,,,,,,,
+track_a_raw_pair,"0 vs {1,2}",1.9443,1.2495,2.0,0.2174,0.811522,0.489907,0.691978,,,,,
+cross_space_mahalanobis,Track A Raw (21 feat),,,,,0.811522,0.489907,0.691978,21.0,0.92921,0.49691,1.296625,1.249484
+cross_space_mahalanobis,Track A PreprocessorV2 G0+G1+G2 (35 feat),,,,,0.82315,0.505669,0.702136,35.0,0.947838,0.571272,1.365929,1.311591
+cross_space_mahalanobis,BRFSS Ext Clean excl. Tier2B (41 feat),,,,,0.819638,0.500833,0.699031,41.0,0.947968,0.574591,1.351398,1.292571
+cross_space_mahalanobis,BRFSS Ext Clean incl. Tier2B (42 feat),,,,,0.822352,0.504563,0.701429,42.0,0.94806,0.611384,1.369528,1.307253
+cross_space_mahalanobis,NHANES Lab: 5 Survey vars,,,,,0.792445,0.465477,0.676015,5.0,0.934914,0.811389,1.691669,1.152492
+cross_space_mahalanobis,NHANES Lab: + Waist Ratios,,,,,0.802274,0.477853,0.684136,7.0,0.965854,0.889968,1.790659,1.201757
+cross_space_mahalanobis,NHANES Lab: + FPG_mgdl,,,,,0.864628,0.568107,0.741524,7.0,1.056228,2.042288,2.906104,1.557545
