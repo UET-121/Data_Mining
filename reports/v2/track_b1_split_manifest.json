@@ -1,0 +1,27 @@
+{
+  "source_csv": "2015.csv",
+  "source_sha256": "a7d3380aca5aeae94186770983c3089fb6c4b2074aa112418112c11891d16420",
+  "source_formats_json_exists": true,
+  "track_a_row_equivalent": false,
+  "rows_raw_total": 441456,
+  "rows_dropped_invalid_diabete3": 798,
+  "rows_valid_after_target_filter": 440658,
+  "diabete3_raw_code_counts": {
+    "1": 57256,
+    "2": 3608,
+    "3": 372104,
+    "4": 7690,
+    "7": 598,
+    "9": 193,
+    "BLANK_NAN": 7
+  },
+  "raw_row_id_sha256_prefix16": "1c057bb4a079faae",
+  "outer_fold_assignment_sha256_prefix16": "2672b3728600860b",
+  "outer_fold_sizes": {
+    "0": 88132,
+    "1": 88132,
+    "2": 88132,
+    "3": 88131,
+    "4": 88131
+  }
+}

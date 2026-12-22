@@ -1,0 +1,46 @@
+feature,tier,missing_pct_overall,missing_pct_class0,missing_pct_class1,missing_pct_class2,max_class_gap_pp,flag_gap_gt_10pp,raw_blank_nan_count,raw_dk_7_77_count,raw_refused_9_99_count,primary_missing_type,routing_note
+HighChol,core_21,14.166,15.792,7.412,4.401,11.391,True,59154,3037,524,skip_pattern_routed,Cholesterol question conditionally follows BLOODCHO/check history.
+PhysActivity,core_21,8.589,8.726,6.411,7.989,2.315,False,35444,602,1946,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+PhysActivityIndex,tier_1a,12.035,12.126,10.221,11.676,1.905,False,0,0,53260,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+PhysHlth,core_21,2.196,1.954,3.16,3.656,1.701,False,1,7664,2078,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+Fruits,core_21,9.878,9.928,8.44,9.747,1.488,False,0,0,43711,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+Veggies,core_21,11.556,11.533,10.442,11.856,1.413,False,0,0,51117,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+CholCheck,core_21,3.456,3.639,2.9,2.328,1.311,False,0,0,15337,skip_pattern_routed,Cholesterol question conditionally follows BLOODCHO/check history.
+Income,core_21,17.966,17.845,18.921,18.632,1.076,False,3301,58130,0,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+Income_raw,tier_1a,17.966,17.845,18.921,18.632,1.076,False,3301,58130,0,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+MentHlth,core_21,1.667,1.57,2.614,2.174,1.044,False,0,5204,2204,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+HeartDiseaseorAttack,core_21,0.857,0.735,1.769,1.533,1.033,False,0,0,0,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+PoorHlth,tier_1b,1.131,0.979,1.99,2.012,1.033,False,214492,3782,1250,skip_pattern_routed,CDC skips POORHLTH when PHYSHLTH=88 and MENTHLTH=88 -> recoded 0.
+HvyAlcoholConsump,core_21,5.808,5.946,4.928,5.021,1.018,False,0,0,25733,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+DrinkAny30d,tier_1a,4.887,4.992,4.031,4.316,0.96,False,0,3095,18555,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+BMI,core_21,8.448,8.508,7.594,8.169,0.913,False,36398,0,0,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+Weight_kg,tier_1a,6.978,6.979,6.372,7.049,0.677,False,30921,0,0,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+UseSmokelessTobacco,tier_1a,3.805,3.87,3.251,3.453,0.619,False,14890,143,1825,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+Smoker,core_21,3.96,4.02,3.407,3.642,0.613,False,14255,1832,1462,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+Height_cm,tier_1a,3.471,3.528,2.965,3.163,0.563,False,15432,0,0,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+COPD,tier_2a,0.502,0.437,0.962,0.861,0.525,False,0,2196,173,ordinary_nan,Self-reported comorbidity item; includes DK(7)/Refused(9)/module skip.
+KidneyDisease,tier_2b,0.318,0.242,0.741,0.756,0.514,False,0,1375,202,ordinary_nan,Self-reported comorbidity item; includes DK(7)/Refused(9)/module skip.
+DiffWalk,core_21,3.291,3.31,2.835,3.228,0.475,False,12334,1346,914,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+DiffDress,tier_1b,3.139,3.177,2.744,2.948,0.433,False,12728,396,789,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+Arthritis,tier_2a,0.596,0.578,0.988,0.664,0.411,False,1,2563,235,ordinary_nan,Self-reported comorbidity item; includes DK(7)/Refused(9)/module skip.
+DiffAlone,tier_1b,3.436,3.455,3.056,3.364,0.399,False,13326,931,981,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+Age,core_21,1.188,1.226,0.832,0.982,0.394,False,0,39881,49794,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+Asthma,tier_2a,0.306,0.287,0.676,0.381,0.39,False,0,1336,157,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+Children,tier_1a,0.816,0.873,0.507,0.484,0.389,False,5,1,3632,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+Stroke,core_21,0.261,0.226,0.572,0.452,0.346,False,0,1146,144,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+OtherCancer,tier_2a,0.214,0.199,0.494,0.278,0.296,False,0,888,195,ordinary_nan,Self-reported comorbidity item; includes DK(7)/Refused(9)/module skip.
+DiffConcentrate,tier_1b,3.303,3.312,3.03,3.282,0.282,False,11740,1883,1032,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+Depression,tier_2a,0.462,0.445,0.715,0.536,0.27,False,0,1659,538,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+Employment,tier_1a,0.847,0.878,0.702,0.664,0.214,False,0,132648,3795,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+Marital,tier_1a,0.686,0.715,0.507,0.513,0.208,False,0,0,3096,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+SkinCancer,tier_2a,0.254,0.246,0.442,0.279,0.196,False,1,1104,155,ordinary_nan,Self-reported comorbidity item; includes DK(7)/Refused(9)/module skip.
+GenHlth,core_21,0.279,0.253,0.351,0.442,0.189,False,2,799,446,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+Race,tier_1a,1.666,1.64,1.704,1.829,0.188,False,0,8156,7437,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+AnyHealthcare,core_21,0.41,0.433,0.247,0.281,0.186,False,0,1052,788,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+Education,core_21,0.4,0.404,0.26,0.393,0.143,False,0,0,1811,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+NoDocbcCost,core_21,0.266,0.248,0.299,0.381,0.133,False,1,945,248,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+RentHome,tier_1a,0.7,0.709,0.598,0.653,0.111,False,0,738,2405,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+HighBP,core_21,0.285,0.278,0.364,0.321,0.086,False,1,862,504,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+Veteran,tier_1a,0.183,0.188,0.182,0.152,0.036,False,6,166,670,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+SleepHours,tier_1a,100.0,100.0,100.0,100.0,0.0,False,441456,0,0,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."
+Sex,core_21,0.0,0.0,0.0,0.0,0.0,False,0,0,0,ordinary_nan,"Standard survey missingness (DK=7/77, Refused=9/99, or blank)."

@@ -1,0 +1,84 @@
+{
+  "kaggle_slug": "julnazz/diabetes-health-indicators-dataset",
+  "source_csv": "diabetes_012_health_indicators_BRFSS2021.csv",
+  "source_size_bytes": 16968928,
+  "source_sha256": "81820afa1c3c87310e6df585e246ae36645dd67754ce1444221c175fa5484798",
+  "limitation_note": "Community-derived cleaned dataset aligned to Teboul 21-feature convention (not raw CDC LLCP2021.XPT); Income {9,10,11}->8 is nominal bracket alignment (>= $75k), not inflation-adjusted purchasing power equivalence.",
+  "n_rows": 236378,
+  "n_cols": 22,
+  "full_duplicates_count": 12828,
+  "full_duplicates_pct": 5.4269,
+  "class_counts": {
+    "0": 197191,
+    "1": 5619,
+    "2": 33568
+  },
+  "class_proportions": {
+    "0": 0.834219,
+    "1": 0.023771,
+    "2": 0.14201
+  },
+  "income_raw_values_observed": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    9.0,
+    10.0,
+    11.0
+  ],
+  "income_9_10_11_count": 66243,
+  "income_9_10_11_pct": 28.0242,
+  "bmi_non_integer_pct": 0.0,
+  "domain_assertions_passed": true,
+  "polarity_audit": {
+    "passed": true,
+    "p_d2_highbp_1_vs_0": [
+      0.249116,
+      0.064908
+    ],
+    "p_d2_genhlth_5_vs_1": [
+      0.38444,
+      0.031561
+    ],
+    "p_d2_age_13_vs_1": [
+      0.193653,
+      0.014482
+    ],
+    "p_d2_physact_1_vs_0": [
+      0.114521,
+      0.239034
+    ]
+  },
+  "top_5_psi_features": [
+    {
+      "feature": "Income",
+      "psi": 0.052779,
+      "psi_severity": "low"
+    },
+    {
+      "feature": "MentHlth",
+      "psi": 0.024033,
+      "psi_severity": "low"
+    },
+    {
+      "feature": "Age",
+      "psi": 0.019526,
+      "psi_severity": "low"
+    },
+    {
+      "feature": "BMI",
+      "psi": 0.01111,
+      "psi_severity": "low"
+    },
+    {
+      "feature": "Education",
+      "psi": 0.008597,
+      "psi_severity": "low"
+    }
+  ]
+}
