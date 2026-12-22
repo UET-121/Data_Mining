@@ -481,9 +481,27 @@ def run_track_b1_audit(chunksize: int = 50_000) -> None:
             vals = pd.to_numeric(raw_chunk[src_col], errors="coerce").to_numpy(dtype=np.float64)
             is_nan = ~np.isfinite(vals)
             raw_sentinel_counts[harm_col]["blank_nan"] += int(is_nan.sum())
-            if src_col in {"PHYSHLTH", "MENTHLTH", "POORHLTH", "SLEPTIM1", "CHILDREN"}:
+            if src_col == "_AGEG5YR":
+                raw_sentinel_counts[harm_col]["dk_7_77"] += int((vals == 14.0).sum())
+            elif src_col in {"PHYSHLTH", "MENTHLTH", "POORHLTH", "SLEPTIM1", "CHILDREN", "INCOME2"}:
                 raw_sentinel_counts[harm_col]["dk_7_77"] += int((vals == 77.0).sum())
                 raw_sentinel_counts[harm_col]["refused_9_99"] += int((vals == 99.0).sum())
+            elif src_col in {
+                "EMPLOY1",
+                "_RACE",
+                "MARITAL",
+                "RENTHOM1",
+                "USENOW3",
+                "EDUCA",
+                "_CHOLCHK",
+                "_FRTLT1",
+                "_VEGLT1",
+                "_RFDRHV5",
+                "_PAINDX1",
+            }:
+                raw_sentinel_counts[harm_col]["refused_9_99"] += int((vals == 9.0).sum())
+            elif src_col in {"_BMI5", "HTM4", "WTKG3"}:
+                pass  # Calculated anthropometry; missingness is blank/NaN only.
             else:
                 raw_sentinel_counts[harm_col]["dk_7_77"] += int((vals == 7.0).sum())
                 raw_sentinel_counts[harm_col]["refused_9_99"] += int((vals == 9.0).sum())
