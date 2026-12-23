@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "created_at_utc": "2026-12-23T23:45:47.574248+00:00",
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "cpu_count": 16,
+    "python": "3.12.10"
+  },
+  "bundle_dir": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\models\\v3\\v3_c_bundle",
+  "track": "V3-C",
+  "n_features": 64,
+  "n_active_boosters": 48,
+  "shap_space": "probability",
+  "shap_method": "KernelExplainer(full_5fold_calibrated_committee, link=identity, l1_reg=False)",
+  "bg_n": 25,
+  "nsamples": 140,
+  "cold_load_ms": 1315.39,
+  "n_warmup": 10,
+  "n_timed_calls": 200,
+  "predict_only_ms": {
+    "p50": 9.39,
+    "p95": 10.63,
+    "mean": 9.47,
+    "max": 12.49
+  },
+  "e2e_shap_ms": {
+    "p50": 769.41,
+    "p95": 895.27,
+    "mean": 772.83,
+    "max": 919.06
+  },
+  "additivity_error": {
+    "n_rows_checked": 50,
+    "max": 5.551115123125783e-17,
+    "p95": 5.551115123125783e-17,
+    "threshold": 0.0001
+  },
+  "additivity_gate_passed": true,
+  "latency_gate_passed": false,
+  "serving_gate_passed": false,
+  "deployment_status": "RESEARCH_ONLY_GATE_FAILED_NO_SURROGATE_WAIVER"
+}

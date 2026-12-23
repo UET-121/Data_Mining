@@ -98,11 +98,14 @@ def test_layer1_ast_isolation_and_allowlist_disjointness() -> None:
         PROJECT_ROOT / "src" / "data_mining" / "antibias_v3.py",
         PROJECT_ROOT / "src" / "data_mining" / "distributional_v3.py",
         PROJECT_ROOT / "src" / "data_mining" / "training_v3.py",
+        PROJECT_ROOT / "src" / "data_mining" / "bundle_v3.py",
         PROJECT_ROOT / "scripts" / "build_nhanes_clinical_v3.py",
         PROJECT_ROOT / "scripts" / "build_nhis_v3.py",
         PROJECT_ROOT / "scripts" / "train_brfss_nhis_teacher.py",
         PROJECT_ROOT / "scripts" / "run_phase1_stats_audit.py",
         PROJECT_ROOT / "scripts" / "prepare_kaggle_v3_bundle.py",
+        PROJECT_ROOT / "scripts" / "refit_v3_local.py",
+        PROJECT_ROOT / "scripts" / "benchmark_latency_v3.py",
         PROJECT_ROOT / "kaggle_kernels" / "common" / "torch_v3.py",
     ]
     for path in targets:

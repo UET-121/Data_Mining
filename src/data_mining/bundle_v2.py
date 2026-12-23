@@ -247,8 +247,16 @@ def load_model_bundle_checked(
     expected_version: str | None = None,
     verify_sidecar: bool = True,
 ) -> dict[str, Any]:
-    """Load and validate a v1 or v2 model bundle with fail-fast integrity checks."""
+    """Load and validate a v1, v2, or v3 model bundle with fail-fast integrity checks."""
     bundle_path = Path(bundle_path)
+    if (
+        expected_version == "v3"
+        or bundle_path.is_dir()
+        or bundle_path.name == "bundle_manifest.json"
+    ):
+        from data_mining.bundle_v3 import load_v3_bundle_checked
+
+        return load_v3_bundle_checked(bundle_path, verify_checksums=verify_sidecar)
     if not bundle_path.is_file():
         raise FileNotFoundError(f"Model bundle not found: {bundle_path}")
 

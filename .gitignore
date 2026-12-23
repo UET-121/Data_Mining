@@ -12,6 +12,8 @@ data/raw/*
 data/processed/*
 !data/processed/.gitkeep
 models/*.joblib
+models/v3/**/artifacts/
+models/v3/**/*.txt
 *.zip
 *.parquet
 *.xpt
