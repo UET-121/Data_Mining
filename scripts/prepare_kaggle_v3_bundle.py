@@ -66,6 +66,7 @@ SRC_MODULES_TO_PACK: tuple[str, ...] = (
     "nhis_v3.py",
     "antibias_v3.py",
     "distributional_v3.py",
+    "training_v3.py",
 )
 
 COMMON_MODULES_TO_PACK: tuple[str, ...] = (
@@ -340,7 +341,8 @@ def verify_offline_preflight() -> int:
             "-c",
             (
                 "import data_mining.nhanes_clinical_v3, data_mining.nhis_v3, "
-                "data_mining.antibias_v3, data_mining.distributional_v3; "
+                "data_mining.antibias_v3, data_mining.distributional_v3, "
+                "data_mining.training_v3; "
                 "print('ISOLATED_IMPORT_OK')"
             ),
         ]

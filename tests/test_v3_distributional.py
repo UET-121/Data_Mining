@@ -20,11 +20,13 @@ from data_mining.distributional_v3 import (
     SimplexNormalizedMarginTriage,
     aggregate_2dof_multipliers,
     aggregate_5fold_committee_probs,
+    compute_calibration_metrics,
     compute_tail_calibration_audit,
     extract_catboost_uncertainty_params,
     gaussian_or_lognormal_class_probs,
     invert_13_quantiles_to_cdf,
     select_cutpoints_on_inner_oof,
+    student_t_class_probs,
 )
 
 
@@ -241,3 +243,24 @@ def test_5fold_committee_aggregation_exact_math() -> None:
     assert agg_l[1] == pytest.approx(np.exp(np.mean(np.log([1.0, 4.0, 2.0, 2.0, 2.0]))), abs=1e-9)
     assert agg_l[2] == pytest.approx(np.exp(np.mean(np.log([4.0, 4.0, 2.0, 2.0, 8.0]))), abs=1e-9)
     assert agg_t == pytest.approx(0.4, abs=1e-12)
+
+
+def test_student_t_cdf_calibration_metrics_and_q13_early_stopping() -> None:
+    """Verify student_t_class_probs, adaptive ECE/slope/intercept & LGBM-Q13 early stopping."""
+    p_st = student_t_class_probs(
+        np.array([5.65]), np.array([0.4]), np.array([5.0]), cutpoints=(5.65, 6.45), log_target=False
+    )
+    assert p_st[0, 0] == pytest.approx(0.5, abs=1e-6)
+    np.testing.assert_allclose(p_st.sum(axis=1), 1.0, atol=1e-6)
+
+    X, hba1c, y_cls = _synthetic_hba1c_data(n=180, seed=29)
+    qm = LGBMQuantile13HbA1c(n_estimators=120, num_leaves=7, learning_rate=0.1, random_state=42)
+    qm.fit(X.iloc[:140], hba1c[:140], eval_set=(X.iloc[140:], hba1c[140:]), early_stopping_rounds=8)
+    assert len(qm.best_iterations_) == 13
+    assert all(1 <= b <= 120 for b in qm.best_iterations_)
+
+    cal = compute_calibration_metrics(y_cls[140:], qm.predict_proba(X.iloc[140:]))
+    for k in ("logloss", "multiclass_brier", "adaptive_ece_10", "slope_c0", "intercept_c0"):
+        assert k in cal
+    assert cal["logloss"] > 0.0
+    assert 0.0 <= cal["adaptive_ece_10"] <= 1.0

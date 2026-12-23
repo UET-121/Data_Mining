@@ -22,10 +22,11 @@ from typing import Any
 import numpy as np
 import pandas as pd
 from catboost import CatBoostRegressor
-from lightgbm import Booster, LGBMRegressor
+from lightgbm import Booster, LGBMRegressor, early_stopping
 from scipy.optimize import minimize
 from scipy.special import expit
 from scipy.stats import norm
+from scipy.stats import t as student_t
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import f1_score, log_loss
 
@@ -113,6 +114,72 @@ def gaussian_or_lognormal_class_probs(
     return _normalize_simplex(p)
 
 
+def student_t_class_probs(
+    loc: np.ndarray,
+    scale: np.ndarray,
+    df: np.ndarray,
+    cutpoints: tuple[float, float] = DEFAULT_CUTPOINTS_MIDPOINT,
+    log_target: bool = False,
+) -> np.ndarray:
+    """Convert Student-t (loc, scale, df) parameters into exact 3-class probabilities."""
+    loc_a = np.asarray(loc, dtype=np.float64)
+    sc_a = np.maximum(np.asarray(scale, dtype=np.float64), 1e-6)
+    df_a = np.maximum(np.asarray(df, dtype=np.float64), 2.01)
+    c1, c2 = (np.log(cutpoints[0]), np.log(cutpoints[1])) if log_target else cutpoints
+    f1 = student_t.cdf((c1 - loc_a) / sc_a, df=df_a)
+    f2 = student_t.cdf((c2 - loc_a) / sc_a, df=df_a)
+    f2 = np.maximum(f2, f1)
+    p = np.column_stack([f1, f2 - f1, 1.0 - f2])
+    return _normalize_simplex(p)
+
+
+def compute_calibration_metrics(
+    y_true: np.ndarray,
+    probs: np.ndarray,
+    n_bins: int = 10,
+) -> dict[str, Any]:
+    """Compute LogLoss, Multiclass Brier, Adaptive Equal-Mass ECE (10 bins), and slope/intercept."""
+    y = np.asarray(y_true, dtype=int)
+    p = _normalize_simplex(probs, floor=1e-6)
+    y_oh = np.eye(3, dtype=np.float64)[y]
+    ll = float(log_loss(y, p, labels=[0, 1, 2]))
+    brier = float(np.mean(np.sum((p - y_oh) ** 2, axis=1)))
+
+    # Adaptive equal-mass ECE averaged across classes
+    class_eces: list[float] = []
+    slopes: dict[str, float | None] = {}
+    intercepts: dict[str, float | None] = {}
+    n = len(y)
+    for c in range(3):
+        pc = p[:, c]
+        yc = (y == c).astype(np.float64)
+        order = np.argsort(pc)
+        bins = np.array_split(order, min(n_bins, max(n, 1)))
+        ece_c = 0.0
+        for idx in bins:
+            if len(idx) == 0:
+                continue
+            ece_c += (len(idx) / max(n, 1)) * abs(float(np.mean(yc[idx])) - float(np.mean(pc[idx])))
+        class_eces.append(ece_c)
+        if yc.min() == yc.max() or n < 20:
+            slopes[f"slope_c{c}"] = None
+            intercepts[f"intercept_c{c}"] = None
+        else:
+            zc = _logit(pc).reshape(-1, 1)
+            lr = LogisticRegression(C=100.0).fit(zc, yc.astype(int))
+            slopes[f"slope_c{c}"] = round(float(lr.coef_[0, 0]), 5)
+            intercepts[f"intercept_c{c}"] = round(float(lr.intercept_[0]), 5)
+
+    return {
+        "n_rows": n,
+        "logloss": round(ll, 6),
+        "multiclass_brier": round(brier, 6),
+        "adaptive_ece_10": round(float(np.mean(class_eces)), 6),
+        **slopes,
+        **intercepts,
+    }
+
+
 class CatBoostDistributionalHbA1c:
     """CatBoost RMSEWithUncertainty regressor (AB-0 only) with native .cbm + JSON persistence."""
 
@@ -125,6 +192,9 @@ class CatBoostDistributionalHbA1c:
         log_target: bool = False,
         cutpoints: tuple[float, float] = DEFAULT_CUTPOINTS_MIDPOINT,
         task_type: str = "CPU",
+        l2_leaf_reg: float = 3.0,
+        rsm: float = 1.0,
+        thread_count: int = 4,
     ) -> None:
         self.iterations = iterations
         self.depth = depth
@@ -133,8 +203,12 @@ class CatBoostDistributionalHbA1c:
         self.log_target = log_target
         self.cutpoints = (float(cutpoints[0]), float(cutpoints[1]))
         self.task_type = task_type
+        self.l2_leaf_reg = float(l2_leaf_reg)
+        self.rsm = float(rsm)
+        self.thread_count = int(thread_count)
         self.model_: CatBoostRegressor | None = None
         self.feature_cols_: list[str] = []
+        self.best_iteration_: int = iterations
 
     def fit(
         self,
@@ -148,16 +222,21 @@ class CatBoostDistributionalHbA1c:
         y_raw = np.asarray(y_hba1c, dtype=np.float64)
         y_fit = np.log(np.maximum(y_raw, 1e-3)) if self.log_target else y_raw
         self.feature_cols_ = list(X.columns) if isinstance(X, pd.DataFrame) else []
-        self.model_ = CatBoostRegressor(
-            loss_function="RMSEWithUncertainty",
-            posterior_sampling=False,
-            iterations=self.iterations,
-            depth=self.depth,
-            learning_rate=self.learning_rate,
-            random_seed=self.random_state,
-            task_type=self.task_type,
-            verbose=0,
-        )
+        cb_kwargs: dict[str, Any] = {
+            "loss_function": "RMSEWithUncertainty",
+            "posterior_sampling": False,
+            "iterations": self.iterations,
+            "depth": self.depth,
+            "learning_rate": self.learning_rate,
+            "l2_leaf_reg": self.l2_leaf_reg,
+            "random_seed": self.random_state,
+            "task_type": self.task_type,
+            "thread_count": self.thread_count,
+            "verbose": 0,
+        }
+        if self.task_type.upper() == "CPU":
+            cb_kwargs["rsm"] = self.rsm
+        self.model_ = CatBoostRegressor(**cb_kwargs)
         fit_kwargs: dict[str, Any] = {}
         if eval_set is not None:
             xe, ye_raw = eval_set
@@ -170,6 +249,8 @@ class CatBoostDistributionalHbA1c:
             if early_stopping_rounds is not None:
                 fit_kwargs["early_stopping_rounds"] = early_stopping_rounds
         self.model_.fit(X, y_fit, **fit_kwargs)
+        bi = self.model_.get_best_iteration()
+        self.best_iteration_ = int(bi) + 1 if bi is not None and bi >= 0 else self.iterations
         return self
 
     def predict_params(self, X: pd.DataFrame | np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -189,9 +270,14 @@ class CatBoostDistributionalHbA1c:
         out_dir.mkdir(parents=True, exist_ok=True)
         self.model_.save_model(str(out_dir / "model.cbm"))
         meta = {
+            "model_type": "cb_dist",
             "iterations": self.iterations,
+            "best_iteration": self.best_iteration_,
             "depth": self.depth,
             "learning_rate": self.learning_rate,
+            "l2_leaf_reg": self.l2_leaf_reg,
+            "rsm": self.rsm,
+            "thread_count": self.thread_count,
             "random_state": self.random_state,
             "log_target": self.log_target,
             "cutpoints": list(self.cutpoints),
@@ -209,7 +295,11 @@ class CatBoostDistributionalHbA1c:
             random_state=meta["random_state"],
             log_target=bool(meta["log_target"]),
             cutpoints=(float(meta["cutpoints"][0]), float(meta["cutpoints"][1])),
+            l2_leaf_reg=float(meta.get("l2_leaf_reg", 3.0)),
+            rsm=float(meta.get("rsm", 1.0)),
+            thread_count=int(meta.get("thread_count", 4)),
         )
+        inst.best_iteration_ = int(meta.get("best_iteration", meta["iterations"]))
         inst.feature_cols_ = list(meta.get("feature_cols", []))
         reg = CatBoostRegressor()
         reg.load_model(str(model_dir / "model.cbm"))
@@ -284,6 +374,10 @@ class LGBMQuantile13HbA1c:
         num_leaves: int = 31,
         learning_rate: float = 0.03,
         min_child_samples: int = 30,
+        subsample: float = 0.8,
+        colsample_bytree: float = 0.8,
+        reg_lambda: float = 1.0,
+        n_jobs: int = 4,
         random_state: int = 42,
         log_target: bool = False,
         cutpoints: tuple[float, float] = DEFAULT_CUTPOINTS_MIDPOINT,
@@ -297,11 +391,16 @@ class LGBMQuantile13HbA1c:
         self.num_leaves = num_leaves
         self.learning_rate = learning_rate
         self.min_child_samples = min_child_samples
+        self.subsample = float(subsample)
+        self.colsample_bytree = float(colsample_bytree)
+        self.reg_lambda = float(reg_lambda)
+        self.n_jobs = int(n_jobs)
         self.random_state = random_state
         self.log_target = log_target
         self.cutpoints = (float(cutpoints[0]), float(cutpoints[1]))
         self.quantiles = quantiles
         self.boosters_: list[Booster] = []
+        self.best_iterations_: list[int] = []
         self.feature_cols_: list[str] = []
 
     def fit(
@@ -309,12 +408,26 @@ class LGBMQuantile13HbA1c:
         X: pd.DataFrame | np.ndarray,
         y_hba1c: np.ndarray,
         sample_weight: np.ndarray | None = None,
+        eval_set: tuple[pd.DataFrame | np.ndarray, np.ndarray] | None = None,
+        early_stopping_rounds: int | None = None,
     ) -> LGBMQuantile13HbA1c:
         _assert_unweighted_ab0(sample_weight, "LGBMQuantile13HbA1c")
         y_raw = np.asarray(y_hba1c, dtype=np.float64)
         y_fit = np.log(np.maximum(y_raw, 1e-3)) if self.log_target else y_raw
         self.feature_cols_ = list(X.columns) if isinstance(X, pd.DataFrame) else []
         self.boosters_ = []
+        self.best_iterations_ = []
+        fit_kwargs: dict[str, Any] = {}
+        if eval_set is not None:
+            xe, ye_raw = eval_set
+            ye = (
+                np.log(np.maximum(np.asarray(ye_raw, dtype=np.float64), 1e-3))
+                if self.log_target
+                else np.asarray(ye_raw, dtype=np.float64)
+            )
+            fit_kwargs["eval_set"] = [(xe, ye)]
+            if early_stopping_rounds is not None:
+                fit_kwargs["callbacks"] = [early_stopping(early_stopping_rounds, verbose=False)]
         for idx, alpha in enumerate(self.quantiles):
             reg = LGBMRegressor(
                 objective="quantile",
@@ -323,12 +436,20 @@ class LGBMQuantile13HbA1c:
                 num_leaves=self.num_leaves,
                 learning_rate=self.learning_rate,
                 min_child_samples=self.min_child_samples,
+                subsample=self.subsample,
+                subsample_freq=1 if self.subsample < 1.0 else 0,
+                colsample_bytree=self.colsample_bytree,
+                reg_lambda=self.reg_lambda,
                 random_state=self.random_state + idx,
-                n_jobs=2,
+                n_jobs=self.n_jobs,
                 verbose=-1,
             )
-            reg.fit(X, y_fit)
+            reg.fit(X, y_fit, **fit_kwargs)
             self.boosters_.append(reg.booster_)
+            bi = reg.best_iteration_
+            self.best_iterations_.append(
+                int(bi) if bi is not None and bi > 0 else self.n_estimators
+            )
         return self
 
     def predict_quantiles(self, X: pd.DataFrame | np.ndarray) -> np.ndarray:
@@ -353,10 +474,16 @@ class LGBMQuantile13HbA1c:
         for idx, b in enumerate(self.boosters_):
             b.save_model(str(out_dir / f"q_{idx:02d}.txt"))
         meta = {
+            "model_type": "lgbm_q13",
             "n_estimators": self.n_estimators,
+            "best_iterations": self.best_iterations_,
             "num_leaves": self.num_leaves,
             "learning_rate": self.learning_rate,
             "min_child_samples": self.min_child_samples,
+            "subsample": self.subsample,
+            "colsample_bytree": self.colsample_bytree,
+            "reg_lambda": self.reg_lambda,
+            "n_jobs": self.n_jobs,
             "random_state": self.random_state,
             "log_target": self.log_target,
             "cutpoints": list(self.cutpoints),
@@ -373,11 +500,16 @@ class LGBMQuantile13HbA1c:
             num_leaves=meta["num_leaves"],
             learning_rate=meta["learning_rate"],
             min_child_samples=meta["min_child_samples"],
+            subsample=float(meta.get("subsample", 0.8)),
+            colsample_bytree=float(meta.get("colsample_bytree", 0.8)),
+            reg_lambda=float(meta.get("reg_lambda", 1.0)),
+            n_jobs=int(meta.get("n_jobs", 4)),
             random_state=meta["random_state"],
             log_target=bool(meta["log_target"]),
             cutpoints=(float(meta["cutpoints"][0]), float(meta["cutpoints"][1])),
             quantiles=tuple(float(q) for q in meta["quantiles"]),
         )
+        inst.best_iterations_ = list(meta.get("best_iterations", [meta["n_estimators"]] * 13))
         inst.feature_cols_ = list(meta.get("feature_cols", []))
         inst.boosters_ = [Booster(model_file=str(model_dir / f"q_{i:02d}.txt")) for i in range(13)]
         return inst
