@@ -24,7 +24,7 @@ Data_Mining/
 │   ├── PLAN.md                       # Master 5-member project specification (v1)
 │   ├── PLAN_v2.md                    # Authoritative V2 Revision 2 specification
 │   ├── v2_pipeline_guide.md          # V2 guide: multi-source preprocessing, analysis process & models
-│   ├── extended_data_sources.md      # Survey of non-overlapping extended data sources (BRFSS 2011-2023, NHANES, NHIS)
+│   ├── extended_data_sources.md      # Survey of non-overlapping extended data sources (BRFSS, NHANES, NHIS, prediabetes sources)
 │   ├── research_notes.md             # Literature review & preprocessing governance
 │   └── technical_notes_unsupervised_app.md
 ├── scripts/                          # Reproducible CLI scripts (download, staging, Spark ETL, NHANES, Parquet EDA)
@@ -139,11 +139,35 @@ Every new script placed in `scripts/download_<source>.py` must follow these rule
 
 | Track | Source | Expected File in `data/raw/` | Verification |
 |---|---|---|---|
-| **Track A** | `alexteboul/diabetes-health-indicators-dataset` | `diabetes_012_health_indicators_BRFSS2015.csv` | `22,738,151` bytes, `sha256[:16] = a971809d0786d2d7`, `253,680 × 22` |
-| **Track B1** | `cdc/behavioral-risk-factor-surveillance-system` | `2015.csv` + `2015_formats.json` | Schema & SHA-256 recorded in `reports/v2/track_b1_split_manifest.json` |
-| **Track B2** | `julnazz/diabetes-health-indicators-dataset` | `diabetes_012_health_indicators_BRFSS2021.csv` | `16,968,928` bytes, 4-layer schema audit in `track_b2_provenance.json` |
-| **BRFSS Extended** | CDC public (`brfss/annual_data`) | `brfss/<year>/LLCP<year>.XPT` (`2011, 2013, 2017, 2019, 2023`) | XPT header + SHA-256 in `data/manifests/brfss_years.json` (excludes `2015`/`2021`) |
-| **NHANES** | CDC/NCHS public (`Nchs/Data/Nhanes`) | `nhanes/<cycle>/*.xpt` (`2017-2020`, `2021-2023`: `DEMO`, `DIQ`, `GHB`, `GLU`, `BMX`, `BPQ`) | XPT header + SHA-256 in `data/manifests/nhanes.json` |
+| **Track A** | Kaggle: [`alexteboul/diabetes-health-indicators-dataset`](https://www.kaggle.com/datasets/alexteboul/diabetes-health-indicators-dataset) | `diabetes_012_health_indicators_BRFSS2015.csv` | `22,738,151` bytes, `sha256[:16] = a971809d0786d2d7`, `253,680 × 22` |
+| **Track B1** | Kaggle: [`cdc/behavioral-risk-factor-surveillance-system`](https://www.kaggle.com/datasets/cdc/behavioral-risk-factor-surveillance-system) | `2015.csv` + `2015_formats.json` | Schema & SHA-256 recorded in `reports/v2/track_b1_split_manifest.json` |
+| **Track B2** | Kaggle: [`julnazz/diabetes-health-indicators-dataset`](https://www.kaggle.com/datasets/julnazz/diabetes-health-indicators-dataset) | `diabetes_012_health_indicators_BRFSS2021.csv` | `16,968,928` bytes, 4-layer schema audit in `track_b2_provenance.json` |
+| **BRFSS Extended** | CDC public: [BRFSS Annual Survey Data](https://www.cdc.gov/brfss/annual_data/annual_data.htm) | `brfss/<year>/LLCP<year>.XPT` (`2011, 2013, 2017, 2019, 2023`) | XPT header + SHA-256 in `data/manifests/brfss_years.json` (excludes `2015`/`2021`) |
+| **NHANES** | CDC/NCHS public: [2017-2020](https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?Cycle=2017-2020), [2021-2023](https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?Cycle=2021-2023) | `nhanes/<cycle>/*.xpt` (`2017-2020`, `2021-2023`: `DEMO`, `DIQ`, `GHB`, `GLU`, `BMX`, `BPQ`) | XPT header + SHA-256 in `data/manifests/nhanes.json` |
+
+All three Kaggle datasets derive from the CDC BRFSS survey. Direct file URLs for BRFSS Extended and NHANES are stored as `source_url` in their manifests.
+
+#### Candidate Sources (Surveyed, Not Yet Integrated)
+
+These sources have **no download script, manifest, or data in this repo yet**. Class-1 (prediabetes) counts, label rules, and limitations are in [docs/extended_data_sources.md](docs/extended_data_sources.md).
+
+| Source | Provider | Label Type | Access | Intended Role |
+|---|---|---|---|---|
+| [NHANES 2005-2016](https://wwwn.cdc.gov/nchs/nhanes/) (6 cycles) | CDC/NCHS | Lab (HbA1c, fasting glucose, OGTT) | Public | Extend the NHANES track (first priority) |
+| [NHIS Sample Adult 2019-2024](https://www.cdc.gov/nchs/nhis/) | CDC/NCHS | Self-reported | Public | External validation |
+| [BRFSS even years 2012-2024](https://www.cdc.gov/brfss/annual_data/annual_data.htm) | CDC | Self-reported | Public | Separate experiments only (at least 5 of the 21 core features are missing) |
+| [KNHANES](https://knhanes.kdca.go.kr) | KDCA (South Korea) | Lab | KDCA portal; terms to be confirmed | Validation on an Asian population |
+| [WHO STEPS Viet Nam 2015](https://extranet.who.int/ncdsmicrodata/index.php/catalog/590) | WHO | Lab (fasting glucose) | Login; non-commercial use only | Vietnamese context |
+| [UK Biobank](https://www.ukbiobank.ac.uk/) | UK Biobank | Lab (HbA1c) | Application required | Reference only |
+| [Prediabetes and Health](https://data.mendeley.com/datasets/7xb9dhvbcn) | Mendeley Data (KNHANES subset) | Not yet checked | Browser download, CC BY 4.0 | Reference only; do not combine with KNHANES |
+| [Biomarker Dataset for Prediabetes](https://data.mendeley.com/datasets/x8z62gkhhw) | Mendeley Data | Lab (fasting glucose) | Browser download, CC BY 4.0 | Reference only (604 participants) |
+
+#### Excluded Sources
+
+| Source | Reason |
+|---|---|
+| Kaggle `vanthieu/.../cdc_brfss_diabetes_2023.csv` (full URL not recorded in the project docs) | Only 18 columns and a binary target, so it does not match the three-class label |
+| [Multiclass Diabetes Dataset](https://data.mendeley.com/datasets/jpp8bsjgrm) (Mendeley Data) | Only 40 prediabetes cases after deduplication |
 
 ### 4. Running the Download Scripts
 
