@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation_scope": "Monte Carlo superpopulation + real V3-C Dev (2005-2020 ONLY)",
+  "simulation_nominal_well_powered": {
+    "regime": "nominal_well_powered",
+    "n_sim": 200,
+    "n_boot": 400,
+    "n_strata": 15,
+    "total_psu": 45,
+    "sample_size_n": 2160,
+    "mean_c2_count": 325.37,
+    "true_macro_f1": 0.72769,
+    "true_recall_c2": 0.65,
+    "bootstrap_macro_f1_coverage": 0.91,
+    "bootstrap_macro_f1_mean_half_width": 0.02126,
+    "bootstrap_recall_c2_coverage": 0.915,
+    "bootstrap_recall_c2_mean_half_width": 0.05143,
+    "jackknife_macro_f1_coverage": 0.915,
+    "jackknife_macro_f1_mean_half_width": 0.02205,
+    "jackknife_recall_c2_coverage": 0.905,
+    "jackknife_recall_c2_mean_half_width": 0.05306,
+    "mean_degenerate_replicate_rate": 0.0
+  },
+  "simulation_v3c_sparse_stress": {
+    "regime": "v3c_sparse_stress",
+    "n_sim": 200,
+    "n_boot": 400,
+    "n_strata": 15,
+    "total_psu": 30,
+    "sample_size_n": 2160,
+    "mean_c2_count": 38.31,
+    "true_macro_f1": 0.65539,
+    "true_recall_c2": 0.55,
+    "bootstrap_macro_f1_coverage": 0.915,
+    "bootstrap_macro_f1_mean_half_width": 0.03938,
+    "bootstrap_recall_c2_coverage": 0.96,
+    "bootstrap_recall_c2_mean_half_width": 0.15486,
+    "jackknife_macro_f1_coverage": 0.955,
+    "jackknife_macro_f1_mean_half_width": 0.04826,
+    "jackknife_recall_c2_coverage": 0.965,
+    "jackknife_recall_c2_mean_half_width": 0.17552,
+    "mean_degenerate_replicate_rate": 0.0
+  },
+  "real_v3c_dev_ada_fpg_check": {
+    "n_rows": 14424,
+    "unweighted_bootstrap_2000": {
+      "point": 0.553732,
+      "n_boot": 2000,
+      "seed": 42,
+      "ci_pct_low": 0.541093,
+      "ci_pct_high": 0.566352,
+      "ci_bca_low": 0.540906,
+      "ci_bca_high": 0.566078,
+      "recall_c2": {
+        "point": 0.687307,
+        "ci_pct_low": 0.637771,
+        "ci_pct_high": 0.733746,
+        "n_valid_boot": 2000
+      }
+    },
+    "weighted_jackknife_and_taylor": {
+      "point": 0.533792,
+      "se": 0.010036,
+      "ci_low": 0.514121,
+      "ci_high": 0.553463,
+      "df_domain": 119,
+      "n_strata_design_preserved": 114,
+      "n_psu_design_preserved": 233,
+      "n_strata_with_c2": 108,
+      "n_psu_with_c2": 166,
+      "n_replicates": 233,
+      "n_degenerate_replicates": 0,
+      "degenerate_rate": 0.0,
+      "ci_status": "OK",
+      "recall_c2": {
+        "point": 0.704749,
+        "se": 0.036814,
+        "ci_low": 0.632594,
+        "ci_high": 0.776904
+      },
+      "taylor_crosscheck": {
+        "prev_c2_rel_diff": 3e-05,
+        "recall_c1_rel_diff": 2e-05,
+        "recall_c2_rel_diff": 0.00117,
+        "prec_c2_rel_diff": 0.00022,
+        "max_rel_diff": 0.00117
+      }
+    }
+  }
+}

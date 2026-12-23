@@ -1,0 +1,276 @@
+{
+  "schema_version": "1.0.0",
+  "analyzer_history_note": "2005-2006 Tosoh G7/2.2+; 2007-2008 unexplained rightward shift; 2009-2020 Tosoh G8; 2021-2023 (GHB_L) mid-cycle Tosoh G8 -> Bio-Rad D-100 (Tosoh +2.3%, r=0.999, unadjusted by CDC, no per-row analyzer flag).",
+  "raw_label_modified": false,
+  "v3_b1a_by_cycle": {
+    "2005-2006": {
+      "n": 4636,
+      "mean_unwt": 5.5518,
+      "mean_wt": 5.4475,
+      "median": 5.4,
+      "p10": 4.8,
+      "p90": 6.2,
+      "p95": 7.2,
+      "pct_c0": 73.016,
+      "pct_c1": 18.68,
+      "pct_c2": 8.305,
+      "pct_boundary_band": 18.529
+    },
+    "2007-2008": {
+      "n": 5534,
+      "mean_unwt": 5.7306,
+      "mean_wt": 5.583,
+      "median": 5.5,
+      "p10": 5.0,
+      "p90": 6.6,
+      "p95": 7.5,
+      "pct_c0": 62.107,
+      "pct_c1": 26.599,
+      "pct_c2": 11.294,
+      "pct_boundary_band": 23.636
+    },
+    "2009-2010": {
+      "n": 5931,
+      "mean_unwt": 5.7412,
+      "mean_wt": 5.6221,
+      "median": 5.5,
+      "p10": 5.0,
+      "p90": 6.5,
+      "p95": 7.4,
+      "pct_c0": 60.26,
+      "pct_c1": 29.0,
+      "pct_c2": 10.74,
+      "pct_boundary_band": 24.043
+    },
+    "2011-2012": {
+      "n": 5215,
+      "mean_unwt": 5.7765,
+      "mean_wt": 5.6423,
+      "median": 5.5,
+      "p10": 5.0,
+      "p90": 6.6,
+      "p95": 7.7,
+      "pct_c0": 60.23,
+      "pct_c1": 28.169,
+      "pct_c2": 11.601,
+      "pct_boundary_band": 22.665
+    },
+    "2013-2014": {
+      "n": 5589,
+      "mean_unwt": 5.7217,
+      "mean_wt": 5.6114,
+      "median": 5.5,
+      "p10": 5.0,
+      "p90": 6.5,
+      "p95": 7.6,
+      "pct_c0": 63.536,
+      "pct_c1": 25.783,
+      "pct_c2": 10.682,
+      "pct_boundary_band": 21.614
+    },
+    "2015-2016": {
+      "n": 5348,
+      "mean_unwt": 5.8314,
+      "mean_wt": 5.6714,
+      "median": 5.6,
+      "p10": 5.0,
+      "p90": 6.8,
+      "p95": 8.0,
+      "pct_c0": 58.358,
+      "pct_c1": 28.721,
+      "pct_c2": 12.921,
+      "pct_boundary_band": 24.308
+    },
+    "2017-2020": {
+      "n": 8349,
+      "mean_unwt": 5.8406,
+      "mean_wt": 5.6756,
+      "median": 5.6,
+      "p10": 5.0,
+      "p90": 6.8,
+      "p95": 7.9,
+      "pct_c0": 56.462,
+      "pct_c1": 29.513,
+      "pct_c2": 14.026,
+      "pct_boundary_band": 24.829
+    },
+    "2021-2023": {
+      "n": 5943,
+      "mean_unwt": 5.7704,
+      "mean_wt": 5.6998,
+      "median": 5.5,
+      "p10": 5.0,
+      "p90": 6.7,
+      "p95": 7.7,
+      "pct_c0": 61.232,
+      "pct_c1": 26.653,
+      "pct_c2": 12.115,
+      "pct_boundary_band": 24.096
+    }
+  },
+  "v3_c_by_cycle": {
+    "2005-2006": {
+      "n": 1736,
+      "mean_unwt": 5.3427,
+      "mean_wt": 5.2954,
+      "median": 5.3,
+      "p10": 4.8,
+      "p90": 5.8,
+      "p95": 6.1,
+      "pct_c0": 80.415,
+      "pct_c1": 17.627,
+      "pct_c2": 1.959,
+      "pct_boundary_band": 18.491
+    },
+    "2007-2008": {
+      "n": 1987,
+      "mean_unwt": 5.4549,
+      "mean_wt": 5.3797,
+      "median": 5.4,
+      "p10": 4.9,
+      "p90": 6.0,
+      "p95": 6.2,
+      "pct_c0": 72.874,
+      "pct_c1": 24.711,
+      "pct_c2": 2.416,
+      "pct_boundary_band": 24.157
+    },
+    "2009-2010": {
+      "n": 2221,
+      "mean_unwt": 5.501,
+      "mean_wt": 5.4377,
+      "median": 5.5,
+      "p10": 5.0,
+      "p90": 6.0,
+      "p95": 6.2,
+      "pct_c0": 69.068,
+      "pct_c1": 28.726,
+      "pct_c2": 2.206,
+      "pct_boundary_band": 25.169
+    },
+    "2011-2012": {
+      "n": 1941,
+      "mean_unwt": 5.4809,
+      "mean_wt": 5.4217,
+      "median": 5.4,
+      "p10": 4.9,
+      "p90": 6.0,
+      "p95": 6.3,
+      "pct_c0": 70.943,
+      "pct_c1": 26.069,
+      "pct_c2": 2.988,
+      "pct_boundary_band": 22.772
+    },
+    "2013-2014": {
+      "n": 2028,
+      "mean_unwt": 5.4363,
+      "mean_wt": 5.37,
+      "median": 5.4,
+      "p10": 4.9,
+      "p90": 5.9,
+      "p95": 6.1,
+      "pct_c0": 74.359,
+      "pct_c1": 23.767,
+      "pct_c2": 1.874,
+      "pct_boundary_band": 21.746
+    },
+    "2015-2016": {
+      "n": 1723,
+      "mean_unwt": 5.4984,
+      "mean_wt": 5.4304,
+      "median": 5.5,
+      "p10": 5.0,
+      "p90": 6.0,
+      "p95": 6.1,
+      "pct_c0": 70.459,
+      "pct_c1": 27.336,
+      "pct_c2": 2.205,
+      "pct_boundary_band": 25.421
+    },
+    "2017-2020": {
+      "n": 2788,
+      "mean_unwt": 5.4784,
+      "mean_wt": 5.401,
+      "median": 5.4,
+      "p10": 5.0,
+      "p90": 6.0,
+      "p95": 6.2,
+      "pct_c0": 70.624,
+      "pct_c1": 27.296,
+      "pct_c2": 2.08,
+      "pct_boundary_band": 25.968
+    },
+    "2021-2023": {
+      "n": 2159,
+      "mean_unwt": 5.4157,
+      "mean_wt": 5.3747,
+      "median": 5.4,
+      "p10": 4.9,
+      "p90": 5.9,
+      "p95": 6.0,
+      "pct_c0": 77.165,
+      "pct_c1": 21.075,
+      "pct_c2": 1.76,
+      "pct_boundary_band": 23.39
+    }
+  },
+  "v3_c_holdout_2021_2023_cutpoint_reclassification": {
+    "pure_hba1c_012_minus01": {
+      "description": "Symmetric -0.1% cutpoints (5.6 / 6.4)",
+      "n_reclassified": 223,
+      "pct_reclassified": 10.329,
+      "class_counts": {
+        "0": 1456,
+        "1": 652,
+        "2": 51
+      },
+      "c0_to_c1": 210,
+      "c1_to_c0": 0,
+      "c1_to_c2": 13,
+      "c2_to_c1": 0
+    },
+    "pure_hba1c_012_plus01": {
+      "description": "Symmetric +0.1% cutpoints (5.8 / 6.6)",
+      "n_reclassified": 149,
+      "pct_reclassified": 6.901,
+      "class_counts": {
+        "0": 1809,
+        "1": 318,
+        "2": 32
+      },
+      "c0_to_c1": 0,
+      "c1_to_c0": 143,
+      "c1_to_c2": 0,
+      "c2_to_c1": 6
+    },
+    "pure_hba1c_012_biorad_2p3pct": {
+      "description": "Bio-Rad -> Tosoh +2.3% scaling round(HbA1c*1.023, 1)",
+      "n_reclassified": 223,
+      "pct_reclassified": 10.329,
+      "class_counts": {
+        "0": 1456,
+        "1": 652,
+        "2": 51
+      },
+      "c0_to_c1": 210,
+      "c1_to_c0": 0,
+      "c1_to_c2": 13,
+      "c2_to_c1": 0
+    },
+    "pure_hba1c_012_biorad_asym": {
+      "description": "Asymmetric Bio-Rad cutpoints (5.57 / 6.35)",
+      "n_reclassified": 223,
+      "pct_reclassified": 10.329,
+      "class_counts": {
+        "0": 1456,
+        "1": 652,
+        "2": 51
+      },
+      "c0_to_c1": 210,
+      "c1_to_c0": 0,
+      "c1_to_c2": 13,
+      "c2_to_c1": 0
+    }
+  },
+  "pipeline_gate_note": "Because up to ~10.3% of V3-C 2021-2023 holdout labels lie near the +/-0.1% boundary (and 23.4% in [5.6,5.8] or [6.4,6.6]), Job 3 MUST report all 3 sensitivity evaluations alongside the raw standard 5.7/6.5 headline metric."
+}
