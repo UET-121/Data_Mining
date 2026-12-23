@@ -1,0 +1,54 @@
+{
+  "kaggle_slug": "julnazz/diabetes-health-indicators-dataset",
+  "filename": "diabetes_012_health_indicators_BRFSS2021.csv",
+  "size_bytes": 16968928,
+  "sha256": "81820afa1c3c87310e6df585e246ae36645dd67754ce1444221c175fa5484798",
+  "n_rows": 236378,
+  "duplicate_pct": 9.0554,
+  "class_counts": {
+    "0": 197191,
+    "1": 5619,
+    "2": 33568
+  },
+  "class_prevalence_pct": {
+    "0": 83.4219,
+    "1": 2.3771,
+    "2": 14.201
+  },
+  "income_raw_domain": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "income_gt8_aligned_to_8_pct": 28.024,
+  "income_alignment_note": "Nominal Bracket Schema Alignment ({9,10,11} -> 8 restores >= $75,000 nominal bracket; NOT purchasing-power equivalent due to 2015-2021 inflation).",
+  "polarity_audit_passed": true,
+  "polarity_checks": {
+    "HighBP_0_vs_1": [
+      0.0649,
+      0.2491
+    ],
+    "GenHlth_1_vs_5": [
+      0.0316,
+      0.3844
+    ],
+    "Age_1_vs_13": [
+      0.0145,
+      0.1937
+    ],
+    "PhysActivity_0_vs_1": [
+      0.239,
+      0.1145
+    ]
+  },
+  "cholcheck_prevalence": 0.9633,
+  "provenance_limitation": "Community-cleaned Kaggle derivative of CDC BRFSS 2021 following Teboul conventions; evaluates temporal transferability under aligned survey-feature definitions."
+}

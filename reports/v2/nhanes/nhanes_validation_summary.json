@@ -4,7 +4,7 @@
       "2017-2020",
       "2021-2023"
     ],
-    "output_file": "/home/leduc1009/Data_Mining/data/processed/nhanes/nhanes_adults_clean.parquet",
+    "output_file": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\data\\processed\\nhanes\\nhanes_adults_clean.parquet",
     "rows_total_adults": 17846,
     "cycle_stats": {
       "2017-2020": {
@@ -199,7 +199,7 @@
     }
   ],
   "figures": [
-    "/home/leduc1009/Data_Mining/reports/v2/figures/nhanes_self_report_vs_lab.png",
-    "/home/leduc1009/Data_Mining/reports/v2/figures/nhanes_signal_ceiling.png"
+    "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\reports\\v2\\figures\\nhanes_self_report_vs_lab.png",
+    "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\reports\\v2\\figures\\nhanes_signal_ceiling.png"
   ]
 }

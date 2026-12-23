@@ -10,5 +10,5 @@ brfss_staging,brfss_2017.parquet,448571,52,10.591,84.27
 brfss_staging,brfss_2019.parquet,417231,52,9.993,78.39
 brfss_staging,brfss_2023.parquet,431971,52,9.875,81.16
 brfss_staging,brfss_extended_clean.parquet,2292620,52,50.231,430.72
-brfss_spark_gold,brfss_gold_partitioned/,2292620,52,51.993,446.31
+brfss_spark_gold,brfss_gold_partitioned/,2292620,52,53.041,446.3
 nhanes,nhanes_adults_clean.parquet,17846,29,0.611,2.11

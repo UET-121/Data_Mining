@@ -1,0 +1,22 @@
+{
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "cpu_count": 16,
+    "python": "3.12.10"
+  },
+  "bundle_path": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\models\\final_model_bundle_v2.joblib",
+  "bundle_size_mb": 1.797,
+  "model_version": "v2",
+  "shap_space": "probability",
+  "n_features_explained": 21,
+  "n_bg": 50,
+  "shap_kernel_nsamples": 200,
+  "cold_load_and_warm_ms": 40.14,
+  "n_warmup": 5,
+  "n_timed_calls": 50,
+  "p50_ms": 81.45,
+  "p95_ms": 101.42,
+  "max_ms": 107.7,
+  "mean_ms": 83.81
+}

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -18,10 +20,11 @@ from app.ui.content import (
     REVIEW_STEP_INDEX,
     STEPS,
 )
-from data_mining.config import BINARY_COLS, MODELS_DIR, RAW_FEATURE_COLS, REPORTS_DIR
+from data_mining.bundle_v2 import V1_BUNDLE_PATH, V2_BUNDLE_PATH, load_model_bundle_checked
+from data_mining.config import BINARY_COLS, MODELS_DIR, PROJECT_ROOT, RAW_FEATURE_COLS, REPORTS_DIR
 from data_mining.explain import explain_single_row, warm_shap_explainer
 
-BUNDLE_PATH: Path = MODELS_DIR / "final_model_bundle.joblib"
+BUNDLE_PATH: Path = V1_BUNDLE_PATH
 CLUSTER_PATH: Path = MODELS_DIR / "cluster_model.joblib"
 FAIRNESS_PATH: Path = REPORTS_DIR / "fairness_analysis.csv"
 
@@ -36,33 +39,76 @@ ORDINAL_CONSTRAINTS: dict[str, tuple[int, int]] = {
 }
 
 
+@dataclass(frozen=True)
+class ModelContext:
+    """Immutable single-source runtime context binding model, fairness table, and version."""
+
+    version_id: str
+    schema_version: str
+    bundle_path: Path
+    bundle: dict[str, Any]
+    cluster_model: Any
+    fairness_df: pd.DataFrame | None
+    shap_space: str
+
+
+def resolve_model_version() -> str:
+    """Read MODEL_VERSION environment variable ('v1' default, or 'v2')."""
+    val = os.environ.get("MODEL_VERSION", "v1").strip().lower()
+    return "v2" if val == "v2" else "v1"
+
+
 @st.cache_resource(
-    show_spinner="Loading predictive model, TreeSHAP explainers, and health-profile clusterer..."
+    show_spinner="Loading predictive model, SHAP explainers, and health-profile clusterer..."
 )
-def load_artifacts() -> tuple[dict[str, Any], Any]:
-    """Load serialized model bundle and health-profile clusterer and warm SHAP explainers."""
-    if not BUNDLE_PATH.exists():
-        raise FileNotFoundError(
-            f"Final model bundle not found at '{BUNDLE_PATH}'. "
-            "Run notebooks/07_explainability.ipynb to generate it."
-        )
+def load_model_context(version: str | None = None) -> ModelContext:
+    """Load an immutable ModelContext atomically so UI never mixes v1 fairness with v2 predictions."""
+    ver = version or resolve_model_version()
+    bundle_path = V2_BUNDLE_PATH if ver == "v2" else BUNDLE_PATH
+    if not bundle_path.exists():
+        raise FileNotFoundError(f"Model bundle for '{ver}' not found at '{bundle_path}'.")
     if not CLUSTER_PATH.exists():
         raise FileNotFoundError(
             f"Cluster model not found at '{CLUSTER_PATH}'. "
             "Run notebooks/04_clustering.ipynb to generate it."
         )
-    bundle = joblib.load(BUNDLE_PATH)
+    bundle = load_model_bundle_checked(bundle_path, expected_version=ver if ver == "v2" else None)
     cluster_model = joblib.load(CLUSTER_PATH)
     warm_shap_explainer(bundle)
-    return bundle, cluster_model
+
+    fairness_rel = bundle.get("fairness_path")
+    if fairness_rel:
+        fp = Path(fairness_rel)
+        if not fp.is_absolute():
+            fp = PROJECT_ROOT / fp
+    else:
+        fp = FAIRNESS_PATH
+    fairness_df = pd.read_csv(fp) if fp.is_file() else None
+
+    return ModelContext(
+        version_id=str(bundle.get("model_version", ver)),
+        schema_version=str(bundle.get("schema_version", "1.0.0")),
+        bundle_path=bundle_path,
+        bundle=bundle,
+        cluster_model=cluster_model,
+        fairness_df=fairness_df,
+        shap_space=str(bundle.get("shap_space", "probability")),
+    )
+
+
+@st.cache_resource(
+    show_spinner="Loading predictive model, TreeSHAP explainers, and health-profile clusterer..."
+)
+def load_artifacts() -> tuple[dict[str, Any], Any]:
+    """Backward-compatible wrapper returning (bundle, cluster_model) from immutable ModelContext."""
+    ctx = load_model_context()
+    return ctx.bundle, ctx.cluster_model
 
 
 @st.cache_data
 def load_fairness_table() -> pd.DataFrame | None:
-    """Load evaluated subgroup fairness breakdown CSV if present."""
-    if not FAIRNESS_PATH.exists():
-        return None
-    return pd.read_csv(FAIRNESS_PATH)
+    """Backward-compatible helper returning the fairness table bound to the active ModelContext."""
+    return load_model_context().fairness_df
 
 
 def compute_cohort_cluster_baselines(cluster_model: Any) -> dict[str, float]:

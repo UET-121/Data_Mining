@@ -675,22 +675,39 @@ def render_results_view(
             selected_cls = pred_cls
 
         expl = explain_res["explanations"][selected_cls]
-        base_pct = float(explain_res["expected_values"][selected_cls]) * 100.0
-        curr_pct = float(probs[selected_cls]) * 100.0
-        st.markdown(
-            f"For **{CLASS_META[selected_cls].label}**, the survey baseline is **{base_pct:.1f}%**, "
-            f"and your answers move it to **{curr_pct:.1f}%**."
-        )
-        st.plotly_chart(build_plain_shap_chart(expl, selected_cls, top_n=8), width="stretch")
+        shap_space = str(explain_res.get("shap_space", bundle.get("shap_space", "probability")))
+        is_prob_space = shap_space == "probability"
+        scale = 100.0 if is_prob_space else 1.0
+        unit = "pp" if is_prob_space else "log-odds"
 
-        vals = np.asarray(expl.values, dtype=np.float64) * 100.0
+        if is_prob_space:
+            base_pct = float(explain_res["expected_values"][selected_cls]) * 100.0
+            curr_pct = float(probs[selected_cls]) * 100.0
+            st.markdown(
+                f"For **{CLASS_META[selected_cls].label}**, the BRFSS survey-model baseline is "
+                f"**{base_pct:.1f}%**, and your answers move it to **{curr_pct:.1f}%** "
+                "*(survey-model posterior, not a clinical diagnostic probability)*."
+            )
+        else:
+            base_lo = float(explain_res["expected_values"][selected_cls])
+            st.markdown(
+                f"For **{CLASS_META[selected_cls].label}**, exact native TreeSHAP attributions "
+                f"are displayed in **log-odds space** (baseline `{base_lo:+.3f}` log-odds)."
+            )
+        st.plotly_chart(
+            build_plain_shap_chart(expl, selected_cls, top_n=8, shap_space=shap_space),
+            width="stretch",
+        )
+
+        vals = np.asarray(expl.values, dtype=np.float64) * scale
         data_vals = np.asarray(expl.data, dtype=np.float64)
         feat_names = list(expl.feature_names)
         indexed = list(zip(feat_names, data_vals, vals))
-        up_factors = sorted([x for x in indexed if x[2] > 0.01], key=lambda x: x[2], reverse=True)[
-            :4
-        ]
-        dn_factors = sorted([x for x in indexed if x[2] < -0.01], key=lambda x: x[2])[:4]
+        thresh = 0.01 if is_prob_space else 0.005
+        up_factors = sorted(
+            [x for x in indexed if x[2] > thresh], key=lambda x: x[2], reverse=True
+        )[:4]
+        dn_factors = sorted([x for x in indexed if x[2] < -thresh], key=lambda x: x[2])[:4]
 
         c_up, c_dn = st.columns(2, gap="medium")
         with c_up:
@@ -700,7 +717,7 @@ def render_results_view(
                     f'<li class="gl-factor up">'
                     f'<div><span class="name">{escape(FEATURE_NAMES.get(c, c))}</span>'
                     f'<span class="val">Your answer: {escape(format_feature_value(c, dv))}</span></div>'
-                    f'<span class="eff">▲ +{eff:.2f} pp</span></li>'
+                    f'<span class="eff">▲ +{eff:.2f} {unit}</span></li>'
                     for c, dv, eff in up_factors
                 )
                 st.html(f'<ul class="gl-factors">{items}</ul>')
@@ -713,7 +730,7 @@ def render_results_view(
                     f'<li class="gl-factor down">'
                     f'<div><span class="name">{escape(FEATURE_NAMES.get(c, c))}</span>'
                     f'<span class="val">Your answer: {escape(format_feature_value(c, dv))}</span></div>'
-                    f'<span class="eff">▼ {eff:.2f} pp</span></li>'
+                    f'<span class="eff">▼ {eff:.2f} {unit}</span></li>'
                     for c, dv, eff in dn_factors
                 )
                 st.html(f'<ul class="gl-factors">{items}</ul>')
@@ -798,19 +815,31 @@ def render_results_view(
         "Advanced Technical Details (SHAP Waterfall, Decision Scores & Validation Metrics)",
         expanded=False,
     ):
-        st.markdown("#### Calibrated Probabilities vs. Threshold-Adjusted Decision Scores")
-        st.caption(
-            f"Active class multipliers: `[{multipliers[0]:.2f}, {multipliers[1]:.4f}, {multipliers[2]:.4f}]` "
-            "(tuned via Nested 5-Fold CV to maximize Macro-F1 under extreme 46:1 Class 0 / Class 1 imbalance)."
-        )
+        decision_rule = explain_res.get("decision_rule", bundle.get("decision_rule"))
+        st.markdown("#### Survey-Model Probabilities vs. Threshold-Adjusted Decision Scores")
+        if decision_rule and decision_rule.get("type") == "affine":
+            al = decision_rule["alpha"]
+            be = decision_rule["beta"]
+            st.caption(
+                f"Active affine rule: `alpha=[{al[0]:.2f}, {al[1]:.4f}, {al[2]:.4f}]`, "
+                f"`beta=[{be[0]:.2f}, {be[1]:.4f}, {be[2]:.4f}]` "
+                f"({bundle.get('cv_label', 'Nested 5-Fold CV')})."
+            )
+        else:
+            st.caption(
+                f"Active class multipliers: `[{multipliers[0]:.2f}, {multipliers[1]:.4f}, {multipliers[2]:.4f}]` "
+                f"({bundle.get('cv_label', 'Nested 5-Fold CV')})."
+            )
         st.plotly_chart(
-            build_advanced_probability_and_score_chart(probs, multipliers, pred_cls),
+            build_advanced_probability_and_score_chart(
+                probs, multipliers, pred_cls, decision_rule=decision_rule
+            ),
             width="stretch",
         )
 
         st.divider()
         st.markdown(
-            f"#### Local TreeSHAP Waterfall — {meta.label if selected_cls == pred_cls else CLASS_META[selected_cls].label}"
+            f"#### Local SHAP Waterfall ({shap_space} space) — {meta.label if selected_cls == pred_cls else CLASS_META[selected_cls].label}"
         )
         w_l, w_r = st.columns([1.25, 1.0], gap="medium")
         with w_l:
@@ -818,7 +847,7 @@ def render_results_view(
             st.pyplot(fig_wf, clear_figure=True, width="stretch")
             plt.close(fig_wf)
         with w_r:
-            st.markdown("**All 26 Raw + Engineered Feature Contributions**")
+            st.markdown(f"**All {len(expl.feature_names)} Feature Contributions**")
             st.dataframe(
                 build_shap_drivers_table(expl, selected_cls),
                 hide_index=True,
@@ -847,7 +876,11 @@ def render_results_view(
             [
                 {
                     "Metric": lbl,
-                    "Nested 5-Fold CV (Train)": round(float(cv_m[k]), 4) if k in cv_m else None,
+                    "Nested 5-Fold CV (Train)"
+                    if str(bundle.get("model_version", "v1")) != "v2"
+                    else bundle.get("cv_label", "True Nested CV (Train)"): round(float(cv_m[k]), 4)
+                    if k in cv_m
+                    else None,
                     "Held-Out Test Set (20%)": round(float(test_m[k]), 4) if k in test_m else None,
                 }
                 for k, lbl in metric_rows
@@ -857,7 +890,12 @@ def render_results_view(
         st.dataframe(comp_df, hide_index=True, width="stretch")
 
         if fairness_df is not None and not fairness_df.empty:
-            st.markdown("**Held-Out Test Subgroup Breakdown (`Sex`, `Age_Group`, `Income_Group`)**")
+            fair_scope = (
+                "Cross-Validation (Out-of-Fold)"
+                if str(bundle.get("model_version", "v1")) == "v2"
+                else "Held-Out Test"
+            )
+            st.markdown(f"**{fair_scope} Subgroup Breakdown (`Sex`, `Age_Group`, `Income_Group`)**")
             cols = [
                 c
                 for c in (
@@ -913,11 +951,24 @@ def render_about_view(
 
     with c2, st.container(border=True, key="card-about-model"):
         st.markdown("### Under the hood (plain overview)")
+        if str(bundle.get("model_version", "v1")) == "v2":
+            comps = ", ".join(f"`{k}`" for k in bundle.get("component_weights", {})) or "`GBDT`"
+            classifier_line = (
+                f"- **Classifier (v2):** Calibrated gradient-boosted tree ensemble ({comps}) "
+                "with a Macro-F1-optimized decision rule, selected by true nested cross-validation."
+            )
+            shap_line = (
+                "- **Explainability:** Model-agnostic probability-space SHAP (Kernel SHAP) on the "
+                "21 original answers, so contributions add up to each class probability."
+            )
+        else:
+            classifier_line = "- **Classifier:** Ordinal two-boundary gradient-boosted trees (Frank & Hall `LightGBM`) separating `No Diabetes` from `Prediabetes + Diabetes`, and `Diabetes` from the rest."
+            shap_line = "- **Explainability:** Exact probability-space `TreeSHAP` values show how each answer shifts each class probability from the cohort baseline."
         st.markdown(
-            """
+            f"""
 - **Dataset:** CDC *Behavioral Risk Factor Surveillance System (BRFSS) 2015* (`253,680` adults across the US).
-- **Classifier:** Ordinal two-boundary gradient-boosted trees (Frank & Hall `LightGBM`) separating `No Diabetes` from `Prediabetes + Diabetes`, and `Diabetes` from the rest.
-- **Explainability:** Exact probability-space `TreeSHAP` values show how each answer shifts each class probability from the cohort baseline.
+{classifier_line}
+{shap_line}
 - **Health Profiles:** `6` unsupervised K-Means profile clusters built strictly from health and demographic features without target labels.
 """
         )
@@ -926,14 +977,17 @@ def render_about_view(
     with st.container(border=True, key="card-about-limits"):
         st.markdown("### Honest limitations & fairness notes")
         test_m = bundle.get("test_metrics", {})
-        rec1 = float(test_m.get("recall_1", 0.0)) * 100.0
-        prec1 = float(test_m.get("precision_1", 0.0)) * 100.0
-        mf1 = float(test_m.get("macro_f1", 0.0))
+        is_v2_bundle = str(bundle.get("model_version", "v1")) == "v2"
+        metric_src = test_m if test_m else bundle.get("cv_metrics", {})
+        metric_scope = "test" if test_m else "cross-validation"
+        rec1 = float(metric_src.get("recall_1", 0.0)) * 100.0
+        prec1 = float(metric_src.get("precision_1", 0.0)) * 100.0
+        mf1 = float(metric_src.get("macro_f1", 0.0))
         st.markdown(
             f"""
-- **Why Prediabetes (`Class 1`) is hard to detect:** Prediabetes represents only **1.83%** of survey respondents and shares overlapping everyday health traits with both healthy and diabetic respondents. Without blood glucose or HbA1c lab tests, self-reported survey answers alone yield modest test separation (`Macro-F1 = {mf1:.4f}`, `Class 1 Recall = {rec1:.1f}%`, `Class 1 Precision = {prec1:.1f}%`).
+- **Why Prediabetes (`Class 1`) is hard to detect:** Prediabetes represents only **1.83%** of survey respondents and shares overlapping everyday health traits with both healthy and diabetic respondents. Without blood glucose or HbA1c lab tests, self-reported survey answers alone yield modest {metric_scope} separation (`Macro-F1 = {mf1:.4f}`, `Class 1 Recall = {rec1:.1f}%`, `Class 1 Precision = {prec1:.1f}%`).
 - **Self-reported survey limits:** Responses reflect memory and awareness at the time of the phone survey; undiagnosed individuals appear as `No Diabetes` in the training labels.
-- **Subgroup sensitivity differences:** Recall varies across age brackets and household income groups (shown below from the held-out test audit).
+- **Subgroup sensitivity differences:** Recall varies across age brackets and household income groups (shown below from the {"cross-validation (out-of-fold)" if is_v2_bundle else "held-out test"} audit).
 """
         )
         if fairness_df is not None and not fairness_df.empty:

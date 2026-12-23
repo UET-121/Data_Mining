@@ -22,6 +22,7 @@ from data_mining.config import (
     RANDOM_STATE,
     RAW_FEATURE_COLS,
 )
+from data_mining.decision_v2 import apply_decision_rule, sanitize_proba
 from data_mining.hierarchical import (
     HierarchicalDiabetesClassifier,
     OrdinalDiabetesClassifier,
@@ -214,8 +215,44 @@ def _get_cached_voting_explainers(
     return voting_explainers
 
 
+def _get_cached_kernel_explainer(
+    pipeline: Any,
+    bg_raw: pd.DataFrame,
+) -> shap.KernelExplainer:
+    """Retrieve or build end-to-end probability-space KernelExplainer on 21 raw features."""
+    bg_df = (
+        bg_raw[RAW_FEATURE_COLS].copy()
+        if isinstance(bg_raw, pd.DataFrame)
+        else pd.DataFrame(bg_raw, columns=RAW_FEATURE_COLS)
+    )
+    bg_arr = bg_df.to_numpy(dtype=np.float64)
+    bg_sig = (bg_arr.shape, float(bg_arr[0, 0]), float(bg_arr[-1, -1]))
+    for entry in _EXPLAINER_CACHE:
+        if entry.get("model") is pipeline and entry.get("kernel_bg_sig") == bg_sig:
+            return entry["kernel_explainer"]
+
+    def _predict_fn(arr: np.ndarray) -> np.ndarray:
+        df = pd.DataFrame(arr, columns=RAW_FEATURE_COLS)
+        return sanitize_proba(pipeline.predict_proba(df))
+
+    ke = shap.KernelExplainer(_predict_fn, bg_arr, link="identity")
+    if len(_EXPLAINER_CACHE) >= _MAX_EXPLAINER_CACHE_SIZE:
+        _EXPLAINER_CACHE.pop(0)
+    _EXPLAINER_CACHE.append({"model": pipeline, "kernel_bg_sig": bg_sig, "kernel_explainer": ke})
+    return ke
+
+
 def warm_shap_explainer(bundle: dict[str, Any]) -> None:
-    """Pre-build and cache TreeExplainer objects from a loaded model bundle."""
+    """Pre-build and cache SHAP explainer objects from a loaded v1 or v2 model bundle."""
+    if (
+        bundle.get("model_version") == "v2"
+        and "pipeline" in bundle
+        and "shap_background_raw" in bundle
+    ):
+        if bundle.get("shap_space", "probability") == "probability":
+            _get_cached_kernel_explainer(bundle["pipeline"], bundle["shap_background_raw"])
+        return
+
     estimator = bundle.get("estimator")
     if estimator is None and "pipeline" in bundle:
         estimator = bundle["pipeline"][-1]
@@ -691,11 +728,86 @@ def plot_feature_importance_comparison(
     return save_path
 
 
+def _explain_v2_single_row(
+    bundle: dict[str, Any],
+    row_df: pd.DataFrame,
+) -> dict[str, Any]:
+    """Honest tiered local explanation for V2 pipelines (end-to-end probability SHAP or labeled log-odds)."""
+    pipeline = bundle["pipeline"]
+    proba = sanitize_proba(pipeline.predict_proba(row_df))[0]
+    decision_rule = bundle["decision_rule"]
+    pred_class = int(apply_decision_rule(proba.reshape(1, 3), decision_rule)[0])
+    shap_space = str(bundle.get("shap_space", "probability"))
+
+    if shap_space == "probability":
+        bg_raw = bundle["shap_background_raw"]
+        nsamples = int(bundle.get("shap_kernel_nsamples", 256))
+        ke = _get_cached_kernel_explainer(pipeline, bg_raw)
+        raw_arr = row_df[RAW_FEATURE_COLS].to_numpy(dtype=np.float64)
+        sv = ke.shap_values(raw_arr, nsamples=nsamples, l1_reg=False, silent=True)
+        shap_3d = normalize_shap_values(sv, n_classes=len(CLASS_IDS))
+        expected_values = normalize_expected_value(ke.expected_value, n_classes=len(CLASS_IDS))
+        shap_row = shap_3d[0]  # (21, 3)
+        feature_names = list(RAW_FEATURE_COLS)
+        row_vals = raw_arr[0]
+        # Build transformed KPI row using v1 engineer if preprocessor doesn't output all v1 cols
+        if "preprocessor" in bundle:
+            transformed_row = bundle["preprocessor"].transform(row_df).iloc[0]
+        else:
+            from data_mining.features import DiabetesFeatureEngineer
+
+            transformed_row = DiabetesFeatureEngineer().fit_transform(row_df).iloc[0]
+    else:
+        # Tier C: Explicit labeled native CatBoost margin / log-odds TreeSHAP (NEVER multiplied by 100 as %!)
+        from catboost import Pool
+
+        member = pipeline.members[0]
+        X_t = member.preprocessor.transform(row_df)
+        est = member.estimators[0]
+        pool = Pool(X_t, cat_features=member.cat_cols) if member.cat_cols else Pool(X_t)
+        raw_sv = np.asarray(est.get_feature_importance(pool, type="ShapValues"), dtype=np.float64)
+        # MultiClass CatBoost returns shape (1, 3, p + 1) -> transpose to (p, 3) and expected (3,)
+        if raw_sv.ndim == 3 and raw_sv.shape[1] == 3:
+            shap_row = raw_sv[0, :, :-1].T
+            expected_values = raw_sv[0, :, -1]
+        else:
+            raise ValueError(f"Unexpected native CatBoost ShapValues shape: {raw_sv.shape}")
+        feature_names = list(X_t.columns)
+        row_vals = X_t.iloc[0].to_numpy(dtype=np.float64, copy=False)
+        transformed_row = X_t.iloc[0]
+
+    explanations = {
+        cls_idx: shap.Explanation(
+            values=shap_row[:, cls_idx],
+            base_values=float(expected_values[cls_idx]),
+            data=row_vals,
+            feature_names=feature_names,
+        )
+        for cls_idx in CLASS_IDS
+    }
+
+    return {
+        "probabilities": [float(proba[0]), float(proba[1]), float(proba[2])],
+        "predicted_class": pred_class,
+        "expected_values": [
+            float(expected_values[0]),
+            float(expected_values[1]),
+            float(expected_values[2]),
+        ],
+        "shap_values": shap_row,
+        "feature_names": feature_names,
+        "transformed_row": transformed_row,
+        "explanations": explanations,
+        "shap_space": shap_space,
+        "decision_rule": decision_rule,
+    }
+
+
 def explain_single_row(
     bundle: dict[str, Any],
     X_raw_row_df: pd.DataFrame | pd.Series | dict[str, Any],
 ) -> dict[str, Any]:
-    """Compute instant (<50 ms warm) 3-class probabilities and local SHAP explanations."""
+    """Compute local 3-class probabilities, polymorphic decision, and honest SHAP explanations."""
     raw_cols = list(bundle.get("raw_feature_cols", RAW_FEATURE_COLS))
     if isinstance(X_raw_row_df, pd.DataFrame):
         row_df = X_raw_row_df[raw_cols].iloc[[0]].copy()
@@ -705,6 +817,13 @@ def explain_single_row(
         row_df = pd.DataFrame([X_raw_row_df])[raw_cols]
     else:
         raise TypeError(f"Unsupported input type for X_raw_row_df: {type(X_raw_row_df).__name__}")
+
+    if (
+        bundle.get("model_version") == "v2"
+        and "pipeline" in bundle
+        and "shap_background_raw" in bundle
+    ):
+        return _explain_v2_single_row(bundle, row_df)
 
     preprocessor = bundle["preprocessor"]
     estimator = bundle.get("estimator")
@@ -720,12 +839,21 @@ def explain_single_row(
         feature_names = list(X_trans.columns)
 
     proba = np.asarray(estimator.predict_proba(X_trans), dtype=np.float64)[0]
-    multipliers = np.asarray(
-        bundle.get("multipliers", getattr(estimator, "multipliers", (1.0, 1.0, 1.0))),
-        dtype=np.float64,
-    )
-    est_classes = np.asarray(getattr(estimator, "classes_", CLASS_IDS), dtype=int)
-    pred_class = int(est_classes[int(np.argmax(proba * multipliers))])
+    if "decision_rule" in bundle:
+        decision_rule = bundle["decision_rule"]
+        pred_class = int(apply_decision_rule(proba.reshape(1, 3), decision_rule)[0])
+    else:
+        multipliers = np.asarray(
+            bundle.get("multipliers", getattr(estimator, "multipliers", (1.0, 1.0, 1.0))),
+            dtype=np.float64,
+        )
+        decision_rule = {
+            "type": "multiplier",
+            "class_order": list(CLASS_IDS),
+            "multipliers": [float(x) for x in multipliers],
+        }
+        est_classes = np.asarray(getattr(estimator, "classes_", CLASS_IDS), dtype=int)
+        pred_class = int(est_classes[int(np.argmax(proba * multipliers))])
 
     shap_3d, expected_values, _ = compute_tree_shap(
         estimator,
@@ -759,4 +887,6 @@ def explain_single_row(
         "feature_names": feature_names,
         "transformed_row": X_trans.iloc[0],
         "explanations": explanations,
+        "shap_space": str(bundle.get("shap_space", "probability")),
+        "decision_rule": decision_rule,
     }

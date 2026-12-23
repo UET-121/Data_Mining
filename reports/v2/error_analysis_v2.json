@@ -1,0 +1,25 @@
+{
+  "confusion_matrix": [
+    [
+      147509,
+      3959,
+      19494
+    ],
+    [
+      2167,
+      262,
+      1276
+    ],
+    [
+      11863,
+      1657,
+      14757
+    ]
+  ],
+  "class_1_total": 3705,
+  "class_1_correct": 262,
+  "class_1_confused_as_0": 2167,
+  "class_1_confused_as_0_pct": 58.489,
+  "class_1_confused_as_2": 1276,
+  "class_1_confused_as_2_pct": 34.44
+}

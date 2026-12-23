@@ -1,0 +1,194 @@
+{
+  "provenance": {
+    "kaggle_slug": "julnazz/diabetes-health-indicators-dataset",
+    "filename": "diabetes_012_health_indicators_BRFSS2021.csv",
+    "size_bytes": 16968928,
+    "sha256": "81820afa1c3c87310e6df585e246ae36645dd67754ce1444221c175fa5484798",
+    "n_rows": 236378,
+    "duplicate_pct": 9.0554,
+    "class_counts": {
+      "0": 197191,
+      "1": 5619,
+      "2": 33568
+    },
+    "class_prevalence_pct": {
+      "0": 83.4219,
+      "1": 2.3771,
+      "2": 14.201
+    },
+    "income_raw_domain": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "income_gt8_aligned_to_8_pct": 28.024,
+    "income_alignment_note": "Nominal Bracket Schema Alignment ({9,10,11} -> 8 restores >= $75,000 nominal bracket; NOT purchasing-power equivalent due to 2015-2021 inflation).",
+    "polarity_audit_passed": true,
+    "polarity_checks": {
+      "HighBP_0_vs_1": [
+        0.0649,
+        0.2491
+      ],
+      "GenHlth_1_vs_5": [
+        0.0316,
+        0.3844
+      ],
+      "Age_1_vs_13": [
+        0.0145,
+        0.1937
+      ],
+      "PhysActivity_0_vs_1": [
+        0.239,
+        0.1145
+      ]
+    },
+    "cholcheck_prevalence": 0.9633,
+    "provenance_limitation": "Community-cleaned Kaggle derivative of CDC BRFSS 2021 following Teboul conventions; evaluates temporal transferability under aligned survey-feature definitions."
+  },
+  "evaluations": {
+    "v1_baseline": {
+      "bundle_path": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\models\\final_model_bundle.joblib",
+      "model_version": "v1",
+      "decision_rule": {
+        "type": "multiplier",
+        "class_order": [
+          0,
+          1,
+          2
+        ],
+        "multipliers": [
+          1.0,
+          14.46357249630498,
+          2.5256633522082104
+        ]
+      },
+      "primary_unadjusted": {
+        "macro_f1": 0.4616064576177698,
+        "recall_0": 0.8759071154363028,
+        "recall_1": 0.05321231535860473,
+        "recall_2": 0.47694232602478553,
+        "precision_0": 0.8982785521115041,
+        "precision_1": 0.051846714062770936,
+        "precision_2": 0.41767759776682056,
+        "f1_0": 0.886951788451515,
+        "f1_1": 0.05252063938169682,
+        "f1_2": 0.44534694502009764,
+        "balanced_accuracy": 0.46868725227323105,
+        "cohen_kappa_weighted": 0.36743526541766025,
+        "accuracy": 0.799693710920644,
+        "roc_auc_ovr_macro": 0.7660187021319649,
+        "pr_auc_ovr_macro": 0.471916256547831,
+        "pr_auc_1": 0.04159143084810193,
+        "logloss": 0.42889814038130725,
+        "balanced_logloss": 1.890249681961997,
+        "ece": 0.014251931450237171
+      },
+      "secondary_saerens_em_sensitivity": {
+        "metrics": {
+          "macro_f1": 0.45601937795299824,
+          "recall_0": 0.9095039834475204,
+          "recall_1": 0.05410215340807973,
+          "recall_2": 0.3845626787416587,
+          "precision_0": 0.8865304669774248,
+          "precision_1": 0.05494306885956985,
+          "precision_2": 0.4522491591928251,
+          "f1_0": 0.8978702952749993,
+          "f1_1": 0.054519368723098996,
+          "f1_2": 0.41566846986089645,
+          "balanced_accuracy": 0.4493896051990863,
+          "cohen_kappa_weighted": 0.3501790213154765,
+          "accuracy": 0.8146231882831736,
+          "roc_auc_ovr_macro": 0.7664746955115073,
+          "pr_auc_ovr_macro": 0.47201200010350913,
+          "pr_auc_1": 0.041879138824296155,
+          "logloss": 0.4342245303060774,
+          "balanced_logloss": 1.959954664350221,
+          "ece": 0.03393734172598617
+        },
+        "estimated_priors_2021": [
+          0.8704,
+          0.01688,
+          0.11272
+        ],
+        "em_iterations": 100,
+        "assumption_warning": "Assumes pure label shift P_2021(X|Y) == P_2015(X|Y); sensitivity analysis only."
+      }
+    },
+    "v2_candidate": {
+      "bundle_path": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\models\\final_model_bundle_v2.joblib",
+      "model_version": "v2",
+      "decision_rule": {
+        "type": "multiplier",
+        "class_order": [
+          0,
+          1,
+          2
+        ],
+        "multipliers": [
+          1.0,
+          19.087832017891408,
+          2.644622612574268
+        ]
+      },
+      "primary_unadjusted": {
+        "macro_f1": 0.46406749475188286,
+        "recall_0": 0.8729607335020361,
+        "recall_1": 0.05766150560597971,
+        "recall_2": 0.48742850333651094,
+        "precision_0": 0.8995281318095596,
+        "precision_1": 0.057908847184986595,
+        "precision_2": 0.41511061497868884,
+        "f1_0": 0.8860453265664328,
+        "f1_1": 0.05778491171749599,
+        "f1_2": 0.4483722459717198,
+        "balanced_accuracy": 0.47268358081484224,
+        "cohen_kappa_weighted": 0.36893427205983365,
+        "accuracy": 0.7988306864429008,
+        "roc_auc_ovr_macro": 0.7739698762837014,
+        "pr_auc_ovr_macro": 0.47372946319887815,
+        "pr_auc_1": 0.04636867306996405,
+        "logloss": 0.42364062971703664,
+        "balanced_logloss": 1.8212919853098761,
+        "ece": 0.014797771065199732
+      },
+      "secondary_saerens_em_sensitivity": {
+        "metrics": {
+          "macro_f1": 0.44539689658418585,
+          "recall_0": 0.9085556643051661,
+          "recall_1": 0.0,
+          "recall_2": 0.4445900857959962,
+          "precision_0": 0.8876683958361203,
+          "precision_1": 0.0,
+          "precision_2": 0.4319912003936666,
+          "f1_0": 0.8979905869851788,
+          "f1_1": 0.0,
+          "f1_2": 0.4382001027673787,
+          "balanced_accuracy": 0.4510485833670541,
+          "cohen_kappa_weighted": 0.353319492810502,
+          "accuracy": 0.8210704887933733,
+          "roc_auc_ovr_macro": 0.7739527650105571,
+          "pr_auc_ovr_macro": 0.47366499014022484,
+          "pr_auc_1": 0.04633379798990249,
+          "logloss": 0.44375905965522033,
+          "balanced_logloss": 2.25668708388933,
+          "ece": 0.03853612644640732
+        },
+        "estimated_priors_2021": [
+          0.87461,
+          0.0052,
+          0.12018
+        ],
+        "em_iterations": 100,
+        "assumption_warning": "Assumes pure label shift P_2021(X|Y) == P_2015(X|Y); sensitivity analysis only."
+      }
+    }
+  }
+}
