@@ -25,6 +25,8 @@ models/*.joblib
 *.db
 kaggle_kernels/*
 reports/v2/kernel_*_out/
+reports/v3/kernel_v3_*_out/*.zip
+reports/v3/kernel_v3_*_out/_tmp/
 kaggle.json
 access_token
 .env
