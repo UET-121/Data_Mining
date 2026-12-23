@@ -366,6 +366,7 @@ def compute_label_audit(
     df_b2: pd.DataFrame | None,
     df_ext: pd.DataFrame,
     df_nh: pd.DataFrame,
+    df_nhis: pd.DataFrame | None = None,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Compute class distributions, entropy, exact-X label conflict, and NHANES lab noise."""
     datasets: list[tuple[str, pd.Series]] = [
@@ -375,6 +376,14 @@ def compute_label_audit(
     if df_b2 is not None:
         datasets.append(("Track B2 (BRFSS 2021, 21 feat)", df_b2[TARGET_COL].astype(int)))
     datasets.append(("BRFSS Extended (5 yrs)", df_ext[TARGET_COL].astype(int)))
+    if df_nhis is not None:
+        datasets.append(("NHIS (2019-2024, self-rep)", df_nhis[TARGET_COL].astype(int)))
+    if "self_report_012" in df_nh.columns:
+        sr_nh = df_nh.loc[df_nh["is_pregnant"] == 0, "self_report_012"].dropna().astype(int)
+        datasets.append(("NHANES Self (2005-2023)", sr_nh))
+    if "lab_hba1c_012" in df_nh.columns:
+        lb_nh = df_nh.loc[df_nh["is_pregnant"] == 0, "lab_hba1c_012"].dropna().astype(int)
+        datasets.append(("NHANES HbA1c (2005-2023)", lb_nh))
 
     dist_rows: list[dict[str, Any]] = []
     for name, y in datasets:
@@ -405,10 +414,12 @@ def compute_label_audit(
     conflict_stats = compute_exact_conflict_stats(df_a, RAW_FEATURE_COLS, TARGET_COL)
 
     nhanes_audit: dict[str, Any] = {}
-    for lab_col in ("lab_hba1c_012", "lab_ada_combined_012"):
+    for lab_col in ("lab_hba1c_012", "lab_ada_combined_012", "lab_ada_ogtt_012"):
         if lab_col not in df_nh.columns or "self_report_012" not in df_nh.columns:
             continue
-        sub = df_nh.dropna(subset=["self_report_012", lab_col])
+        sub = df_nh.loc[df_nh["is_pregnant"] == 0].dropna(subset=["self_report_012", lab_col])
+        if sub.empty:
+            continue
         ct = pd.crosstab(sub["self_report_012"].astype(int), sub[lab_col].astype(int))
         ct_row = (ct.div(ct.sum(axis=1), axis=0) * 100.0).round(2)
         ct_col = (ct.div(ct.sum(axis=0), axis=1) * 100.0).round(2)
@@ -439,6 +450,7 @@ def compute_distance_geometry(
     seed: int = 42,
     knn_sample: int = 30000,
     ext_sample: int = 100000,
+    df_nhis: pd.DataFrame | None = None,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Compute centroids, radii, Mahalanobis, LDA collinearity, k-NN, and Silhouette."""
     rng = np.random.RandomState(seed)
@@ -520,7 +532,7 @@ def compute_distance_geometry(
         ]
     )
     Z_nat, y_nat = Z_a[idx_nat], y_a[idx_nat]
-    nn_nat = NearestNeighbors(n_neighbors=16, metric="euclidean", n_jobs=-1).fit(Z_nat)
+    nn_nat = NearestNeighbors(n_neighbors=16, metric="euclidean", n_jobs=4).fit(Z_nat)
     nbr_y_nat = y_nat[nn_nat.kneighbors(Z_nat)[1][:, 1:]]
     knn_natural = {
         str(c): {
@@ -536,7 +548,7 @@ def compute_distance_geometry(
         [rng.choice(np.where(y_a == c)[0], size=n_min, replace=False) for c in (0, 1, 2)]
     )
     Z_bal, y_bal = Z_a[idx_bal], y_a[idx_bal]
-    nn_bal = NearestNeighbors(n_neighbors=16, metric="euclidean", n_jobs=-1).fit(Z_bal)
+    nn_bal = NearestNeighbors(n_neighbors=16, metric="euclidean", n_jobs=4).fit(Z_bal)
     nbr_y_bal = y_bal[nn_bal.kneighbors(Z_bal)[1][:, 1:]]
     knn_balanced_3c = {
         str(c): {
@@ -575,7 +587,7 @@ def compute_distance_geometry(
         ]
     )
     Z_bin, y_bin = Z_a[idx_bin], (y_a[idx_bin] > 0).astype(int)
-    nn_bin = NearestNeighbors(n_neighbors=16, metric="euclidean", n_jobs=-1).fit(Z_bin)
+    nn_bin = NearestNeighbors(n_neighbors=16, metric="euclidean", n_jobs=4).fit(Z_bin)
     nbr_y_bin = y_bin[nn_bin.kneighbors(Z_bin)[1][:, 1:]]
     knn_balanced_bin = {
         str(c): {
@@ -617,15 +629,16 @@ def compute_distance_geometry(
     dm_ext_no2b = compute_mahalanobis_matrix(X_ext_no2b, y_ext)
 
     nh_cols_survey = ["Age", "Sex", "HighBP", "HighChol", "BMI"]
-    nh_cols_anthro = [*nh_cols_survey, "WaistHeightRatio", "WaistHipRatio"]
-    nh_cols_fpg = [*nh_cols_survey, "WaistHeightRatio", "FPG_mgdl"]
-    nh_sub = df_nh.dropna(subset=["lab_ada_combined_012", *nh_cols_anthro, "FPG_mgdl"])
+    nh_cols_waist = [*nh_cols_survey, "WaistHeightRatio"]
+    nh_cols_fpg = [*nh_cols_waist, "FPG_mgdl"]
+    nh_nonpreg = df_nh.loc[df_nh["is_pregnant"] == 0]
+    nh_sub = nh_nonpreg.dropna(subset=["lab_ada_combined_012", *nh_cols_fpg])
     y_nh = nh_sub["lab_ada_combined_012"].astype(int).to_numpy()
     dm_nh_survey = compute_mahalanobis_matrix(nh_sub[nh_cols_survey], y_nh)
-    dm_nh_anthro = compute_mahalanobis_matrix(nh_sub[nh_cols_anthro], y_nh)
+    dm_nh_anthro = compute_mahalanobis_matrix(nh_sub[nh_cols_waist], y_nh)
     dm_nh_fpg = compute_mahalanobis_matrix(nh_sub[nh_cols_fpg], y_nh)
 
-    cross_spaces = [
+    cross_spaces: list[tuple[str, int, dict[str, float]]] = [
         ("Track A Raw (21 feat)", len(RAW_FEATURE_COLS), dm_raw),
         ("Track A PreprocessorV2 G0+G1+G2 (35 feat)", X_tr_v2.shape[1], dm_v2),
         (
@@ -638,10 +651,29 @@ def compute_distance_geometry(
             len(cols_ext_all),
             dm_ext_all,
         ),
-        ("NHANES Lab: 5 Survey vars", len(nh_cols_survey), dm_nh_survey),
-        ("NHANES Lab: + Waist Ratios", len(nh_cols_anthro), dm_nh_anthro),
-        ("NHANES Lab: + FPG_mgdl", len(nh_cols_fpg), dm_nh_fpg),
     ]
+    if df_nhis is not None:
+        from data_mining.nhis import NHIS_FEATURE_COLS
+
+        nhis_cols = [c for c in NHIS_FEATURE_COLS if c in df_nhis.columns]
+        X_nhis = df_nhis[nhis_cols].apply(lambda s: s.fillna(s.median()))
+        dm_nhis = compute_mahalanobis_matrix(X_nhis, df_nhis[TARGET_COL].astype(int))
+        cross_spaces.append((f"NHIS 2019-2024 ({len(nhis_cols)} feat)", len(nhis_cols), dm_nhis))
+    cross_spaces.extend(
+        [
+            ("NHANES Lab: 5 Survey vars", len(nh_cols_survey), dm_nh_survey),
+            ("NHANES Lab: + WaistHeightRatio", len(nh_cols_waist), dm_nh_anthro),
+            ("NHANES Lab: + FPG_mgdl", len(nh_cols_fpg), dm_nh_fpg),
+        ]
+    )
+    if "lab_ada_ogtt_012" in nh_nonpreg.columns and "OGTT_mgdl" in nh_nonpreg.columns:
+        nh_cols_ogtt = [*nh_cols_fpg, "OGTT_mgdl"]
+        nh_ogtt = nh_nonpreg.dropna(subset=["lab_ada_ogtt_012", *nh_cols_ogtt])
+        if len(nh_ogtt) > 100:
+            dm_nh_ogtt = compute_mahalanobis_matrix(
+                nh_ogtt[nh_cols_ogtt], nh_ogtt["lab_ada_ogtt_012"].astype(int)
+            )
+            cross_spaces.append(("NHANES Lab: + FPG + OGTT", len(nh_cols_ogtt), dm_nh_ogtt))
     cross_rows: list[dict[str, Any]] = []
     for label, n_feat, dm_map in cross_spaces:
         ceil = gaussian_bayes_ceiling(dm_map["dm_0_atrisk"], pi_pos=pi_pos)
@@ -963,7 +995,7 @@ def compute_model_selection_diagnostics(
         learning_rate=0.05,
         random_state=seed,
         verbose=-1,
-        n_jobs=-1,
+        n_jobs=4,
     ).fit(X_tr, y_tr)
     p_lgb1 = lgb_d1.predict_proba(X_te)
     probe_rows.append(evaluate_prob_predictions("3. LGBM Stumps (depth=1)", y_te, p_lgb1, time.perf_counter() - t0))
@@ -978,7 +1010,7 @@ def compute_model_selection_diagnostics(
         min_child_samples=100,
         random_state=seed,
         verbose=-1,
-        n_jobs=-1,
+        n_jobs=4,
     ).fit(X_tr, y_tr)
     p_lgb4 = lgb_d4.predict_proba(X_te)
     probe_rows.append(evaluate_prob_predictions("4. LGBM Shallow (depth=4)", y_te, p_lgb4, time.perf_counter() - t0))
@@ -993,7 +1025,7 @@ def compute_model_selection_diagnostics(
         min_child_samples=50,
         random_state=seed,
         verbose=-1,
-        n_jobs=-1,
+        n_jobs=4,
     ).fit(X_tr, y_tr)
     p_lgb6 = lgb_d6.predict_proba(X_te)
     probe_rows.append(evaluate_prob_predictions("5. LGBM Deep (depth=6)", y_te, p_lgb6, time.perf_counter() - t0))
@@ -1008,7 +1040,7 @@ def compute_model_selection_diagnostics(
         min_child_samples=100,
         random_state=seed,
         verbose=-1,
-        n_jobs=-1,
+        n_jobs=4,
     ).fit(X_tr, (y_tr >= 1).astype(int))
     lgb_ge2 = LGBMClassifier(
         max_depth=4,
@@ -1018,7 +1050,7 @@ def compute_model_selection_diagnostics(
         min_child_samples=100,
         random_state=seed,
         verbose=-1,
-        n_jobs=-1,
+        n_jobs=4,
     ).fit(X_tr, (y_tr >= 2).astype(int))
     p_ge1 = lgb_ge1.predict_proba(X_te)[:, 1]
     p_ge2 = np.minimum(lgb_ge2.predict_proba(X_te)[:, 1], p_ge1)
@@ -1166,28 +1198,29 @@ def _plot_label_and_noise_audit(
     ax = axes[0]
     labels = [s.split(" (")[0] for s in dist_df["dataset"]]
     x = np.arange(len(labels))
-    w = 0.25
+    w = 0.26
     b0 = ax.bar(x - w, dist_df["pct_c0"], width=w, color=PALETTE["c0"], label="Class 0 (No)")
     b1 = ax.bar(x, dist_df["pct_c1"], width=w, color=PALETTE["c1"], label="Class 1 (Pre)")
     b2 = ax.bar(x + w, dist_df["pct_c2"], width=w, color=PALETTE["c2"], label="Class 2 (Diab)")
     for bars in (b0, b1, b2):
         for bar in bars:
             h = bar.get_height()
-            ax.text(
-                bar.get_x() + bar.get_width() / 2,
-                h + 1.0,
-                f"{h:.1f}%",
-                ha="center",
-                va="bottom",
-                fontsize=7.2,
-                rotation=0,
-            )
+            if h >= 1.0:
+                ax.text(
+                    bar.get_x() + bar.get_width() / 2,
+                    h + 0.8,
+                    f"{h:.1f}%",
+                    ha="center",
+                    va="bottom",
+                    fontsize=6.0,
+                    rotation=90,
+                )
     ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=8.8)
-    ax.set_ylim(0, 102)
+    ax.set_xticklabels(labels, fontsize=7.6, rotation=22, ha="right")
+    ax.set_ylim(0, 108)
     ax.set_ylabel("Share of rows (%)")
     ax.set_title("A. Class Distribution Across Datasets", fontweight="bold")
-    ax.legend(frameon=False, fontsize=8.2, loc="upper right")
+    ax.legend(frameon=False, fontsize=7.8, loc="upper right")
     ax.grid(axis="y", alpha=0.25)
 
     # Panel 2: Track A exact-X conflict breakdown
@@ -1284,15 +1317,29 @@ def _plot_distance_and_overlap(
     # Panel A: Cross-space Mahalanobis distance jump
     ax = axes[0]
     cross = dist_summary["cross_space_mahalanobis"]
-    short_names = [
-        "Track A\nRaw (21)",
-        "Track A\nPrepV2 (35)",
-        "BRFSS Ext\nno T2B",
-        "BRFSS Ext\n+T2B",
-        "NHANES\n5 Survey",
-        "NHANES\n+Waist",
-        "NHANES\n+FPG Lab",
-    ]
+    short_names = []
+    for r in cross:
+        nm = str(r["space_or_pair"])
+        if "Track A Raw" in nm:
+            short_names.append("Track A\nRaw (21)")
+        elif "PreprocessorV2" in nm:
+            short_names.append("Track A\nPrepV2")
+        elif "excl. Tier2B" in nm:
+            short_names.append("BRFSS Ext\nno T2B")
+        elif "incl. Tier2B" in nm:
+            short_names.append("BRFSS Ext\n+T2B")
+        elif nm.startswith("NHIS"):
+            short_names.append("NHIS\n2019-24")
+        elif "5 Survey" in nm:
+            short_names.append("NHANES\n5 Survey")
+        elif "Waist" in nm:
+            short_names.append("NHANES\n+WaistHt")
+        elif "FPG + OGTT" in nm:
+            short_names.append("NHANES\n+FPG+OGTT")
+        elif "FPG" in nm:
+            short_names.append("NHANES\n+FPG")
+        else:
+            short_names.append(nm[:12])
     x = np.arange(len(cross))
     w = 0.25
     d01 = [r["dm_0_1"] for r in cross]
@@ -1303,10 +1350,10 @@ def _plot_distance_and_overlap(
     b02 = ax.bar(x + w, d02, width=w, color=PALETTE["c2"], label="$D_M(0, 2)$")
     for bar in b02:
         h = bar.get_height()
-        ax.text(bar.get_x() + bar.get_width() / 2, h + 0.05, f"{h:.2f}", ha="center", va="bottom", fontsize=7.0)
+        ax.text(bar.get_x() + bar.get_width() / 2, h + 0.05, f"{h:.2f}", ha="center", va="bottom", fontsize=6.6)
     ax.axhline(1.25, color=PALETTE["gray"], linestyle="--", linewidth=1.0, alpha=0.7)
     ax.set_xticks(x)
-    ax.set_xticklabels(short_names, fontsize=7.6)
+    ax.set_xticklabels(short_names, fontsize=6.9, rotation=22, ha="right")
     ax.set_ylim(0, max(d02) * 1.18)
     ax.set_ylabel("Mahalanobis distance $D_M$")
     ax.set_title("A. Cross-Space Class Separation ($D_M$)\nOnly clinical FPG breaks the ceiling", fontweight="bold", fontsize=10.2)
@@ -1659,18 +1706,30 @@ def main() -> None:
     df_ext = pd.read_parquet(DATA_PROCESSED_DIR / "brfss_staging" / "brfss_extended_clean.parquet")
     df_nh = pd.read_parquet(DATA_PROCESSED_DIR / "nhanes" / "nhanes_adults_clean.parquet")
 
+    nhis_path = DATA_PROCESSED_DIR / "nhis" / "nhis_adults_clean.parquet"
+    df_nhis = pd.read_parquet(nhis_path) if nhis_path.exists() else None
+
     df_b2: pd.DataFrame | None = None
     for b2_path in (TRACK_B2_CSV_DEFAULT, TRACK_B2_CSV_ALT):
         if b2_path.exists():
             df_b2 = pd.read_csv(b2_path, usecols=[TARGET_COL])
             break
 
-    print("[1/4] Computing label distribution, exact-X conflict, and NHANES noise...")
-    dist_df, label_summary = compute_label_audit(df_a, df_b1, df_b2, df_ext, df_nh)
+    print("[1/4] Computing label distribution, exact-X conflict, NHIS & NHANES noise...")
+    dist_df, label_summary = compute_label_audit(
+        df_a, df_b1, df_b2, df_ext, df_nh, df_nhis=df_nhis
+    )
 
     print("[2/4] Computing distance geometry, Mahalanobis, k-NN overlap, and Silhouette...")
     geo_df, dist_summary = compute_distance_geometry(
-        df_a, tr, df_ext, df_nh, seed=args.seed, knn_sample=args.knn_sample, ext_sample=args.ext_sample
+        df_a,
+        tr,
+        df_ext,
+        df_nh,
+        seed=args.seed,
+        knn_sample=args.knn_sample,
+        ext_sample=args.ext_sample,
+        df_nhis=df_nhis,
     )
 
     print("[3/4] Computing correlation, MI, VIF, PCA, and PreprocessorV2 redundancy...")
