@@ -193,7 +193,7 @@
     }
   ],
   "figures": [
-    "/home/leduc1009/Data_Mining/reports/v2/figures/parquet_missingness_by_year.png",
-    "/home/leduc1009/Data_Mining/reports/v2/figures/parquet_class_separability.png"
+    "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\reports\\v2\\figures\\parquet_missingness_by_year.png",
+    "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\reports\\v2\\figures\\parquet_class_separability.png"
   ]
 }

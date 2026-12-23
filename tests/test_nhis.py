@@ -80,4 +80,6 @@ def test_nhis_generated_artifacts_exist() -> None:
     assert data["pooled_counts"]["total"] > 180_000
     assert 16_000 <= data["pooled_counts"]["1"] <= 18_000
     assert len(data["model_probe_groupcv"]) == 5
-    assert Path(data["figure"]).is_file()
+    fig_path = Path(data["figure"])
+    local_fig_path = REPO_ROOT / "reports" / "v2" / "figures" / fig_path.name
+    assert fig_path.is_file() or local_fig_path.is_file()

@@ -1,0 +1,49 @@
+{
+  "bundle_filename": "final_model_bundle_v2.joblib",
+  "bundle_sha256": "488f075671096e1506ee7ea73656fae466f5d078a313ee4763b794f0ea3f2e5d",
+  "bundle_size_bytes": 1796573,
+  "schema_version": "2.0.0",
+  "model_version": "v2",
+  "class_order": [
+    0,
+    1,
+    2
+  ],
+  "n_features": 21,
+  "feature_schema_hash": "2353f6c19f79655f",
+  "training_data_manifest_sha256": "a971809d0786d2d7",
+  "library_versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.9.1",
+    "catboost": "1.2.10",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "shap": "0.54.1",
+    "joblib": "1.6.0"
+  },
+  "calibration_spec": {
+    "method": "temperature",
+    "params": {
+      "temperature": 0.9983710585516885
+    }
+  },
+  "decision_rule_spec": {
+    "type": "multiplier",
+    "class_order": [
+      0,
+      1,
+      2
+    ],
+    "multipliers": [
+      1.0,
+      19.087832017891408,
+      2.644622612574268
+    ]
+  },
+  "shap_space": "probability",
+  "fairness_artifact_relpath": "reports/v2/fairness_analysis_v2.csv",
+  "fairness_artifact_sha256": "14587b49959c74b4b0150b61899a585bbd385b3407eec4a1b6dc05deeb66b717",
+  "created_utc": "2026-12-23T13:40:45.566553+00:00"
+}

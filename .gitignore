@@ -21,6 +21,10 @@ models/*.joblib
 *.ubj
 *.tmp
 *.part
+*.npy
+*.db
+kaggle_kernels/*
+reports/v2/kernel_*_out/
 kaggle.json
 access_token
 .env

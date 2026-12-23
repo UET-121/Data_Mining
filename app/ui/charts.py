@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 import matplotlib
 import numpy as np
 import pandas as pd
@@ -64,9 +66,12 @@ def build_plain_shap_chart(
     explanation: shap.Explanation,
     class_idx: int,
     top_n: int = 8,
+    shap_space: str = "probability",
 ) -> go.Figure:
-    """Plot top positive and negative plain-language SHAP contributions in percentage points."""
-    values = np.asarray(explanation.values, dtype=np.float64) * 100.0
+    """Plot top positive and negative plain-language SHAP contributions (pp or log-odds)."""
+    scale = 100.0 if shap_space == "probability" else 1.0
+    unit = "pp" if shap_space == "probability" else "log-odds"
+    values = np.asarray(explanation.values, dtype=np.float64) * scale
     data_vals = np.asarray(explanation.data, dtype=np.float64)
     feat_names = list(explanation.feature_names)
 
@@ -80,6 +85,7 @@ def build_plain_shap_chart(
     text_labels: list[str] = []
 
     cls_label = CLASS_META[class_idx].label
+    metric_noun = "probability" if shap_space == "probability" else "log-odds score"
     for idx in order:
         col = feat_names[idx]
         pretty_name = FEATURE_NAMES.get(col, col)
@@ -89,13 +95,13 @@ def build_plain_shap_chart(
         y_labels.append(f"{pretty_name}: {pretty_val}")
         x_vals.append(shift)
         bar_colors.append(TOKENS["primary"] if shift >= 0 else "#64748B")
-        text_labels.append(f"{arrow} {shift:+.2f} pp")
+        text_labels.append(f"{arrow} {shift:+.2f} {unit}")
         direction = (
-            f"Pushes {cls_label} probability up"
+            f"Pushes {cls_label} {metric_noun} up"
             if shift >= 0
-            else f"Pushes {cls_label} probability down"
+            else f"Pushes {cls_label} {metric_noun} down"
         )
-        hover_text.append(f"{pretty_name} ({pretty_val})<br>{direction}: {shift:+.2f} pp")
+        hover_text.append(f"{pretty_name} ({pretty_val})<br>{direction}: {shift:+.2f} {unit}")
 
     max_abs = max((abs(v) for v in x_vals), default=1.0)
     pad = max(max_abs * 0.35, 0.5)
@@ -213,19 +219,34 @@ def build_advanced_probability_and_score_chart(
     probabilities: list[float],
     multipliers: list[float],
     predicted_class: int,
+    decision_rule: dict[str, Any] | None = None,
 ) -> go.Figure:
-    """Build dual-panel technical chart comparing calibrated probs and multiplied decision scores."""
+    """Build dual-panel technical chart comparing calibrated probs and decision scores."""
     labels = [f"Class {c}: {CLASS_LABELS[c]}" for c in CLASS_IDS]
     colors = [CLASS_META[c].color for c in CLASS_IDS]
     probs_pct = [p * 100.0 for p in probabilities]
-    adj_scores = [p * m for p, m in zip(probabilities, multipliers)]
+
+    if decision_rule and decision_rule.get("type") == "affine":
+        alphas = [float(x) for x in decision_rule["alpha"]]
+        betas = [float(x) for x in decision_rule["beta"]]
+        adj_scores = [p * a - b for p, a, b in zip(probabilities, alphas, betas)]
+        score_title = "Threshold-Adjusted Decision Scores (α·P − β Affine Rule)"
+        hover_tpl = "%{x}<br>Affine Score: %{y:.4f}<extra></extra>"
+        custom_data = alphas
+    else:
+        adj_scores = [p * m for p, m in zip(probabilities, multipliers)]
+        score_title = "Threshold-Adjusted Decision Scores (P × Multiplier)"
+        hover_tpl = (
+            "%{x}<br>Decision Score: %{y:.4f}<br>Multiplier: %{customdata:.3f}x<extra></extra>"
+        )
+        custom_data = multipliers
 
     fig = make_subplots(
         rows=2,
         cols=1,
         subplot_titles=(
-            "Calibrated Ordinal Probabilities (%)",
-            "Threshold-Adjusted Decision Scores (P × Multiplier)",
+            "Survey-Model Calibrated Probabilities (%)",
+            score_title,
         ),
         vertical_spacing=0.22,
     )
@@ -237,7 +258,7 @@ def build_advanced_probability_and_score_chart(
             marker_color=colors,
             text=[f"{p:.2f}%" for p in probs_pct],
             textposition="outside",
-            hovertemplate="%{x}<br>Calibrated Probability: %{y:.2f}%<extra></extra>",
+            hovertemplate="%{x}<br>Model Probability: %{y:.2f}%<extra></extra>",
         ),
         row=1,
         col=1,
@@ -255,10 +276,8 @@ def build_advanced_probability_and_score_chart(
                 for c, score in zip(CLASS_IDS, adj_scores)
             ],
             textposition="outside",
-            customdata=multipliers,
-            hovertemplate=(
-                "%{x}<br>Decision Score: %{y:.4f}<br>Multiplier: %{customdata:.3f}x<extra></extra>"
-            ),
+            customdata=custom_data,
+            hovertemplate=hover_tpl,
         ),
         row=2,
         col=1,
@@ -266,11 +285,15 @@ def build_advanced_probability_and_score_chart(
 
     max_prob = max(probs_pct) if probs_pct else 100.0
     max_score = max(adj_scores) if adj_scores else 1.0
+    min_score = min(adj_scores) if adj_scores else 0.0
     fig.update_yaxes(
         title_text="Probability (%)", range=[0, max(18.0, max_prob * 1.24)], row=1, col=1
     )
     fig.update_yaxes(
-        title_text="Decision Score", range=[0, max(0.3, max_score * 1.28)], row=2, col=1
+        title_text="Decision Score",
+        range=[min(0.0, min_score * 1.2), max(0.3, max_score * 1.28)],
+        row=2,
+        col=1,
     )
     fig.update_layout(
         showlegend=False,
