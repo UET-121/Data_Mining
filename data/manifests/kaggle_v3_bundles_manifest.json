@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "created_at_utc": "2026-12-23T16:19:42.958830+00:00",
-  "git_commit_sha": "f09e9f058666d60ad790fdb0103e5a11c91b25ce",
+  "created_at_utc": "2026-12-23T17:47:09.566778+00:00",
+  "git_commit_sha": "a0184fa98545627d0b2cbe43b3283a2e899b6057",
   "env_lockfile": {
     "python": "3.12.10",
     "numpy": "2.5.5",
@@ -19,15 +19,16 @@
     "id": "datuet/diabetes-v3-dev-bundle",
     "code_bundle": {
       "filename": "v3_code_bundle.bin",
-      "sha256": "ccd5c7f3ff0ed111f3fcef0af3739243730811dce4ec929c600ad6868e2b419f",
-      "size_bytes": 44546,
+      "sha256": "e958946fdead867cd8dabac4fb43577b00ed541e73597d9327b4a51255dff607",
+      "size_bytes": 61014,
       "packed_src_modules": [
         "__init__.py",
         "config.py",
         "nhanes_clinical_v3.py",
         "nhis_v3.py",
         "antibias_v3.py",
-        "distributional_v3.py"
+        "distributional_v3.py",
+        "training_v3.py"
       ],
       "packed_common_modules": [
         "__init__.py",
