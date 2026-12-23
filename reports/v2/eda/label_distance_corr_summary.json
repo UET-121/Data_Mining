@@ -67,6 +67,54 @@
         "ratio_c0_to_atrisk": 5.61,
         "entropy_3c_bits": 0.6972,
         "entropy_bin_bits": 0.6132
+      },
+      {
+        "dataset": "NHIS (2019-2024, self-rep)",
+        "n_rows": 182548,
+        "n_c0": 145868,
+        "n_c1": 16886,
+        "n_c2": 19794,
+        "pct_c0": 79.9067,
+        "pct_c1": 9.2502,
+        "pct_c2": 10.8432,
+        "pct_at_risk_12": 20.0933,
+        "ratio_c0_to_c1": 8.64,
+        "ratio_c2_to_c1": 1.17,
+        "ratio_c0_to_atrisk": 3.98,
+        "entropy_3c_bits": 0.9238,
+        "entropy_bin_bits": 0.7238
+      },
+      {
+        "dataset": "NHANES Self (2005-2023)",
+        "n_rows": 53216,
+        "n_c0": 41758,
+        "n_c1": 4698,
+        "n_c2": 6760,
+        "pct_c0": 78.4689,
+        "pct_c1": 8.8282,
+        "pct_c2": 12.7029,
+        "pct_at_risk_12": 21.5311,
+        "ratio_c0_to_c1": 8.89,
+        "ratio_c2_to_c1": 1.44,
+        "ratio_c0_to_atrisk": 3.64,
+        "entropy_3c_bits": 0.9618,
+        "entropy_bin_bits": 0.7515
+      },
+      {
+        "dataset": "NHANES HbA1c (2005-2023)",
+        "n_rows": 47557,
+        "n_c0": 28292,
+        "n_c1": 11112,
+        "n_c2": 8153,
+        "pct_c0": 59.4907,
+        "pct_c1": 23.3656,
+        "pct_c2": 17.1436,
+        "pct_at_risk_12": 40.5093,
+        "ratio_c0_to_c1": 2.55,
+        "ratio_c2_to_c1": 0.73,
+        "ratio_c0_to_atrisk": 1.47,
+        "entropy_3c_bits": 1.372,
+        "entropy_bin_bits": 0.9739
       }
     ],
     "track_a_exact_conflict": {
@@ -104,34 +152,34 @@
     },
     "nhanes_self_report_vs_lab": {
       "lab_hba1c_012": {
-        "n_rows": 14850,
+        "n_rows": 47495,
         "counts": {
           "0": {
-            "0": 7614,
-            "1": 2551,
-            "2": 198
+            "0": 26682,
+            "1": 9031,
+            "2": 823
           },
           "1": {
-            "0": 724,
-            "1": 1031,
-            "2": 236
+            "0": 1576,
+            "1": 2061,
+            "2": 562
           },
           "2": {
             "0": 0,
             "1": 0,
-            "2": 2496
+            "2": 6760
           }
         },
         "row_pct_self_to_lab": {
           "0": {
-            "0": 73.47,
-            "1": 24.62,
-            "2": 1.91
+            "0": 73.03,
+            "1": 24.72,
+            "2": 2.25
           },
           "1": {
-            "0": 36.36,
-            "1": 51.78,
-            "2": 11.85
+            "0": 37.53,
+            "1": 49.08,
+            "2": 13.38
           },
           "2": {
             "0": 0.0,
@@ -141,51 +189,51 @@
         },
         "col_pct_lab_to_self": {
           "0": {
-            "0": 91.32,
-            "1": 71.22,
-            "2": 6.76
+            "0": 94.42,
+            "1": 81.42,
+            "2": 10.1
           },
           "1": {
-            "0": 8.68,
-            "1": 28.78,
-            "2": 8.05
+            "0": 5.58,
+            "1": 18.58,
+            "2": 6.9
           },
           "2": {
             "0": 0.0,
             "1": 0.0,
-            "2": 85.19
+            "2": 83.0
           }
         }
       },
       "lab_ada_combined_012": {
-        "n_rows": 8865,
+        "n_rows": 26790,
         "counts": {
           "0": {
-            "0": 2325,
-            "1": 2769,
-            "2": 213
+            "0": 8301,
+            "1": 8753,
+            "2": 818
           },
           "1": {
-            "0": 164,
-            "1": 683,
-            "2": 215
+            "0": 360,
+            "1": 1325,
+            "2": 473
           },
           "2": {
             "0": 0,
             "1": 0,
-            "2": 2496
+            "2": 6760
           }
         },
         "row_pct_self_to_lab": {
           "0": {
-            "0": 43.81,
-            "1": 52.18,
-            "2": 4.01
+            "0": 46.45,
+            "1": 48.98,
+            "2": 4.58
           },
           "1": {
-            "0": 15.44,
-            "1": 64.31,
-            "2": 20.24
+            "0": 16.68,
+            "1": 61.4,
+            "2": 21.92
           },
           "2": {
             "0": 0.0,
@@ -195,19 +243,73 @@
         },
         "col_pct_lab_to_self": {
           "0": {
-            "0": 93.41,
-            "1": 80.21,
-            "2": 7.28
+            "0": 95.84,
+            "1": 86.85,
+            "2": 10.16
           },
           "1": {
-            "0": 6.59,
-            "1": 19.79,
-            "2": 7.35
+            "0": 4.16,
+            "1": 13.15,
+            "2": 5.88
           },
           "2": {
             "0": 0.0,
             "1": 0.0,
-            "2": 85.36
+            "2": 83.96
+          }
+        }
+      },
+      "lab_ada_ogtt_012": {
+        "n_rows": 18146,
+        "counts": {
+          "0": {
+            "0": 4599,
+            "1": 5202,
+            "2": 753
+          },
+          "1": {
+            "0": 131,
+            "1": 469,
+            "2": 232
+          },
+          "2": {
+            "0": 0,
+            "1": 0,
+            "2": 6760
+          }
+        },
+        "row_pct_self_to_lab": {
+          "0": {
+            "0": 43.58,
+            "1": 49.29,
+            "2": 7.13
+          },
+          "1": {
+            "0": 15.75,
+            "1": 56.37,
+            "2": 27.88
+          },
+          "2": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 100.0
+          }
+        },
+        "col_pct_lab_to_self": {
+          "0": {
+            "0": 97.23,
+            "1": 91.73,
+            "2": 9.72
+          },
+          "1": {
+            "0": 2.77,
+            "1": 8.27,
+            "2": 3.0
+          },
+          "2": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 87.28
           }
         }
       }
@@ -436,39 +538,63 @@
       },
       {
         "section": "cross_space_mahalanobis",
-        "space_or_pair": "NHANES Lab: 5 Survey vars",
-        "n_features": 5,
-        "dm_0_1": 0.934914,
-        "dm_1_2": 0.811389,
-        "dm_0_2": 1.691669,
-        "dm_0_atrisk": 1.152492,
-        "bayes_auc_phi": 0.792445,
-        "bayes_max_pos_f1": 0.465477,
-        "bayes_max_macro_f1": 0.676015
+        "space_or_pair": "NHIS 2019-2024 (26 feat)",
+        "n_features": 26,
+        "dm_0_1": 1.026955,
+        "dm_1_2": 0.676264,
+        "dm_0_2": 1.519921,
+        "dm_0_atrisk": 1.272224,
+        "bayes_auc_phi": 0.815833,
+        "bayes_max_pos_f1": 0.495673,
+        "bayes_max_macro_f1": 0.695703
       },
       {
         "section": "cross_space_mahalanobis",
-        "space_or_pair": "NHANES Lab: + Waist Ratios",
-        "n_features": 7,
-        "dm_0_1": 0.965854,
-        "dm_1_2": 0.889968,
-        "dm_0_2": 1.790659,
-        "dm_0_atrisk": 1.201757,
-        "bayes_auc_phi": 0.802274,
-        "bayes_max_pos_f1": 0.477853,
-        "bayes_max_macro_f1": 0.684136
+        "space_or_pair": "NHANES Lab: 5 Survey vars",
+        "n_features": 5,
+        "dm_0_1": 0.91942,
+        "dm_1_2": 0.777061,
+        "dm_0_2": 1.645607,
+        "dm_0_atrisk": 1.131355,
+        "bayes_auc_phi": 0.788141,
+        "bayes_max_pos_f1": 0.460198,
+        "bayes_max_macro_f1": 0.672525
+      },
+      {
+        "section": "cross_space_mahalanobis",
+        "space_or_pair": "NHANES Lab: + WaistHeightRatio",
+        "n_features": 6,
+        "dm_0_1": 0.933081,
+        "dm_1_2": 0.832511,
+        "dm_0_2": 1.708109,
+        "dm_0_atrisk": 1.158473,
+        "bayes_auc_phi": 0.793654,
+        "bayes_max_pos_f1": 0.466977,
+        "bayes_max_macro_f1": 0.677003
       },
       {
         "section": "cross_space_mahalanobis",
         "space_or_pair": "NHANES Lab: + FPG_mgdl",
         "n_features": 7,
-        "dm_0_1": 1.056228,
-        "dm_1_2": 2.042288,
-        "dm_0_2": 2.906104,
-        "dm_0_atrisk": 1.557545,
-        "bayes_auc_phi": 0.864628,
-        "bayes_max_pos_f1": 0.568107,
-        "bayes_max_macro_f1": 0.741524
+        "dm_0_1": 1.048305,
+        "dm_1_2": 2.020864,
+        "dm_0_2": 2.880356,
+        "dm_0_atrisk": 1.552288,
+        "bayes_auc_phi": 0.863818,
+        "bayes_max_pos_f1": 0.566782,
+        "bayes_max_macro_f1": 0.7407
+      },
+      {
+        "section": "cross_space_mahalanobis",
+        "space_or_pair": "NHANES Lab: + FPG + OGTT",
+        "n_features": 8,
+        "dm_0_1": 1.25983,
+        "dm_1_2": 2.89734,
+        "dm_0_2": 3.931391,
+        "dm_0_atrisk": 1.650862,
+        "bayes_auc_phi": 0.878463,
+        "bayes_max_pos_f1": 0.591475,
+        "bayes_max_macro_f1": 0.755993
       }
     ],
     "brfss_ext_clean_features_all": [
@@ -1095,7 +1221,7 @@
       "bin_pos_f1_thresh": 0.21,
       "brier_bin": 0.109019,
       "ece_bin": 0.014842,
-      "fit_time_sec": 1.031
+      "fit_time_sec": 0.726
     },
     {
       "model": "2. Additive Spline LR",
@@ -1110,7 +1236,7 @@
       "bin_pos_f1_thresh": 0.24,
       "brier_bin": 0.106938,
       "ece_bin": 0.008995,
-      "fit_time_sec": 6.846
+      "fit_time_sec": 6.401
     },
     {
       "model": "3. LGBM Stumps (depth=1)",
@@ -1125,7 +1251,7 @@
       "bin_pos_f1_thresh": 0.23,
       "brier_bin": 0.106973,
       "ece_bin": 0.008331,
-      "fit_time_sec": 10.203
+      "fit_time_sec": 1.869
     },
     {
       "model": "4. LGBM Shallow (depth=4)",
@@ -1140,7 +1266,7 @@
       "bin_pos_f1_thresh": 0.24,
       "brier_bin": 0.105934,
       "ece_bin": 0.002416,
-      "fit_time_sec": 6.002
+      "fit_time_sec": 3.633
     },
     {
       "model": "5. LGBM Deep (depth=6)",
@@ -1155,7 +1281,7 @@
       "bin_pos_f1_thresh": 0.24,
       "brier_bin": 0.106154,
       "ece_bin": 0.003693,
-      "fit_time_sec": 6.593
+      "fit_time_sec": 3.835
     },
     {
       "model": "6. Ordinal LGBM (depth=4)",
@@ -1170,7 +1296,7 @@
       "bin_pos_f1_thresh": 0.25,
       "brier_bin": 0.105997,
       "ece_bin": 0.002292,
-      "fit_time_sec": 2.14
+      "fit_time_sec": 2.16
     },
     {
       "model": "7. MLP (64-32, scaled)",
@@ -1185,7 +1311,7 @@
       "bin_pos_f1_thresh": 0.26,
       "brier_bin": 0.106424,
       "ece_bin": 0.005581,
-      "fit_time_sec": 6.45
+      "fit_time_sec": 5.979
     },
     {
       "model": "8. Diverse Blend (L4+Spl+MLP)",

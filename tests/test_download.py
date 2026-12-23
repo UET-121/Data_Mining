@@ -267,3 +267,69 @@ def test_nhanes_download_verify_html_and_manifest(tmp_path: Path) -> None:
         == 2
     )
     assert list((raw / "2017-2020").iterdir()) == []
+
+
+def test_nhanes_extended_cycles_registered() -> None:
+    for cycle in ("2005-2006", "2007-2008", "2009-2010", "2011-2012", "2013-2014", "2015-2016"):
+        assert cycle in download.NHANES_CYCLES
+        _, files = download.NHANES_CYCLES[cycle]
+        assert any(f.startswith("OGTT_") for f in files)
+        assert len(files) == 7
+
+
+def _nhis_zip_fetcher(member: str, body: bytes = b"HHX,DIBEV_A,PREDIB_A\nH1,2,1\n"):
+    def _fetch(urls: tuple[str, ...], dest: Path) -> str:
+        with zipfile.ZipFile(dest, "w") as zf:
+            zf.writestr(member, body)
+        return urls[0]
+
+    return _fetch
+
+
+def test_nhis_download_verify_html_and_manifest(tmp_path: Path) -> None:
+    raw = tmp_path / "nhis"
+    manifests = tmp_path / "manifests"
+
+    assert (
+        download.run_nhis(
+            years=[2023],
+            dest_dir=raw,
+            write_manifest=True,
+            fetcher=_nhis_zip_fetcher("adult23.csv"),
+            manifest_dir=manifests,
+        )
+        == 0
+    )
+    assert (raw / "2023" / "adult23.csv").is_file()
+
+    # Re-run skips network using manifest
+    assert (
+        download.run_nhis(
+            years=[2023], dest_dir=raw, fetcher=_boom_url_fetcher, manifest_dir=manifests
+        )
+        == 0
+    )
+
+    # Rejects HTML payloads cleanly
+    assert (
+        download.run_nhis(
+            years=[2024],
+            dest_dir=raw,
+            fetcher=_plain_fetcher(b"<!DOCTYPE html>blocked</html>"),
+            manifest_dir=manifests,
+        )
+        == 2
+    )
+    assert list((raw / "2024").iterdir()) == []
+
+    # Rejects tampered manifest
+    m_path = manifests / "nhis.json"
+    data = json.loads(m_path.read_text(encoding="utf-8"))
+    data["years"]["2023"]["sha256"] = "0" * 64
+    m_path.write_text(json.dumps(data), encoding="utf-8")
+    assert (
+        download.run_nhis(
+            years=[2023], dest_dir=raw, fetcher=_boom_url_fetcher, manifest_dir=manifests
+        )
+        == 2
+    )

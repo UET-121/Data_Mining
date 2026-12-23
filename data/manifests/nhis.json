@@ -1,0 +1,48 @@
+{
+  "source": "nhis",
+  "title": "CDC/NCHS NHIS Sample Adult annual CSV files (external validation)",
+  "years": {
+    "2019": {
+      "file": "2019/adult19.csv",
+      "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2019/adult19csv.zip",
+      "size": 26763510,
+      "sha256": "7b4528fd5239ac1505d564d52917a9f8e1cbfdfaeddee2b9486e87c86f71ff8c",
+      "n_cols": 534
+    },
+    "2020": {
+      "file": "2020/adult20.csv",
+      "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2020/adult20csv.zip",
+      "size": 30453241,
+      "sha256": "4ed866ff5f68e701b55c9be6b12871e309e176d290b0f9dcf8343c4044d71e0a",
+      "n_cols": 617
+    },
+    "2021": {
+      "file": "2021/adult21.csv",
+      "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2021/adult21csv.zip",
+      "size": 28007329,
+      "sha256": "4dc1d360065111b445c5dcea15fe9a7d777650ed106f0522e540eb88199c6c01",
+      "n_cols": 622
+    },
+    "2022": {
+      "file": "2022/adult22.csv",
+      "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2022/adult22csv.zip",
+      "size": 28118163,
+      "sha256": "2e814050ea06ca1ffed356f51979b87c20d6242b0453c928249a29bd5f1f29f1",
+      "n_cols": 637
+    },
+    "2023": {
+      "file": "2023/adult23.csv",
+      "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2023/adult23csv.zip",
+      "size": 29427128,
+      "sha256": "441f2bc17761cb1c755b24c1af551e34b91e084da4cce8d78888a688b1acc5ab",
+      "n_cols": 647
+    },
+    "2024": {
+      "file": "2024/adult24.csv",
+      "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2024/adult24csv.zip",
+      "size": 32782569,
+      "sha256": "31c5be8d630c13f6d0a232831a79654de7038d97fc4f33d803d8d2c84705c9d5",
+      "n_cols": 630
+    }
+  }
+}
