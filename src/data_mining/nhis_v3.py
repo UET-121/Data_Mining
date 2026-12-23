@@ -23,7 +23,16 @@ import numpy as np
 import pandas as pd
 
 from data_mining.config import DATA_PROCESSED_DIR, DATA_RAW_DIR, REPORTS_DIR, TARGET_COL
-from data_mining.nhanes import map_age_to_brfss
+
+
+def _map_age_to_brfss(age_years: np.ndarray) -> np.ndarray:
+    """Map continuous age (18+) to CDC BRFSS ``_AGEG5YR`` 1..13 five-year bins."""
+    out = np.full(len(age_years), np.nan, dtype=np.float32)
+    valid = np.isfinite(age_years) & (age_years >= 18.0)
+    bins = np.floor((age_years[valid] - 15.0) / 5.0)
+    out[valid] = np.clip(bins, 1.0, 13.0).astype(np.float32)
+    return out
+
 
 NHIS_V3_DEV_YEARS: tuple[int, ...] = (2019, 2021, 2022, 2023)
 NHIS_V3_HOLDOUT_YEAR: int = 2024
@@ -293,7 +302,7 @@ def harmonize_nhis_v3_year(df_raw: pd.DataFrame, year: int) -> tuple[pd.DataFram
             "strat_year": strat_yr,
             "psu_year": psu_yr,
             "Age": age,
-            "Age_BRFSS_1_13": map_age_to_brfss(age),
+            "Age_BRFSS_1_13": _map_age_to_brfss(age),
             "Sex": sex,
             "BMI": bmi,
             "Height_cm": (height_in * 2.54).astype(np.float32),
