@@ -1,0 +1,9 @@
+{
+  "source_kernel": "kernel_v3_02_nhanes_s2",
+  "n_experiments_logged": 38,
+  "n_ok": 38,
+  "n_skipped_ess": 0,
+  "n_errors": 0,
+  "artifacts_zip_sha256": "42cbe925285e9e67ffe3a2125a013fecc02bcf641dfac5781f9259a76918be4a",
+  "oof_zip_sha256": "c83169f3678595bfe2a0c187fd86360b06dcfe12f81b2a13fc03a77b443174b3"
+}
