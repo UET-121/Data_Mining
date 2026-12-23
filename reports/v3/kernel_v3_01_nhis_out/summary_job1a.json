@@ -1,0 +1,9 @@
+{
+  "source_kernel": "kernel_v3_01_nhis",
+  "n_experiments_logged": 46,
+  "n_ok": 46,
+  "n_skipped_ess": 0,
+  "n_errors": 0,
+  "artifacts_zip_sha256": "3cb651d488c5b304df0a65f5fc92867b4d2f104ce99178946760613fff9d2d78",
+  "oof_zip_sha256": "18b8e2fa3a10218651c94ad2d97b4427e5220a7d0aa11b86aaf99166ba730d27"
+}

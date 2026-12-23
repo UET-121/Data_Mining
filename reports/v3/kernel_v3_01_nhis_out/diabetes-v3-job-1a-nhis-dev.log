@@ -1,0 +1,101 @@
+[{"stream_name":"stdout","time":24.603359016,"data":"[job1a] Preflight OK: {\"source_kernel\": \"kernel_v3_01_nhis\", \"created_at_utc\": \"2026-12-23T18:11:19.776822+00:00\", \"git_commit_sha\": \"a0184fa98545627d0b2cbe43b3283a2e899b6057\", \"code_bundle_sha256\": \"e958946fdead867cd8dabac4fb43577b00ed541e73597d9327b4a51255dff607\", \"python\": \"3.13.16\", \"numpy\": \"2.1.3\", \"pandas\": \"2.3.3\", \"scipy\": \"1.16.3\", \"sklearn\": \"1.6.1\", \"lightgbm\": \"4.6.0\", \"xgboost\": \"3.4.1\", \"catboost\": \"1.2.10\", \"torch\": \"2.11.0+cu130\", \"cuda_available\": true, \"cuda_device_count\": 2, \"cuda_devices\": [\"Tesla T4\", \"Tesla T4\"], \"preflight_torch_tabm_ok\": true}\n"}
+,{"stream_name":"stdout","time":61.407120853,"data":"[job1a] START V3-A::lgbm_cls_ab0_3s (AB-0_3s)\n"}
+,{"stream_name":"stdout","time":316.59580753,"data":"[job1a] DONE V3-A::lgbm_cls_ab0_3s status=ok f1_2dof=0.511302 auc=0.80722 ll=0.505112 t=247.82s\n"}
+,{"stream_name":"stdout","time":316.59584151,"data":"[job1a] START V3-A::xgb_cls_ab0_3s (AB-0_3s)\n"}
+,{"stream_name":"stdout","time":505.524481931,"data":"[job1a] DONE V3-A::xgb_cls_ab0_3s status=ok f1_2dof=0.50836 auc=0.80698 ll=0.505281 t=182.87s\n"}
+,{"stream_name":"stdout","time":505.524531011,"data":"[job1a] START V3-A::cb_cls_ab0_3s (AB-0_3s)\n"}
+,{"stream_name":"stdout","time":871.194261118,"data":"[job1a] DONE V3-A::cb_cls_ab0_3s status=ok f1_2dof=0.508856 auc=0.808039 ll=0.504595 t=358.35s\n"}
+,{"stream_name":"stdout","time":871.194301266,"data":"[job1a] START V3-A::lgbm_cls_a00_g025 (AB-1a_a0.0_g0.25)\n"}
+,{"stream_name":"stdout","time":1102.438647808,"data":"[job1a] DONE V3-A::lgbm_cls_a00_g025 status=ok f1_2dof=0.508909 auc=0.806707 ll=0.505756 t=225.49s\n"}
+,{"stream_name":"stdout","time":1102.438685458,"data":"[job1a] START V3-A::lgbm_cls_a00_g05 (AB-1a_a0.0_g0.5)\n"}
+,{"stream_name":"stdout","time":1340.740751451,"data":"[job1a] DONE V3-A::lgbm_cls_a00_g05 status=ok f1_2dof=0.50906 auc=0.805262 ll=0.507502 t=230.98s\n"}
+,{"stream_name":"stdout","time":1340.740790594,"data":"[job1a] START V3-A::lgbm_cls_a025_g00 (AB-1a_a0.25_g0.0)\n"}
+,{"stream_name":"stdout","time":1587.108877086,"data":"[job1a] DONE V3-A::lgbm_cls_a025_g00 status=ok f1_2dof=0.510363 auc=0.806649 ll=0.521695 t=240.56s\n"}
+,{"stream_name":"stdout","time":1587.10892699,"data":"[job1a] START V3-A::lgbm_cls_a025_g025 (AB-1a_a0.25_g0.25)\n"}
+,{"stream_name":"stdout","time":1845.796490881,"data":"[job1a] DONE V3-A::lgbm_cls_a025_g025 status=ok f1_2dof=0.510923 auc=0.806009 ll=0.522012 t=252.41s\n"}
+,{"stream_name":"stdout","time":1845.796543222,"data":"[job1a] START V3-A::lgbm_cls_a025_g05 (AB-1a_a0.25_g0.5)\n"}
+,{"stream_name":"stdout","time":2115.538304076,"data":"[job1a] DONE V3-A::lgbm_cls_a025_g05 status=ok f1_2dof=0.508847 auc=0.804623 ll=0.52313 t=262.82s\n"}
+,{"stream_name":"stdout","time":2115.53834754,"data":"[job1a] START V3-A::lgbm_cls_a05_g00 (AB-1a_a0.5_g0.0)\n"}
+,{"stream_name":"stdout","time":2717.975108607,"data":"[job1a] DONE V3-A::lgbm_cls_a05_g00 status=ok f1_2dof=0.505666 auc=0.798562 ll=0.566674 t=594.43s\n"}
+,{"stream_name":"stdout","time":2717.975156298,"data":"[job1a] START V3-A::lgbm_cls_a05_g025 (AB-1a_a0.5_g0.25)\n"}
+,{"stream_name":"stdout","time":3324.433157248,"data":"[job1a] DONE V3-A::lgbm_cls_a05_g025 status=ok f1_2dof=0.503911 auc=0.797967 ll=0.566545 t=599.38s\n"}
+,{"stream_name":"stdout","time":3324.433192404,"data":"[job1a] START V3-A::lgbm_cls_a05_g05 (AB-1a_a0.5_g0.5)\n"}
+,{"stream_name":"stdout","time":3961.321297415,"data":"[job1a] DONE V3-A::lgbm_cls_a05_g05 status=ok f1_2dof=0.504478 auc=0.796983 ll=0.566326 t=630.35s\n"}
+,{"stream_name":"stdout","time":3961.321355904,"data":"[job1a] START V3-A::lgbm_cls_bag4_g00 (AB-2_K4_g0.0)\n"}
+,{"stream_name":"stdout","time":4301.527106635,"data":"[job1a] DONE V3-A::lgbm_cls_bag4_g00 status=ok f1_2dof=0.509567 auc=0.801753 ll=0.637115 t=332.06s\n"}
+,{"stream_name":"stdout","time":4301.527167089,"data":"[job1a] START V3-A::lgbm_cls_bag4_g025 (AB-2_K4_g0.25)\n"}
+,{"stream_name":"stdout","time":4688.69962489,"data":"[job1a] DONE V3-A::lgbm_cls_bag4_g025 status=ok f1_2dof=0.511409 auc=0.801527 ll=0.639174 t=378.42s\n"}
+,{"stream_name":"stdout","time":4688.699662523,"data":"[job1a] START V3-A::lgbm_cls_bag4_g05 (AB-2_K4_g0.5)\n"}
+,{"stream_name":"stdout","time":5118.821934514,"data":"[job1a] DONE V3-A::lgbm_cls_bag4_g05 status=ok f1_2dof=0.510293 auc=0.800302 ll=0.640938 t=422.21s\n"}
+,{"stream_name":"stdout","time":5118.822017543,"data":"[job1a] START V3-A::xgb_cls_a00_g025 (AB-1a_a0.0_g0.25)\n"}
+,{"stream_name":"stdout","time":5300.427696829,"data":"[job1a] DONE V3-A::xgb_cls_a00_g025 status=ok f1_2dof=0.510109 auc=0.806284 ll=0.506112 t=175.86s\n"}
+,{"stream_name":"stdout","time":5300.427730512,"data":"[job1a] START V3-A::xgb_cls_a00_g05 (AB-1a_a0.0_g0.5)\n"}
+,{"stream_name":"stdout","time":5478.076826878,"data":"[job1a] DONE V3-A::xgb_cls_a00_g05 status=ok f1_2dof=0.508935 auc=0.805019 ll=0.507703 t=171.34s\n"}
+,{"stream_name":"stdout","time":5478.076877221,"data":"[job1a] START V3-A::xgb_cls_a025_g00 (AB-1a_a0.25_g0.0)\n"}
+,{"stream_name":"stdout","time":5655.398091576,"data":"[job1a] DONE V3-A::xgb_cls_a025_g00 status=ok f1_2dof=0.510591 auc=0.806437 ll=0.521656 t=170.41s\n"}
+,{"stream_name":"stdout","time":5655.398132223,"data":"[job1a] START V3-A::xgb_cls_a025_g025 (AB-1a_a0.25_g0.25)\n"}
+,{"stream_name":"stdout","time":5839.608441347,"data":"[job1a] DONE V3-A::xgb_cls_a025_g025 status=ok f1_2dof=0.510348 auc=0.805827 ll=0.522088 t=178.05s\n"}
+,{"stream_name":"stdout","time":5839.608508079,"data":"[job1a] START V3-A::xgb_cls_a025_g05 (AB-1a_a0.25_g0.5)\n"}
+,{"stream_name":"stdout","time":6031.552249829,"data":"[job1a] DONE V3-A::xgb_cls_a025_g05 status=ok f1_2dof=0.510601 auc=0.80443 ll=0.523237 t=184.74s\n"}
+,{"stream_name":"stdout","time":6031.552290307,"data":"[job1a] START V3-A::xgb_cls_a05_g00 (AB-1a_a0.5_g0.0)\n"}
+,{"stream_name":"stdout","time":6335.956019824,"data":"[job1a] DONE V3-A::xgb_cls_a05_g00 status=ok f1_2dof=0.50486 auc=0.798523 ll=0.569963 t=296.74s\n"}
+,{"stream_name":"stdout","time":6335.956058841,"data":"[job1a] START V3-A::xgb_cls_a05_g025 (AB-1a_a0.5_g0.25)\n"}
+,{"stream_name":"stdout","time":6656.729647178,"data":"[job1a] DONE V3-A::xgb_cls_a05_g025 status=ok f1_2dof=0.504365 auc=0.797087 ll=0.569813 t=314.03s\n"}
+,{"stream_name":"stdout","time":6656.729692128,"data":"[job1a] START V3-A::xgb_cls_a05_g05 (AB-1a_a0.5_g0.5)\n"}
+,{"stream_name":"stdout","time":6988.994569525,"data":"[job1a] DONE V3-A::xgb_cls_a05_g05 status=ok f1_2dof=0.502706 auc=0.795422 ll=0.56991 t=325.57s\n"}
+,{"stream_name":"stdout","time":6988.994608827,"data":"[job1a] START V3-A::xgb_cls_bag4_g00 (AB-2_K4_g0.0)\n"}
+,{"stream_name":"stdout","time":7255.175056973,"data":"[job1a] DONE V3-A::xgb_cls_bag4_g00 status=ok f1_2dof=0.508992 auc=0.801799 ll=0.636892 t=258.35s\n"}
+,{"stream_name":"stdout","time":7255.17511382,"data":"[job1a] START V3-A::xgb_cls_bag4_g025 (AB-2_K4_g0.25)\n"}
+,{"stream_name":"stdout","time":7541.403592782,"data":"[job1a] DONE V3-A::xgb_cls_bag4_g025 status=ok f1_2dof=0.510003 auc=0.801362 ll=0.638982 t=276.82s\n"}
+,{"stream_name":"stdout","time":7541.403629912,"data":"[job1a] START V3-A::xgb_cls_bag4_g05 (AB-2_K4_g0.5)\n"}
+,{"stream_name":"stdout","time":7851.719573943,"data":"[job1a] DONE V3-A::xgb_cls_bag4_g05 status=ok f1_2dof=0.508043 auc=0.800118 ll=0.640904 t=302.69s\n"}
+,{"stream_name":"stdout","time":7851.719609762,"data":"[job1a] START V3-A::cb_cls_a00_g025 (AB-1a_a0.0_g0.25)\n"}
+,{"stream_name":"stdout","time":8172.407673476,"data":"[job1a] DONE V3-A::cb_cls_a00_g025 status=ok f1_2dof=0.510303 auc=0.807696 ll=0.505244 t=314.52s\n"}
+,{"stream_name":"stdout","time":8172.407733588,"data":"[job1a] START V3-A::cb_cls_a00_g05 (AB-1a_a0.0_g0.5)\n"}
+,{"stream_name":"stdout","time":8490.528010704,"data":"[job1a] DONE V3-A::cb_cls_a00_g05 status=ok f1_2dof=0.508878 auc=0.806561 ll=0.506796 t=311.12s\n"}
+,{"stream_name":"stdout","time":8490.528088496,"data":"[job1a] START V3-A::cb_cls_a025_g00 (AB-1a_a0.25_g0.0)\n"}
+,{"stream_name":"stdout","time":8808.930245187,"data":"[job1a] DONE V3-A::cb_cls_a025_g00 status=ok f1_2dof=0.51156 auc=0.807468 ll=0.521578 t=312.65s\n"}
+,{"stream_name":"stdout","time":8808.930313037,"data":"[job1a] START V3-A::cb_cls_a025_g025 (AB-1a_a0.25_g0.25)\n"}
+,{"stream_name":"stdout","time":9142.327078907,"data":"[job1a] DONE V3-A::cb_cls_a025_g025 status=ok f1_2dof=0.509786 auc=0.807204 ll=0.52176 t=327.43s\n"}
+,{"stream_name":"stdout","time":9142.327123065,"data":"[job1a] START V3-A::cb_cls_a025_g05 (AB-1a_a0.25_g0.5)\n"}
+,{"stream_name":"stdout","time":9479.949857321,"data":"[job1a] DONE V3-A::cb_cls_a025_g05 status=ok f1_2dof=0.51062 auc=0.805956 ll=0.523063 t=331.57s\n"}
+,{"stream_name":"stdout","time":9479.949891919,"data":"[job1a] START V3-A::cb_cls_a05_g00 (AB-1a_a0.5_g0.0)\n"}
+,{"stream_name":"stdout","time":9913.932702489,"data":"[job1a] DONE V3-A::cb_cls_a05_g00 status=ok f1_2dof=0.509679 auc=0.804521 ll=0.57479 t=428.46s\n"}
+,{"stream_name":"stdout","time":9913.932772527,"data":"[job1a] START V3-A::cb_cls_a05_g025 (AB-1a_a0.5_g0.25)\n"}
+,{"stream_name":"stdout","time":10366.422684073,"data":"[job1a] DONE V3-A::cb_cls_a05_g025 status=ok f1_2dof=0.509458 auc=0.804045 ll=0.575199 t=445.75s\n"}
+,{"stream_name":"stdout","time":10366.4227258,"data":"[job1a] START V3-A::cb_cls_a05_g05 (AB-1a_a0.5_g0.5)\n"}
+,{"stream_name":"stdout","time":10820.446023115,"data":"[job1a] DONE V3-A::cb_cls_a05_g05 status=ok f1_2dof=0.509394 auc=0.802732 ll=0.576457 t=447.65s\n"}
+,{"stream_name":"stdout","time":10820.446094582,"data":"[job1a] START V3-A::cb_cls_bag4_g00 (AB-2_K4_g0.0)\n"}
+,{"stream_name":"stdout","time":11513.851127546,"data":"[job1a] DONE V3-A::cb_cls_bag4_g00 status=ok f1_2dof=0.510024 auc=0.803024 ll=0.6371 t=686.77s\n"}
+,{"stream_name":"stdout","time":11513.851193719,"data":"[job1a] START V3-A::cb_cls_bag4_g025 (AB-2_K4_g0.25)\n"}
+,{"stream_name":"stdout","time":12262.413568474,"data":"[job1a] DONE V3-A::cb_cls_bag4_g025 status=ok f1_2dof=0.509649 auc=0.802684 ll=0.638812 t=741.37s\n"}
+,{"stream_name":"stdout","time":12262.413643878,"data":"[job1a] START V3-A::cb_cls_bag4_g05 (AB-2_K4_g0.5)\n"}
+,{"stream_name":"stdout","time":13106.701996107,"data":"[job1a] DONE V3-A::cb_cls_bag4_g05 status=ok f1_2dof=0.50926 auc=0.801474 ll=0.640582 t=837.5s\n"}
+,{"stream_name":"stdout","time":13106.702056604,"data":"[job1a] START V3-A::tabm_t00_g00 (TabM_t0.0_g0.0)\n"}
+,{"stream_name":"stdout","time":13738.046648251,"data":"[job1a] DONE V3-A::tabm_t00_g00 status=ok f1_2dof=0.508638 auc=0.805362 ll=0.507288 t=625.76s\n"}
+,{"stream_name":"stdout","time":13738.046690793,"data":"[job1a] START V3-A::tabm_t00_g025 (TabM_t0.0_g0.25)\n"}
+,{"stream_name":"stdout","time":14363.957805065,"data":"[job1a] DONE V3-A::tabm_t00_g025 status=ok f1_2dof=0.507983 auc=0.804729 ll=0.50783 t=619.77s\n"}
+,{"stream_name":"stdout","time":14363.957854331,"data":"[job1a] START V3-A::tabm_t05_g00 (TabM_t0.5_g0.0)\n"}
+,{"stream_name":"stdout","time":15066.350291689,"data":"[job1a] DONE V3-A::tabm_t05_g00 status=ok f1_2dof=0.509223 auc=0.802762 ll=0.577337 t=697.47s\n"}
+,{"stream_name":"stdout","time":15066.350336519,"data":"[job1a] START V3-A::tabm_t05_g025 (TabM_t0.5_g0.25)\n"}
+,{"stream_name":"stdout","time":15788.603353083,"data":"[job1a] DONE V3-A::tabm_t05_g025 status=ok f1_2dof=0.50698 auc=0.801922 ll=0.578549 t=716.7s\n"}
+,{"stream_name":"stdout","time":15788.603429874,"data":"[job1a] START V3-A::tabm_t10_g00 (TabM_t1.0_g0.0)\n"}
+,{"stream_name":"stdout","time":16665.17995529,"data":"[job1a] DONE V3-A::tabm_t10_g00 status=ok f1_2dof=0.50928 auc=0.790652 ll=0.824624 t=867.47s\n"}
+,{"stream_name":"stdout","time":16665.180030286,"data":"[job1a] START V3-A::tabm_t10_g025 (TabM_t1.0_g0.25)\n"}
+,{"stream_name":"stdout","time":17515.802167547,"data":"[job1a] DONE V3-A::tabm_t10_g025 status=ok f1_2dof=0.508241 auc=0.789427 ll=0.8292 t=842.13s\n"}
+,{"stream_name":"stdout","time":17515.802214511,"data":"[job1a] START V3-A-PartialSens::lgbm_cls_partial_ab0 (PartialSens_AB-0)\n"}
+,{"stream_name":"stdout","time":17744.315928254,"data":"[job1a] DONE V3-A-PartialSens::lgbm_cls_partial_ab0 status=ok f1_2dof=0.510714 auc=0.807395 ll=0.504987 t=222.03s\n"}
+,{"stream_name":"stdout","time":17744.315977973,"data":"[job1a] START V3-A-PartialSens::cb_cls_partial_ab0 (PartialSens_AB-0)\n"}
+,{"stream_name":"stdout","time":18066.817027248,"data":"[job1a] DONE V3-A-PartialSens::cb_cls_partial_ab0 status=ok f1_2dof=0.509615 auc=0.808109 ll=0.504562 t=314.14s\n"}
+,{"stream_name":"stdout","time":18067.099748667,"data":"[job1a] START V3-A-TeacherAbl::lgbm_cls_teacher_ab0 (TeacherAbl_AB-0)\n"}
+,{"stream_name":"stdout","time":18285.770549475,"data":"[job1a] DONE V3-A-TeacherAbl::lgbm_cls_teacher_ab0 status=ok f1_2dof=0.510339 auc=0.807071 ll=0.505313 t=211.75s\n"}
+,{"stream_name":"stdout","time":18285.77063515,"data":"[job1a] START V3-A-TeacherAbl::cb_cls_teacher_ab0 (TeacherAbl_AB-0)\n"}
+,{"stream_name":"stdout","time":18574.770424119,"data":"[job1a] DONE V3-A-TeacherAbl::cb_cls_teacher_ab0 status=ok f1_2dof=0.50988 auc=0.807327 ll=0.505325 t=280.73s\n"}
+,{"stream_name":"stdout","time":18650.682680188,"data":"[job1a] COMPLETE: 46 rows logged.\n"}
+,{"stream_name":"stderr","time":18657.567317551,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":18657.567358934,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":18657.841797769,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":18657.841823946,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":18658.737087705,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":18659.297700099,"data":"[NbConvertApp] Writing 349307 bytes to __results__.html\n"}
+]
