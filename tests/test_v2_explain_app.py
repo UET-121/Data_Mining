@@ -53,8 +53,8 @@ def _make_v2_catboost_bundle(seed: int = 42) -> tuple[dict, pd.DataFrame]:
     y[(score > 0.6) & (score <= 1.3)] = 1
     y[score > 1.3] = 2
 
-    prep = PreprocessorV2(schema="tree_numeric", groups=("G0", "G1", "G2", "G3"))
-    X_tr = prep.fit_transform_oof(df, y, n_splits=4)
+    prep = PreprocessorV2(schema="tree_numeric", feature_groups=("G0", "G1", "G2", "G3"))
+    X_tr = prep.fit_transform(df, y)
     cb = CatBoostClassifier(
         iterations=40,
         depth=4,

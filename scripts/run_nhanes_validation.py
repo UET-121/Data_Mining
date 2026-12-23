@@ -45,7 +45,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    print("[nhanes] Building harmonized adult dataset (2017-2020 & 2021-2023)...")
+    print("[nhanes] Building harmonized adult dataset (2005-2023, 8 cycles)...")
     df, build_meta = build_nhanes_clean_dataset(raw_dir=args.raw_dir, out_path=args.out_parquet)
     print(f"  -> {build_meta['rows_total_adults']:,} adult rows saved to {args.out_parquet}")
 

@@ -371,6 +371,78 @@ BRFSS_SUPPORTED_YEARS: frozenset[int] = frozenset(
 )
 
 NHANES_CYCLES: dict[str, tuple[str, tuple[str, ...]]] = {
+    "2005-2006": (
+        "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles",
+        (
+            "DEMO_D.xpt",
+            "DIQ_D.xpt",
+            "GHB_D.xpt",
+            "GLU_D.xpt",
+            "BMX_D.xpt",
+            "BPQ_D.xpt",
+            "OGTT_D.xpt",
+        ),
+    ),
+    "2007-2008": (
+        "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles",
+        (
+            "DEMO_E.xpt",
+            "DIQ_E.xpt",
+            "GHB_E.xpt",
+            "GLU_E.xpt",
+            "BMX_E.xpt",
+            "BPQ_E.xpt",
+            "OGTT_E.xpt",
+        ),
+    ),
+    "2009-2010": (
+        "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles",
+        (
+            "DEMO_F.xpt",
+            "DIQ_F.xpt",
+            "GHB_F.xpt",
+            "GLU_F.xpt",
+            "BMX_F.xpt",
+            "BPQ_F.xpt",
+            "OGTT_F.xpt",
+        ),
+    ),
+    "2011-2012": (
+        "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles",
+        (
+            "DEMO_G.xpt",
+            "DIQ_G.xpt",
+            "GHB_G.xpt",
+            "GLU_G.xpt",
+            "BMX_G.xpt",
+            "BPQ_G.xpt",
+            "OGTT_G.xpt",
+        ),
+    ),
+    "2013-2014": (
+        "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles",
+        (
+            "DEMO_H.xpt",
+            "DIQ_H.xpt",
+            "GHB_H.xpt",
+            "GLU_H.xpt",
+            "BMX_H.xpt",
+            "BPQ_H.xpt",
+            "OGTT_H.xpt",
+        ),
+    ),
+    "2015-2016": (
+        "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles",
+        (
+            "DEMO_I.xpt",
+            "DIQ_I.xpt",
+            "GHB_I.xpt",
+            "GLU_I.xpt",
+            "BMX_I.xpt",
+            "BPQ_I.xpt",
+            "OGTT_I.xpt",
+        ),
+    ),
     "2017-2020": (
         "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles",
         ("P_DEMO.xpt", "P_DIQ.xpt", "P_GHB.xpt", "P_GLU.xpt", "P_BMX.xpt", "P_BPQ.xpt"),
@@ -380,6 +452,8 @@ NHANES_CYCLES: dict[str, tuple[str, tuple[str, ...]]] = {
         ("DEMO_L.xpt", "DIQ_L.xpt", "GHB_L.xpt", "GLU_L.xpt", "BMX_L.xpt", "BPQ_L.xpt"),
     ),
 }
+
+NHIS_DEFAULT_YEARS: tuple[int, ...] = (2019, 2020, 2021, 2022, 2023, 2024)
 
 USER_AGENT: str = "Mozilla/5.0 (compatible; DataMiningProject/1.0)"
 UrlFetcher = Callable[[Sequence[str], Path], str]
@@ -746,6 +820,167 @@ def main_brfss_years(argv: Sequence[str] | None = None) -> int:
     return run_brfss_years(args.years, args.dest_dir, args.force, args.write_manifest)
 
 
+def nhis_candidate_urls(year: int) -> tuple[str, ...]:
+    """Return official CDC/NCHS NHIS Sample Adult CSV ZIP URL for ``year``."""
+    yy = year % 100
+    return (
+        f"https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/{year}/adult{yy:02d}csv.zip",
+    )
+
+
+def _verify_csv_file(
+    path: Path,
+    expected_size: int | None = None,
+    expected_sha256: str | None = None,
+) -> list[str]:
+    """Validate that a CSV file exists, is non-empty, has a readable header, and matches hash."""
+    problems: list[str] = []
+    if not path.is_file():
+        return [f"{path.name}: file not found"]
+    size = path.stat().st_size
+    if size <= 0:
+        return [f"{path.name}: file is empty"]
+    if expected_size is not None and size != expected_size:
+        problems.append(f"{path.name}: size {size:,} B, expected {expected_size:,} B")
+        return problems
+    try:
+        n_cols = header_column_count(path)
+    except (StopIteration, UnicodeDecodeError, csv.Error) as exc:
+        problems.append(f"{path.name}: unreadable CSV header ({exc})")
+        return problems
+    if n_cols <= 1:
+        problems.append(f"{path.name}: expected multiple CSV columns, found {n_cols}")
+        return problems
+    if expected_sha256 is not None:
+        digest = sha256_file(path)
+        if digest != expected_sha256:
+            problems.append(f"{path.name}: sha256 {digest[:16]}, expected {expected_sha256[:16]}")
+    return problems
+
+
+def _materialize_csv_from_zip(payload: Path, final: Path) -> None:
+    """Extract the target CSV member from a CDC ZIP archive and verify atomically."""
+    if _is_html_payload(payload):
+        raise DownloadError("Received an HTML page instead of a ZIP archive.")
+    if not zipfile.is_zipfile(payload):
+        raise DownloadError(f"Downloaded payload for {final.name} is not a valid ZIP archive.")
+
+    part = final.with_name(final.name + ".part")
+    try:
+        with zipfile.ZipFile(payload) as zf:
+            target_lower = final.name.lower()
+            csv_members = [m for m in zf.namelist() if Path(m.strip()).name.lower() == target_lower]
+            if not csv_members:
+                csv_members = [m for m in zf.namelist() if m.strip().lower().endswith(".csv")]
+            if not csv_members:
+                raise DownloadError(
+                    f"No CSV file found in archive for {final.name}: {zf.namelist()}"
+                )
+            with zf.open(csv_members[0]) as src, part.open("wb") as dst:
+                shutil.copyfileobj(src, dst)
+
+        problems = _verify_csv_file(part)
+        if problems:
+            raise DownloadError("Extracted CSV failed verification: " + "; ".join(problems))
+        os.replace(part, final)
+    finally:
+        part.unlink(missing_ok=True)
+
+
+def run_nhis(
+    years: Sequence[int] = NHIS_DEFAULT_YEARS,
+    dest_dir: Path = DATA_RAW_DIR / "nhis",
+    force: bool = False,
+    write_manifest: bool = False,
+    fetcher: UrlFetcher = http_fetch_urls,
+    manifest_dir: Path = MANIFEST_DIR,
+) -> int:
+    """Download and verify CDC/NCHS NHIS Sample Adult CSV files (2019–2024)."""
+    manifest_path = manifest_dir / "nhis.json"
+    try:
+        requested = sorted(dict.fromkeys(int(y) for y in years))
+        for year in requested:
+            if year not in NHIS_DEFAULT_YEARS:
+                raise DownloadError(
+                    f"Unsupported NHIS year {year}. Supported: {list(NHIS_DEFAULT_YEARS)}"
+                )
+
+        existing_manifest = _load_manifest(manifest_path)
+        manifest_years: dict[str, dict[str, Any]] = dict(existing_manifest.get("years", {}))
+
+        print(f"[nhis] CDC/NCHS NHIS Sample Adult years={requested}")
+        for year in requested:
+            y_key = str(year)
+            yy = year % 100
+            year_dir = dest_dir / y_key
+            year_dir.mkdir(parents=True, exist_ok=True)
+            final = year_dir / f"adult{yy:02d}.csv"
+            expected = manifest_years.get(y_key) if not write_manifest else None
+
+            if final.exists() and not force:
+                problems = _verify_csv_file(
+                    final,
+                    expected_size=expected.get("size") if expected else None,
+                    expected_sha256=expected.get("sha256") if expected else None,
+                )
+                if problems:
+                    raise DownloadError(
+                        "Existing file failed verification: "
+                        + "; ".join(problems)
+                        + ". Re-run with --force to replace it."
+                    )
+                source_url = (
+                    manifest_years.get(y_key, {}).get("source_url") or nhis_candidate_urls(year)[0]
+                )
+                print(f"  {year} ({final.name}): skipped, verified ({final.stat().st_size:,} B)")
+            else:
+                tmp = final.with_name(final.name + ".tmp")
+                try:
+                    source_url = fetcher(nhis_candidate_urls(year), tmp)
+                    _materialize_csv_from_zip(tmp, final)
+                finally:
+                    tmp.unlink(missing_ok=True)
+
+                if expected is not None:
+                    problems = _verify_csv_file(
+                        final,
+                        expected_size=expected.get("size"),
+                        expected_sha256=expected.get("sha256"),
+                    )
+                    if problems:
+                        raise DownloadError(
+                            "Downloaded file does not match committed manifest: "
+                            + "; ".join(problems)
+                        )
+                print(f"  {year} ({final.name}): downloaded, verified ({final.stat().st_size:,} B)")
+
+            if write_manifest:
+                manifest_years[y_key] = {
+                    "file": f"{y_key}/{final.name}",
+                    "source_url": source_url,
+                    "size": final.stat().st_size,
+                    "sha256": sha256_file(final),
+                    "n_cols": header_column_count(final),
+                }
+
+        if write_manifest:
+            payload = {
+                "source": "nhis",
+                "title": "CDC/NCHS NHIS Sample Adult annual CSV files (external validation)",
+                "years": dict(sorted(manifest_years.items())),
+            }
+            _write_json_atomic(manifest_path, payload)
+            print(f"  manifest written: {manifest_path} (safe to commit)")
+        elif existing_manifest:
+            print("  matches committed manifest")
+        else:
+            print("  no committed manifest yet (use --write-manifest to create one)")
+        return 0
+    except DownloadError as err:
+        print(f"ERROR [nhis]: {err}", file=sys.stderr)
+        return 2
+
+
 def main_nhanes(argv: Sequence[str] | None = None) -> int:
     """CLI entrypoint for ``scripts/download_nhanes.py``."""
     parser = argparse.ArgumentParser(
@@ -755,7 +990,7 @@ def main_nhanes(argv: Sequence[str] | None = None) -> int:
         "--cycles",
         nargs="+",
         default=list(NHANES_CYCLES.keys()),
-        help="NHANES cycles to download (default: 2017-2020 2021-2023)",
+        help=f"NHANES cycles to download (default: {' '.join(NHANES_CYCLES.keys())})",
     )
     parser.add_argument(
         "--dest-dir",
@@ -771,3 +1006,31 @@ def main_nhanes(argv: Sequence[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     return run_nhanes(args.cycles, args.dest_dir, args.force, args.write_manifest)
+
+
+def main_nhis(argv: Sequence[str] | None = None) -> int:
+    """CLI entrypoint for ``scripts/download_nhis.py``."""
+    parser = argparse.ArgumentParser(
+        description="Download and verify CDC/NCHS NHIS Sample Adult CSV files (2019–2024)."
+    )
+    parser.add_argument(
+        "--years",
+        nargs="+",
+        type=int,
+        default=list(NHIS_DEFAULT_YEARS),
+        help="NHIS years to download (default: 2019 2020 2021 2022 2023 2024)",
+    )
+    parser.add_argument(
+        "--dest-dir",
+        type=Path,
+        default=DATA_RAW_DIR / "nhis",
+        help="destination directory for <year>/adult<yy>.csv",
+    )
+    parser.add_argument("--force", action="store_true", help="re-download even if present")
+    parser.add_argument(
+        "--write-manifest",
+        action="store_true",
+        help="update data/manifests/nhis.json (sizes + SHA-256, no data)",
+    )
+    args = parser.parse_args(argv)
+    return run_nhis(args.years, args.dest_dir, args.force, args.write_manifest)

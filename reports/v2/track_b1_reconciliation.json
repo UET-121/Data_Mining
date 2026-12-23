@@ -1,0 +1,153 @@
+{
+  "teboul_track_a_reference": {
+    "n_rows": 253680,
+    "counts": {
+      "0": 213703,
+      "1": 4631,
+      "2": 35346
+    }
+  },
+  "cdc_2015_all_valid_target": {
+    "unweighted": {
+      "n_rows": 440658,
+      "counts": {
+        "0": 375712,
+        "1": 7690,
+        "2": 57256
+      },
+      "proportions": {
+        "0": 0.852616,
+        "1": 0.017451,
+        "2": 0.129933
+      }
+    },
+    "llcpwt_weighted": {
+      "n_rows": 440658,
+      "counts": {
+        "0": 375712,
+        "1": 7690,
+        "2": 57256
+      },
+      "proportions": {
+        "0": 0.879006,
+        "1": 0.015991,
+        "2": 0.105003
+      }
+    }
+  },
+  "cdc_2015_complete_case_core21": {
+    "unweighted": {
+      "n_rows": 253088,
+      "counts": {
+        "0": 213202,
+        "1": 4619,
+        "2": 35267
+      },
+      "proportions": {
+        "0": 0.842403,
+        "1": 0.018251,
+        "2": 0.139347
+      }
+    },
+    "llcpwt_weighted": {
+      "n_rows": 253088,
+      "counts": {
+        "0": 213202,
+        "1": 4619,
+        "2": 35267
+      },
+      "proportions": {
+        "0": 0.859387,
+        "1": 0.017876,
+        "2": 0.122737
+      }
+    },
+    "diff_vs_teboul_counts": {
+      "0": -501,
+      "1": -12,
+      "2": -79
+    }
+  },
+  "cdc_2015_complete_case_no_gestational": {
+    "n_rows": 251117,
+    "counts": {
+      "0": 211231,
+      "1": 4619,
+      "2": 35267
+    },
+    "proportions": {
+      "0": 0.841166,
+      "1": 0.018394,
+      "2": 0.140441
+    }
+  },
+  "rows_gestational_only_all_valid": 3608,
+  "rows_excluded_incomplete_core21": 187570,
+  "selection_bias_excluded_vs_cc": {
+    "excluded_class_dist": {
+      "n_rows": 187570,
+      "counts": {
+        "0": 162510,
+        "1": 3071,
+        "2": 21989
+      },
+      "proportions": {
+        "0": 0.866397,
+        "1": 0.016373,
+        "2": 0.117231
+      }
+    },
+    "feature_shift": {
+      "Age": {
+        "complete_case_mean": 8.0351,
+        "excluded_mean": 7.3006,
+        "smd_excluded_vs_cc": -0.21
+      },
+      "BMI": {
+        "complete_case_mean": 28.2767,
+        "excluded_mean": 27.28,
+        "smd_excluded_vs_cc": -0.1643
+      },
+      "GenHlth": {
+        "complete_case_mean": 2.5113,
+        "excluded_mean": 2.6339,
+        "smd_excluded_vs_cc": 0.1131
+      },
+      "HighBP": {
+        "complete_case_mean": 0.4291,
+        "excluded_mean": 0.3716,
+        "smd_excluded_vs_cc": -0.1175
+      },
+      "Income": {
+        "complete_case_mean": 6.0538,
+        "excluded_mean": 5.2699,
+        "smd_excluded_vs_cc": -0.3612
+      }
+    }
+  },
+  "anthropometry_audit": {
+    "n_checked": 403433,
+    "pct_within_0_5": 99.9998,
+    "max_abs_err": 0.5572
+  },
+  "polarity_audit": {
+    "passed": true,
+    "p_d2_highbp_1_vs_0": [
+      0.241295,
+      0.054149
+    ],
+    "p_d2_genhlth_5_vs_1": [
+      0.355859,
+      0.024193
+    ],
+    "p_d2_age_13_vs_1": [
+      0.180401,
+      0.0094
+    ],
+    "p_d2_physact_1_vs_0": [
+      0.108388,
+      0.192551
+    ]
+  },
+  "poorhlth_structural_skip_routed_to_zero": 214492
+}

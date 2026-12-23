@@ -1,0 +1,24 @@
+{
+  "raw_csv_name": "diabetes_012_health_indicators_BRFSS2015.csv",
+  "raw_csv_size": 22738151,
+  "raw_csv_sha256": "a971809d0786d2d7d7f6070f83dfe8af9d860ea33a79e0e2701c8a49f78f9861",
+  "raw_csv_sha256_prefix16": "a971809d0786d2d7",
+  "n_rows": 253680,
+  "n_cols": 22,
+  "class_counts": {
+    "0": 213703,
+    "1": 4631,
+    "2": 35346
+  },
+  "train_indices_sha256_prefix16": "2162c3c35f4f58b5",
+  "duplicates_retained": true,
+  "head_first_row_bmi": 40.0,
+  "tail_last_row_bmi": 25.0,
+  "train_rows": 202944,
+  "train_unique_feature_profiles": 184443,
+  "train_exact_duplicates": 17177,
+  "train_conflicting_groups": 1305,
+  "train_conflicting_rows": 4037,
+  "train_class1_conflicting_rows": 238,
+  "train_class1_conflict_pct": 6.4238
+}

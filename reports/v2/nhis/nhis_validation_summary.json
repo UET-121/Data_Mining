@@ -1,0 +1,200 @@
+{
+  "build": {
+    "years": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "output_file": "/home/leduc1009/Data_Mining/data/processed/nhis/nhis_adults_clean.parquet",
+    "rows_total_raw": 182849,
+    "rows_total_valid": 182548,
+    "rows_2020_hhx_reinterview_overlap": 14393,
+    "year_stats": [
+      {
+        "year": 2019,
+        "rows_raw": 31997,
+        "rows_valid_target": 31938,
+        "rows_dropped_invalid_target": 59,
+        "predib_a_eq_1_raw": 4581,
+        "true_class_0": 26223,
+        "true_class_1": 2360,
+        "true_class_2": 3355,
+        "pct_class_1": 7.389
+      },
+      {
+        "year": 2020,
+        "rows_raw": 31568,
+        "rows_valid_target": 31519,
+        "rows_dropped_invalid_target": 49,
+        "predib_a_eq_1_raw": 4742,
+        "true_class_0": 25526,
+        "true_class_1": 2637,
+        "true_class_2": 3356,
+        "pct_class_1": 8.366
+      },
+      {
+        "year": 2021,
+        "rows_raw": 29482,
+        "rows_valid_target": 29439,
+        "rows_dropped_invalid_target": 43,
+        "predib_a_eq_1_raw": 4587,
+        "true_class_0": 23741,
+        "true_class_1": 2564,
+        "true_class_2": 3134,
+        "pct_class_1": 8.71
+      },
+      {
+        "year": 2022,
+        "rows_raw": 27651,
+        "rows_valid_target": 27604,
+        "rows_dropped_invalid_target": 47,
+        "predib_a_eq_1_raw": 4620,
+        "true_class_0": 21979,
+        "true_class_1": 2679,
+        "true_class_2": 2946,
+        "pct_class_1": 9.705
+      },
+      {
+        "year": 2023,
+        "rows_raw": 29522,
+        "rows_valid_target": 29468,
+        "rows_dropped_invalid_target": 54,
+        "predib_a_eq_1_raw": 5241,
+        "true_class_0": 23143,
+        "true_class_1": 3031,
+        "true_class_2": 3294,
+        "pct_class_1": 10.286
+      },
+      {
+        "year": 2024,
+        "rows_raw": 32629,
+        "rows_valid_target": 32580,
+        "rows_dropped_invalid_target": 49,
+        "predib_a_eq_1_raw": 6070,
+        "true_class_0": 25256,
+        "true_class_1": 3615,
+        "true_class_2": 3709,
+        "pct_class_1": 11.096
+      }
+    ]
+  },
+  "pooled_counts": {
+    "0": 145868,
+    "1": 16886,
+    "2": 19794,
+    "total": 182548
+  },
+  "pooled_proportions_pct": {
+    "0": 79.907,
+    "1": 9.25,
+    "2": 10.843
+  },
+  "mahalanobis": {
+    "dm_0_1": 1.027,
+    "dm_1_2": 0.6763,
+    "dm_0_2": 1.5199,
+    "dm_0_atrisk": 1.2722
+  },
+  "bayes_auc_0_vs_atrisk": 0.8158,
+  "proportional_odds_cosine": 0.9677,
+  "knn_k15_balanced_3c": {
+    "0": {
+      "nbr_c0_pct": 53.2,
+      "nbr_c1_pct": 26.6,
+      "nbr_c2_pct": 20.2
+    },
+    "1": {
+      "nbr_c0_pct": 28.7,
+      "nbr_c1_pct": 36.28,
+      "nbr_c2_pct": 35.01
+    },
+    "2": {
+      "nbr_c0_pct": 21.12,
+      "nbr_c1_pct": 34.7,
+      "nbr_c2_pct": 44.18
+    }
+  },
+  "silhouette_balanced_3c": {
+    "overall_mean": 0.0021,
+    "per_class": {
+      "0": {
+        "mean": 0.0812,
+        "pct_negative": 12.64
+      },
+      "1": {
+        "mean": -0.0366,
+        "pct_negative": 79.62
+      },
+      "2": {
+        "mean": -0.0382,
+        "pct_negative": 68.44
+      }
+    }
+  },
+  "model_probe_groupcv": [
+    {
+      "model": "1. Linear (Multinomial LR)",
+      "roc_auc_ovr": 0.7918,
+      "pr_auc_class1": 0.184,
+      "pr_auc_class2": 0.3708,
+      "log_loss": 0.5253,
+      "bin_roc_auc": 0.8129,
+      "bin_macro_f1": 0.694,
+      "bin_pos_f1": 0.5308,
+      "brier_bin": 0.1268,
+      "fit_time_sec": 6.95
+    },
+    {
+      "model": "2. Additive Spline LR",
+      "roc_auc_ovr": 0.8004,
+      "pr_auc_class1": 0.1926,
+      "pr_auc_class2": 0.3858,
+      "log_loss": 0.5166,
+      "bin_roc_auc": 0.8216,
+      "bin_macro_f1": 0.7035,
+      "bin_pos_f1": 0.5429,
+      "brier_bin": 0.124,
+      "fit_time_sec": 35.61
+    },
+    {
+      "model": "3. LGBM Shallow (depth=4)",
+      "roc_auc_ovr": 0.8049,
+      "pr_auc_class1": 0.1979,
+      "pr_auc_class2": 0.3956,
+      "log_loss": 0.5114,
+      "bin_roc_auc": 0.8263,
+      "bin_macro_f1": 0.7071,
+      "bin_pos_f1": 0.5482,
+      "brier_bin": 0.1225,
+      "fit_time_sec": 10.4
+    },
+    {
+      "model": "4. LGBM Deep (depth=6)",
+      "roc_auc_ovr": 0.8042,
+      "pr_auc_class1": 0.1954,
+      "pr_auc_class2": 0.3936,
+      "log_loss": 0.5122,
+      "bin_roc_auc": 0.8259,
+      "bin_macro_f1": 0.7064,
+      "bin_pos_f1": 0.5473,
+      "brier_bin": 0.1227,
+      "fit_time_sec": 12.54
+    },
+    {
+      "model": "5. Blend (LGBM4 + Spline)",
+      "roc_auc_ovr": 0.8047,
+      "pr_auc_class1": 0.1976,
+      "pr_auc_class2": 0.3941,
+      "log_loss": 0.512,
+      "bin_roc_auc": 0.8257,
+      "bin_macro_f1": 0.7072,
+      "bin_pos_f1": 0.5473,
+      "brier_bin": 0.1227,
+      "fit_time_sec": 0.0
+    }
+  ],
+  "figure": "/home/leduc1009/Data_Mining/reports/v2/figures/nhis_overview_and_separability.png"
+}

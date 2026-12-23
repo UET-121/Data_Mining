@@ -1,8 +1,9 @@
-"""NHANES (2017–2020 & 2021–2023) lab-validated diabetes audit & signal-ceiling benchmark.
+"""NHANES (2005–2023) lab-validated diabetes audit & signal-ceiling benchmark.
 
 Cross-checks BRFSS-style self-reported diabetes status (``DIQ010`` / ``DIQ160``) against
-clinical ADA laboratory biomarkers (``HbA1c`` / ``LBXGH`` and fasting plasma glucose
-``FPG`` / ``LBXGLU``) to quantify:
+clinical ADA laboratory biomarkers (``HbA1c`` / ``LBXGH``, fasting plasma glucose
+``FPG`` / ``LBXGLU``, and optional 2-hour oral glucose tolerance test ``OGTT`` / ``LBXGLT``
+for 2005–2016) to quantify:
 1. How much true Prediabetes (Class 1) and Diabetes (Class 2) is missed by self-reports.
 2. How much discrimination (ROC-AUC / PR-AUC_1 / Macro-F1) improves when adding measured
    anthropometry (waist/hip) or a cross-biomarker blood test (FPG predicting HbA1c).
@@ -41,6 +42,84 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 NHANES_CYCLE_SPECS: dict[str, dict[str, str]] = {
+    "2005-2006": {
+        "demo": "DEMO_D.xpt",
+        "diq": "DIQ_D.xpt",
+        "bmx": "BMX_D.xpt",
+        "bpq": "BPQ_D.xpt",
+        "ghb": "GHB_D.xpt",
+        "glu": "GLU_D.xpt",
+        "ogtt": "OGTT_D.xpt",
+        "wt_exam": "WTMEC2YR",
+        "wt_hba1c": "WTMEC2YR",
+        "wt_fasting": "WTSAF2YR",
+        "wt_ogtt": "WTSOG2YR",
+    },
+    "2007-2008": {
+        "demo": "DEMO_E.xpt",
+        "diq": "DIQ_E.xpt",
+        "bmx": "BMX_E.xpt",
+        "bpq": "BPQ_E.xpt",
+        "ghb": "GHB_E.xpt",
+        "glu": "GLU_E.xpt",
+        "ogtt": "OGTT_E.xpt",
+        "wt_exam": "WTMEC2YR",
+        "wt_hba1c": "WTMEC2YR",
+        "wt_fasting": "WTSAF2YR",
+        "wt_ogtt": "WTSOG2YR",
+    },
+    "2009-2010": {
+        "demo": "DEMO_F.xpt",
+        "diq": "DIQ_F.xpt",
+        "bmx": "BMX_F.xpt",
+        "bpq": "BPQ_F.xpt",
+        "ghb": "GHB_F.xpt",
+        "glu": "GLU_F.xpt",
+        "ogtt": "OGTT_F.xpt",
+        "wt_exam": "WTMEC2YR",
+        "wt_hba1c": "WTMEC2YR",
+        "wt_fasting": "WTSAF2YR",
+        "wt_ogtt": "WTSOG2YR",
+    },
+    "2011-2012": {
+        "demo": "DEMO_G.xpt",
+        "diq": "DIQ_G.xpt",
+        "bmx": "BMX_G.xpt",
+        "bpq": "BPQ_G.xpt",
+        "ghb": "GHB_G.xpt",
+        "glu": "GLU_G.xpt",
+        "ogtt": "OGTT_G.xpt",
+        "wt_exam": "WTMEC2YR",
+        "wt_hba1c": "WTMEC2YR",
+        "wt_fasting": "WTSAF2YR",
+        "wt_ogtt": "WTSOG2YR",
+    },
+    "2013-2014": {
+        "demo": "DEMO_H.xpt",
+        "diq": "DIQ_H.xpt",
+        "bmx": "BMX_H.xpt",
+        "bpq": "BPQ_H.xpt",
+        "ghb": "GHB_H.xpt",
+        "glu": "GLU_H.xpt",
+        "ogtt": "OGTT_H.xpt",
+        "wt_exam": "WTMEC2YR",
+        "wt_hba1c": "WTMEC2YR",
+        "wt_fasting": "WTSAF2YR",
+        "wt_ogtt": "WTSOG2YR",
+    },
+    "2015-2016": {
+        "demo": "DEMO_I.xpt",
+        "diq": "DIQ_I.xpt",
+        "bmx": "BMX_I.xpt",
+        "bpq": "BPQ_I.xpt",
+        "ghb": "GHB_I.xpt",
+        "glu": "GLU_I.xpt",
+        "ogtt": "OGTT_I.xpt",
+        "wt_exam": "WTMEC2YR",
+        "wt_hba1c": "WTMEC2YR",
+        "wt_fasting": "WTSAF2YR",
+        "wt_ogtt": "WTSOG2YR",
+    },
     "2017-2020": {
         "demo": "P_DEMO.xpt",
         "diq": "P_DIQ.xpt",
@@ -63,6 +142,17 @@ NHANES_CYCLE_SPECS: dict[str, dict[str, str]] = {
         "wt_hba1c": "WTPH2YR",
         "wt_fasting": "WTSAF2YR",
     },
+}
+
+NHANES_CYCLE_DURATIONS_YEARS: dict[str, float] = {
+    "2005-2006": 2.0,
+    "2007-2008": 2.0,
+    "2009-2010": 2.0,
+    "2011-2012": 2.0,
+    "2013-2014": 2.0,
+    "2015-2016": 2.0,
+    "2017-2020": 3.2,
+    "2021-2023": 2.0,
 }
 
 NHANES_SURVEY_COLS: list[str] = [
@@ -94,12 +184,15 @@ NHANES_LEAK_DENYLIST: frozenset[str] = frozenset(
         "DID040",
         "LBXGH",
         "LBXGLU",
+        "LBXGLT",
         "LBDGLUSI",
         "HbA1c_pct",
         "FPG_mgdl",
+        "OGTT_mgdl",
         "self_report_012",
         "lab_hba1c_012",
         "lab_ada_combined_012",
+        "lab_ada_ogtt_012",
     }
 )
 
@@ -149,6 +242,15 @@ def _col_float(df: pd.DataFrame, col: str) -> np.ndarray:
     return pd.to_numeric(df[col], errors="coerce").to_numpy(dtype=np.float64)
 
 
+def _harmonize_marital_legacy(arr: np.ndarray) -> np.ndarray:
+    """Map legacy NHANES ``DMDMARTL`` (1..6) onto ``DMDMARTZ`` (1..3) codes."""
+    out = np.full(len(arr), np.nan, dtype=np.float32)
+    out[np.isin(arr, [1.0, 6.0])] = 1.0  # Married / living with partner
+    out[np.isin(arr, [2.0, 3.0, 4.0])] = 2.0  # Widowed / divorced / separated
+    out[arr == 5.0] = 3.0  # Never married
+    return out
+
+
 def harmonize_nhanes_tables(
     demo: pd.DataFrame,
     diq: pd.DataFrame,
@@ -157,6 +259,7 @@ def harmonize_nhanes_tables(
     ghb: pd.DataFrame,
     glu: pd.DataFrame,
     cycle: str,
+    ogtt: pd.DataFrame | None = None,
 ) -> tuple[pd.DataFrame, dict[str, int]]:
     """Join NHANES module tables by SEQN, filter adults, decode variables, and build ADA labels."""
     spec = NHANES_CYCLE_SPECS[cycle]
@@ -169,8 +272,10 @@ def harmonize_nhanes_tables(
             "RIAGENDR",
             "RIDAGEYR",
             "RIDRETH3",
+            "RIDRETH1",
             "DMDEDUC2",
             "DMDMARTZ",
+            "DMDMARTL",
             "RIDEXPRG",
             "INDFMPIR",
             spec["wt_exam"],
@@ -185,7 +290,7 @@ def harmonize_nhanes_tables(
     ghb_keep = [c for c in ("SEQN", "LBXGH", spec["wt_hba1c"]) if c in ghb.columns]
     glu_keep = [c for c in ("SEQN", "LBXGLU", spec["wt_fasting"]) if c in glu.columns]
 
-    # Rename lab weight if it matches exam weight (2017-2020 WTMECPRP) to avoid collision.
+    # Rename lab weight if it matches exam weight (e.g. WTMECPRP / WTMEC2YR) to avoid collision.
     ghb_sub = ghb[ghb_keep].copy()
     if spec["wt_hba1c"] == spec["wt_exam"] and spec["wt_hba1c"] in ghb_sub.columns:
         ghb_sub = ghb_sub.drop(columns=[spec["wt_hba1c"]])
@@ -198,6 +303,9 @@ def harmonize_nhanes_tables(
         .merge(ghb_sub, on="SEQN", how="left")
         .merge(glu[glu_keep], on="SEQN", how="left")
     )
+    if ogtt is not None and "wt_ogtt" in spec:
+        ogtt_keep = [c for c in ("SEQN", "LBXGLT", spec["wt_ogtt"]) if c in ogtt.columns]
+        merged = merged.merge(ogtt[ogtt_keep], on="SEQN", how="left")
 
     n_total = len(merged)
     age_all = _col_float(merged, "RIDAGEYR")
@@ -228,6 +336,7 @@ def harmonize_nhanes_tables(
 
     hba1c = _valid_range(_col_float(adults, "LBXGH"), 2.0, 25.0)
     fpg = _valid_range(_col_float(adults, "LBXGLU"), 20.0, 900.0)
+    ogtt_mgdl = _valid_range(_col_float(adults, "LBXGLT"), 20.0, 1000.0)
 
     wt_exam = _valid_range(_col_float(adults, spec["wt_exam"]), 0.0, 1e9)
     wt_hba1c = (
@@ -236,6 +345,21 @@ def harmonize_nhanes_tables(
         else _valid_range(_col_float(adults, spec["wt_hba1c"]), 0.0, 1e9)
     )
     wt_fasting = _valid_range(_col_float(adults, spec["wt_fasting"]), 0.0, 1e9)
+    wt_ogtt = (
+        _valid_range(_col_float(adults, spec["wt_ogtt"]), 0.0, 1e9)
+        if "wt_ogtt" in spec
+        else np.full(len(adults), np.nan, dtype=np.float32)
+    )
+
+    if "RIDRETH3" in adults.columns:
+        race = _valid_int_codes(_col_float(adults, "RIDRETH3"), 1, 7)
+    else:
+        race = _valid_int_codes(_col_float(adults, "RIDRETH1"), 1, 5)
+
+    if "DMDMARTZ" in adults.columns:
+        marital = _valid_int_codes(_col_float(adults, "DMDMARTZ"), 1, 3)
+    else:
+        marital = _harmonize_marital_legacy(_col_float(adults, "DMDMARTL"))
 
     diq010 = _col_float(adults, "DIQ010")
     diq160 = _col_float(adults, "DIQ160")
@@ -275,6 +399,33 @@ def harmonize_nhanes_tables(
     lab_comb[pred_comb] = 1.0
     lab_comb[diq_valid & diab_comb & (has_both | (diq010 == 1.0))] = 2.0
 
+    # Separate 3-criteria ADA label adding 2-hour OGTT (2005–2016 subsample only)
+    lab_ogtt = np.full(len(adults), np.nan, dtype=np.float32)
+    has_three = has_both & np.isfinite(ogtt_mgdl)
+    diab_ogtt = diab_comb | (np.isfinite(ogtt_mgdl) & (ogtt_mgdl >= 200.0))
+    pred_ogtt = (
+        has_three
+        & (~diab_ogtt)
+        & (
+            ((hba1c >= 5.7) & (hba1c < 6.5))
+            | ((fpg >= 100.0) & (fpg < 126.0))
+            | ((ogtt_mgdl >= 140.0) & (ogtt_mgdl < 200.0))
+        )
+    )
+    norm_ogtt = has_three & (~diab_ogtt) & (hba1c < 5.7) & (fpg < 100.0) & (ogtt_mgdl < 140.0)
+    lab_ogtt[norm_ogtt] = 0.0
+    lab_ogtt[pred_ogtt] = 1.0
+    lab_ogtt[diq_valid & diab_ogtt & (has_three | (diq010 == 1.0))] = 2.0
+
+    ogtt_only_pred = (
+        has_three
+        & (diq010 != 1.0)
+        & (hba1c < 5.7)
+        & (fpg < 100.0)
+        & (ogtt_mgdl >= 140.0)
+        & (ogtt_mgdl < 200.0)
+    ).astype(np.int8)
+
     # Undiagnosed flags relative to HbA1c gold standard
     undiag_pred = ((self_rep == 0.0) & (lab_hba1c == 1.0)).astype(np.int8)
     undiag_diab = (((self_rep == 0.0) | (self_rep == 1.0)) & (lab_hba1c == 2.0)).astype(np.int8)
@@ -286,9 +437,9 @@ def harmonize_nhanes_tables(
             "Age": age.astype(np.float32),
             "Age_BRFSS_1_13": map_age_to_brfss(age),
             "Sex": sex,
-            "Race": _valid_int_codes(_col_float(adults, "RIDRETH3"), 1, 7),
+            "Race": race,
             "Education": _valid_int_codes(_col_float(adults, "DMDEDUC2"), 1, 5),
-            "Marital": _valid_int_codes(_col_float(adults, "DMDMARTZ"), 1, 3),
+            "Marital": marital,
             "IncomePIR": _valid_range(_col_float(adults, "INDFMPIR"), 0.0, 5.0),
             "is_pregnant": is_preg,
             "HighBP": _binary_1_2(_col_float(adults, "BPQ020")),
@@ -302,12 +453,16 @@ def harmonize_nhanes_tables(
             "WaistHipRatio": whr_hip.astype(np.float32),
             "HbA1c_pct": hba1c,
             "FPG_mgdl": fpg,
+            "OGTT_mgdl": ogtt_mgdl,
             "wt_exam": wt_exam,
             "wt_hba1c": wt_hba1c,
             "wt_fasting": wt_fasting,
+            "wt_ogtt": wt_ogtt,
             "self_report_012": self_rep,
             "lab_hba1c_012": lab_hba1c,
             "lab_ada_combined_012": lab_comb,
+            "lab_ada_ogtt_012": lab_ogtt,
+            "ogtt_only_prediabetes": ogtt_only_pred,
             "is_undiagnosed_prediabetes": undiag_pred,
             "is_undiagnosed_diabetes": undiag_diab,
         }
@@ -327,6 +482,9 @@ def load_nhanes_cycle(
         key: pd.read_sas(cdir / spec[key], format="xport", encoding="infer")
         for key in ("demo", "diq", "bmx", "bpq", "ghb", "glu")
     }
+    ogtt_df: pd.DataFrame | None = None
+    if "ogtt" in spec and (cdir / spec["ogtt"]).exists():
+        ogtt_df = pd.read_sas(cdir / spec["ogtt"], format="xport", encoding="infer")
     return harmonize_nhanes_tables(
         tables["demo"],
         tables["diq"],
@@ -335,6 +493,7 @@ def load_nhanes_cycle(
         tables["ghb"],
         tables["glu"],
         cycle=cycle,
+        ogtt=ogtt_df,
     )
 
 
@@ -450,35 +609,70 @@ def _summarize_pair(
     return summary, cm_rows
 
 
+def rescale_pooled_weights(df: pd.DataFrame, wt_col: str) -> pd.Series:
+    """Rescale NHANES survey weights when pooling cycles with unequal durations."""
+    present_cycles = sorted(df["cycle"].unique().tolist())
+    durations = {c: NHANES_CYCLE_DURATIONS_YEARS.get(c, 2.0) for c in present_cycles}
+    total_dur = float(sum(durations.values())) if durations else 1.0
+    factors = df["cycle"].map(lambda c: durations.get(str(c), 2.0) / total_dur).astype(np.float64)
+    return df[wt_col].astype(np.float64) * factors
+
+
 def compute_discordance_audit(
     df: pd.DataFrame,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
     """Compute unweighted and NCHS-weighted discordance audits excluding active pregnancies."""
     non_preg = df[df["is_pregnant"] == 0].copy()
     excluded_preg = len(df) - len(non_preg)
+    present_cycles = sorted(non_preg["cycle"].unique().tolist())
 
     rate_rows: list[dict[str, Any]] = []
     cm_all: list[dict[str, Any]] = []
 
-    scopes: list[tuple[str, pd.DataFrame]] = [
-        ("2017-2020", non_preg[non_preg["cycle"] == "2017-2020"]),
-        ("2021-2023", non_preg[non_preg["cycle"] == "2021-2023"]),
-        ("pooled", non_preg),
-    ]
-    for label, sub in scopes:
+    for cycle in present_cycles:
+        sub = non_preg[non_preg["cycle"] == cycle]
         for lab_col, wt_col in (
             ("lab_hba1c_012", "wt_hba1c"),
             ("lab_ada_combined_012", "wt_fasting"),
         ):
-            summary, cm_rows = _summarize_pair(sub, lab_col, wt_col, label)
+            summary, cm_rows = _summarize_pair(sub, lab_col, wt_col, cycle)
             rate_rows.append(summary)
             cm_all.extend(cm_rows)
+
+    # Pooled audit with NCHS unequal-cycle duration weight rescaling
+    pooled = non_preg.copy()
+    for lab_col, wt_col in (
+        ("lab_hba1c_012", "wt_hba1c"),
+        ("lab_ada_combined_012", "wt_fasting"),
+    ):
+        pooled_wt_col = f"__pooled_{wt_col}"
+        pooled[pooled_wt_col] = rescale_pooled_weights(pooled, wt_col)
+        summary, cm_rows = _summarize_pair(pooled, lab_col, pooled_wt_col, "pooled")
+        summary["weight_col"] = f"{wt_col}_duration_rescaled"
+        rate_rows.append(summary)
+        cm_all.extend(cm_rows)
+
+    ogtt_summary: dict[str, Any] = {}
+    if "lab_ada_ogtt_012" in non_preg.columns:
+        ogtt_valid = non_preg.dropna(subset=["self_report_012", "lab_ada_ogtt_012"])
+        ogtt_only_n = (
+            int(ogtt_valid["ogtt_only_prediabetes"].sum())
+            if "ogtt_only_prediabetes" in ogtt_valid.columns
+            else 0
+        )
+        ogtt_summary = {
+            "n_rows_valid_ogtt_cohort": len(ogtt_valid),
+            "n_prediabetes_ada_ogtt": int((ogtt_valid["lab_ada_ogtt_012"] == 1.0).sum()),
+            "n_ogtt_only_prediabetes_missed_by_hba1c_and_fpg": ogtt_only_n,
+        }
 
     rates_df = pd.DataFrame(rate_rows)
     cm_df = pd.DataFrame(cm_all)
     audit_meta = {
+        "cycles": present_cycles,
         "rows_excluded_pregnant": excluded_preg,
         "rows_non_pregnant": len(non_preg),
+        "ogtt_separate_label_audit": ogtt_summary,
     }
     return rates_df, cm_df, audit_meta
 
@@ -503,7 +697,7 @@ def _cv_lgbm_nested(
             subsample=0.8,
             colsample_bytree=0.8,
             random_state=random_state + fold_idx,
-            n_jobs=-1,
+            n_jobs=4,
             verbose=-1,
         )
         model.fit(X.iloc[tr_idx], y[tr_idx])
@@ -640,8 +834,16 @@ def plot_nhanes_discordance(
             )
     fig.colorbar(im, ax=axes[1], fraction=0.046, pad=0.04)
 
+    cycle_names = sorted(
+        c for c in rates_df["cycle"].unique().tolist() if c != "pooled"
+    )
+    span = (
+        f"{cycle_names[0].split('-')[0]}–{cycle_names[-1].split('-')[1]}, {len(cycle_names)} Cycles"
+        if cycle_names
+        else "All Cycles"
+    )
     fig.suptitle(
-        "NHANES (2017–2020 & 2021–2023): Quantifying Self-Report Label Noise",
+        f"NHANES ({span}): Quantifying Self-Report Label Noise",
         fontsize=12.5,
         fontweight="bold",
         y=1.02,

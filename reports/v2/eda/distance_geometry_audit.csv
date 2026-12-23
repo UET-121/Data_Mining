@@ -1,0 +1,14 @@
+section,space_or_pair,euclidean_dist,mahalanobis_d,cosine_dist,sep_ratio_sum_radii,bayes_auc_phi,bayes_max_pos_f1,bayes_max_macro_f1,n_features,dm_0_1,dm_1_2,dm_0_2,dm_0_atrisk
+track_a_raw_pair,0 vs 1,1.4226,0.9292,1.975,0.1606,0.744426,,,,,,,
+track_a_raw_pair,1 vs 2,0.6766,0.4969,0.0295,0.0722,0.637344,,,,,,,
+track_a_raw_pair,0 vs 2,2.0158,1.2966,1.9998,0.2252,0.82039,,,,,,,
+track_a_raw_pair,"0 vs {1,2}",1.9443,1.2495,2.0,0.2174,0.811522,0.489907,0.691978,,,,,
+cross_space_mahalanobis,Track A Raw (21 feat),,,,,0.811522,0.489907,0.691978,21.0,0.92921,0.49691,1.296625,1.249484
+cross_space_mahalanobis,Track A PreprocessorV2 G0+G1+G2 (35 feat),,,,,0.82315,0.505669,0.702136,35.0,0.947838,0.571272,1.365929,1.311591
+cross_space_mahalanobis,BRFSS Ext Clean excl. Tier2B (41 feat),,,,,0.819638,0.500833,0.699031,41.0,0.947968,0.574591,1.351398,1.292571
+cross_space_mahalanobis,BRFSS Ext Clean incl. Tier2B (42 feat),,,,,0.822352,0.504563,0.701429,42.0,0.94806,0.611384,1.369528,1.307253
+cross_space_mahalanobis,NHIS 2019-2024 (26 feat),,,,,0.815833,0.495673,0.695703,26.0,1.026955,0.676264,1.519921,1.272224
+cross_space_mahalanobis,NHANES Lab: 5 Survey vars,,,,,0.788141,0.460198,0.672525,5.0,0.91942,0.777061,1.645607,1.131355
+cross_space_mahalanobis,NHANES Lab: + WaistHeightRatio,,,,,0.793654,0.466977,0.677003,6.0,0.933081,0.832511,1.708109,1.158473
+cross_space_mahalanobis,NHANES Lab: + FPG_mgdl,,,,,0.863818,0.566782,0.7407,7.0,1.048305,2.020864,2.880356,1.552288
+cross_space_mahalanobis,NHANES Lab: + FPG + OGTT,,,,,0.878463,0.591475,0.755993,8.0,1.25983,2.89734,3.931391,1.650862

@@ -1,0 +1,1348 @@
+{
+  "seed": 42,
+  "knn_sample": 30000,
+  "ext_sample": 100000,
+  "label_audit": {
+    "distributions": [
+      {
+        "dataset": "Track A (BRFSS 2015, 21 feat)",
+        "n_rows": 253680,
+        "n_c0": 213703,
+        "n_c1": 4631,
+        "n_c2": 35346,
+        "pct_c0": 84.2412,
+        "pct_c1": 1.8255,
+        "pct_c2": 13.9333,
+        "pct_at_risk_12": 15.7588,
+        "ratio_c0_to_c1": 46.15,
+        "ratio_c2_to_c1": 7.63,
+        "ratio_c0_to_atrisk": 5.35,
+        "entropy_3c_bits": 0.71,
+        "entropy_bin_bits": 0.6285
+      },
+      {
+        "dataset": "Track B1 (CDC 2015, 45 feat)",
+        "n_rows": 440439,
+        "n_c0": 375493,
+        "n_c1": 7690,
+        "n_c2": 57256,
+        "pct_c0": 85.2543,
+        "pct_c1": 1.746,
+        "pct_c2": 12.9998,
+        "pct_at_risk_12": 14.7457,
+        "ratio_c0_to_c1": 48.83,
+        "ratio_c2_to_c1": 7.45,
+        "ratio_c0_to_atrisk": 5.78,
+        "entropy_3c_bits": 0.6808,
+        "entropy_bin_bits": 0.6034
+      },
+      {
+        "dataset": "Track B2 (BRFSS 2021, 21 feat)",
+        "n_rows": 236378,
+        "n_c0": 197191,
+        "n_c1": 5619,
+        "n_c2": 33568,
+        "pct_c0": 83.4219,
+        "pct_c1": 2.3771,
+        "pct_c2": 14.201,
+        "pct_at_risk_12": 16.5781,
+        "ratio_c0_to_c1": 35.09,
+        "ratio_c2_to_c1": 5.97,
+        "ratio_c0_to_atrisk": 5.03,
+        "entropy_3c_bits": 0.7463,
+        "entropy_bin_bits": 0.648
+      },
+      {
+        "dataset": "BRFSS Extended (5 yrs)",
+        "n_rows": 2292620,
+        "n_c0": 1945600,
+        "n_c1": 44731,
+        "n_c2": 302289,
+        "pct_c0": 84.8636,
+        "pct_c1": 1.9511,
+        "pct_c2": 13.1853,
+        "pct_at_risk_12": 15.1364,
+        "ratio_c0_to_c1": 43.5,
+        "ratio_c2_to_c1": 6.76,
+        "ratio_c0_to_atrisk": 5.61,
+        "entropy_3c_bits": 0.6972,
+        "entropy_bin_bits": 0.6132
+      },
+      {
+        "dataset": "NHIS (2019-2024, self-rep)",
+        "n_rows": 182548,
+        "n_c0": 145868,
+        "n_c1": 16886,
+        "n_c2": 19794,
+        "pct_c0": 79.9067,
+        "pct_c1": 9.2502,
+        "pct_c2": 10.8432,
+        "pct_at_risk_12": 20.0933,
+        "ratio_c0_to_c1": 8.64,
+        "ratio_c2_to_c1": 1.17,
+        "ratio_c0_to_atrisk": 3.98,
+        "entropy_3c_bits": 0.9238,
+        "entropy_bin_bits": 0.7238
+      },
+      {
+        "dataset": "NHANES Self (2005-2023)",
+        "n_rows": 53216,
+        "n_c0": 41758,
+        "n_c1": 4698,
+        "n_c2": 6760,
+        "pct_c0": 78.4689,
+        "pct_c1": 8.8282,
+        "pct_c2": 12.7029,
+        "pct_at_risk_12": 21.5311,
+        "ratio_c0_to_c1": 8.89,
+        "ratio_c2_to_c1": 1.44,
+        "ratio_c0_to_atrisk": 3.64,
+        "entropy_3c_bits": 0.9618,
+        "entropy_bin_bits": 0.7515
+      },
+      {
+        "dataset": "NHANES HbA1c (2005-2023)",
+        "n_rows": 47557,
+        "n_c0": 28292,
+        "n_c1": 11112,
+        "n_c2": 8153,
+        "pct_c0": 59.4907,
+        "pct_c1": 23.3656,
+        "pct_c2": 17.1436,
+        "pct_at_risk_12": 40.5093,
+        "ratio_c0_to_c1": 2.55,
+        "ratio_c2_to_c1": 0.73,
+        "ratio_c0_to_atrisk": 1.47,
+        "entropy_3c_bits": 1.372,
+        "entropy_bin_bits": 0.9739
+      }
+    ],
+    "track_a_exact_conflict": {
+      "n_rows": 253680,
+      "n_unique_profiles": 227908,
+      "n_exact_x_dup_rows": 25772,
+      "n_repeated_profiles": 12228,
+      "rows_in_repeated_profiles": 38000,
+      "pct_rows_in_repeated_profiles": 14.9795,
+      "n_conflict_profiles": 1834,
+      "rows_in_conflict_profiles": 6120,
+      "pct_rows_in_conflict_profiles": 2.4125,
+      "breakdown": {
+        "0_vs_2_only": {
+          "profiles": 1497,
+          "rows": 4884
+        },
+        "0_vs_1_only": {
+          "profiles": 268,
+          "rows": 902
+        },
+        "1_vs_2_only": {
+          "profiles": 30,
+          "rows": 63
+        },
+        "0_vs_1_vs_2": {
+          "profiles": 39,
+          "rows": 271
+        }
+      },
+      "binary_conflict_profiles": 1804,
+      "binary_conflict_rows": 6057,
+      "bayes_error_pct_in_repeated": 5.1184,
+      "bayes_error_pct_in_conflict": 31.781
+    },
+    "nhanes_self_report_vs_lab": {
+      "lab_hba1c_012": {
+        "n_rows": 47495,
+        "counts": {
+          "0": {
+            "0": 26682,
+            "1": 9031,
+            "2": 823
+          },
+          "1": {
+            "0": 1576,
+            "1": 2061,
+            "2": 562
+          },
+          "2": {
+            "0": 0,
+            "1": 0,
+            "2": 6760
+          }
+        },
+        "row_pct_self_to_lab": {
+          "0": {
+            "0": 73.03,
+            "1": 24.72,
+            "2": 2.25
+          },
+          "1": {
+            "0": 37.53,
+            "1": 49.08,
+            "2": 13.38
+          },
+          "2": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 100.0
+          }
+        },
+        "col_pct_lab_to_self": {
+          "0": {
+            "0": 94.42,
+            "1": 81.42,
+            "2": 10.1
+          },
+          "1": {
+            "0": 5.58,
+            "1": 18.58,
+            "2": 6.9
+          },
+          "2": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 83.0
+          }
+        }
+      },
+      "lab_ada_combined_012": {
+        "n_rows": 26790,
+        "counts": {
+          "0": {
+            "0": 8301,
+            "1": 8753,
+            "2": 818
+          },
+          "1": {
+            "0": 360,
+            "1": 1325,
+            "2": 473
+          },
+          "2": {
+            "0": 0,
+            "1": 0,
+            "2": 6760
+          }
+        },
+        "row_pct_self_to_lab": {
+          "0": {
+            "0": 46.45,
+            "1": 48.98,
+            "2": 4.58
+          },
+          "1": {
+            "0": 16.68,
+            "1": 61.4,
+            "2": 21.92
+          },
+          "2": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 100.0
+          }
+        },
+        "col_pct_lab_to_self": {
+          "0": {
+            "0": 95.84,
+            "1": 86.85,
+            "2": 10.16
+          },
+          "1": {
+            "0": 4.16,
+            "1": 13.15,
+            "2": 5.88
+          },
+          "2": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 83.96
+          }
+        }
+      },
+      "lab_ada_ogtt_012": {
+        "n_rows": 18146,
+        "counts": {
+          "0": {
+            "0": 4599,
+            "1": 5202,
+            "2": 753
+          },
+          "1": {
+            "0": 131,
+            "1": 469,
+            "2": 232
+          },
+          "2": {
+            "0": 0,
+            "1": 0,
+            "2": 6760
+          }
+        },
+        "row_pct_self_to_lab": {
+          "0": {
+            "0": 43.58,
+            "1": 49.29,
+            "2": 7.13
+          },
+          "1": {
+            "0": 15.75,
+            "1": 56.37,
+            "2": 27.88
+          },
+          "2": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 100.0
+          }
+        },
+        "col_pct_lab_to_self": {
+          "0": {
+            "0": 97.23,
+            "1": 91.73,
+            "2": 9.72
+          },
+          "1": {
+            "0": 2.77,
+            "1": 8.27,
+            "2": 3.0
+          },
+          "2": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 87.28
+          }
+        }
+      }
+    }
+  },
+  "distance_geometry": {
+    "intra_class_radii": {
+      "0": {
+        "mean": 4.2183,
+        "std": 1.4399
+      },
+      "1": {
+        "mean": 4.6375,
+        "std": 1.3218
+      },
+      "2": {
+        "mean": 4.7321,
+        "std": 1.2261
+      },
+      "atrisk_12": {
+        "mean": 4.7256
+      }
+    },
+    "pairwise_track_a": [
+      {
+        "section": "track_a_raw_pair",
+        "space_or_pair": "0 vs 1",
+        "euclidean_dist": 1.4226,
+        "mahalanobis_d": 0.9292,
+        "cosine_dist": 1.975,
+        "sep_ratio_sum_radii": 0.1606,
+        "bayes_auc_phi": 0.744426,
+        "bayes_max_pos_f1": NaN,
+        "bayes_max_macro_f1": NaN
+      },
+      {
+        "section": "track_a_raw_pair",
+        "space_or_pair": "1 vs 2",
+        "euclidean_dist": 0.6766,
+        "mahalanobis_d": 0.4969,
+        "cosine_dist": 0.0295,
+        "sep_ratio_sum_radii": 0.0722,
+        "bayes_auc_phi": 0.637344,
+        "bayes_max_pos_f1": NaN,
+        "bayes_max_macro_f1": NaN
+      },
+      {
+        "section": "track_a_raw_pair",
+        "space_or_pair": "0 vs 2",
+        "euclidean_dist": 2.0158,
+        "mahalanobis_d": 1.2966,
+        "cosine_dist": 1.9998,
+        "sep_ratio_sum_radii": 0.2252,
+        "bayes_auc_phi": 0.82039,
+        "bayes_max_pos_f1": NaN,
+        "bayes_max_macro_f1": NaN
+      },
+      {
+        "section": "track_a_raw_pair",
+        "space_or_pair": "0 vs {1,2}",
+        "euclidean_dist": 1.9443,
+        "mahalanobis_d": 1.2495,
+        "cosine_dist": 2.0,
+        "sep_ratio_sum_radii": 0.2174,
+        "bayes_auc_phi": 0.811522,
+        "bayes_max_pos_f1": 0.489907,
+        "bayes_max_macro_f1": 0.691978
+      }
+    ],
+    "class1_collinearity": {
+      "projection_t_along_0_to_2": 0.6927,
+      "orthogonal_deviation": 0.2722,
+      "dist_0_to_2": 2.0158,
+      "cosine_angle": 0.9815,
+      "angle_degrees": 11.03,
+      "lda_explained_variance_ratio": [
+        0.993635,
+        0.006365
+      ]
+    },
+    "nearest_centroid_row_pct": {
+      "0": {
+        "0": 70.55,
+        "1": 14.43,
+        "2": 15.03
+      },
+      "1": {
+        "0": 36.49,
+        "1": 27.25,
+        "2": 36.26
+      },
+      "2": {
+        "0": 24.64,
+        "1": 24.19,
+        "2": 51.17
+      }
+    },
+    "knn_k15_natural_prior": {
+      "0": {
+        "nbr_c0_pct": 87.23,
+        "nbr_c1_pct": 1.54,
+        "nbr_c2_pct": 11.23
+      },
+      "1": {
+        "nbr_c0_pct": 75.89,
+        "nbr_c1_pct": 2.8,
+        "nbr_c2_pct": 21.31
+      },
+      "2": {
+        "nbr_c0_pct": 69.43,
+        "nbr_c1_pct": 2.63,
+        "nbr_c2_pct": 27.94
+      }
+    },
+    "knn_k15_balanced_3c": {
+      "0": {
+        "nbr_c0_pct": 49.18,
+        "nbr_c1_pct": 27.84,
+        "nbr_c2_pct": 22.98
+      },
+      "1": {
+        "nbr_c0_pct": 28.41,
+        "nbr_c1_pct": 35.78,
+        "nbr_c2_pct": 35.81
+      },
+      "2": {
+        "nbr_c0_pct": 22.54,
+        "nbr_c1_pct": 34.88,
+        "nbr_c2_pct": 42.58
+      }
+    },
+    "knn_k15_balanced_binary": {
+      "0": {
+        "nbr_c0_pct": 64.63,
+        "nbr_atrisk_pct": 35.37
+      },
+      "1": {
+        "nbr_c0_pct": 36.02,
+        "nbr_atrisk_pct": 63.98
+      }
+    },
+    "silhouette_balanced_3c": {
+      "overall_mean": 0.0017,
+      "davies_bouldin": 11.3353,
+      "calinski_harabasz": 223.97,
+      "per_class": {
+        "0": {
+          "mean": 0.0687,
+          "median": 0.072,
+          "pct_negative": 16.0
+        },
+        "1": {
+          "mean": -0.0369,
+          "median": -0.0241,
+          "pct_negative": 86.76
+        },
+        "2": {
+          "mean": -0.0266,
+          "median": -0.0093,
+          "pct_negative": 58.73
+        }
+      }
+    },
+    "silhouette_balanced_binary": {
+      "overall_mean": 0.0414,
+      "davies_bouldin": 4.6242,
+      "per_class": {
+        "0": {
+          "mean": 0.0966,
+          "pct_negative": 12.79
+        },
+        "atrisk": {
+          "mean": -0.0139,
+          "pct_negative": 53.16
+        }
+      }
+    },
+    "cross_space_mahalanobis": [
+      {
+        "section": "cross_space_mahalanobis",
+        "space_or_pair": "Track A Raw (21 feat)",
+        "n_features": 21,
+        "dm_0_1": 0.92921,
+        "dm_1_2": 0.49691,
+        "dm_0_2": 1.296625,
+        "dm_0_atrisk": 1.249484,
+        "bayes_auc_phi": 0.811522,
+        "bayes_max_pos_f1": 0.489907,
+        "bayes_max_macro_f1": 0.691978
+      },
+      {
+        "section": "cross_space_mahalanobis",
+        "space_or_pair": "Track A PreprocessorV2 G0+G1+G2 (35 feat)",
+        "n_features": 35,
+        "dm_0_1": 0.947838,
+        "dm_1_2": 0.571272,
+        "dm_0_2": 1.365929,
+        "dm_0_atrisk": 1.311591,
+        "bayes_auc_phi": 0.82315,
+        "bayes_max_pos_f1": 0.505669,
+        "bayes_max_macro_f1": 0.702136
+      },
+      {
+        "section": "cross_space_mahalanobis",
+        "space_or_pair": "BRFSS Ext Clean excl. Tier2B (41 feat)",
+        "n_features": 41,
+        "dm_0_1": 0.947968,
+        "dm_1_2": 0.574591,
+        "dm_0_2": 1.351398,
+        "dm_0_atrisk": 1.292571,
+        "bayes_auc_phi": 0.819638,
+        "bayes_max_pos_f1": 0.500833,
+        "bayes_max_macro_f1": 0.699031
+      },
+      {
+        "section": "cross_space_mahalanobis",
+        "space_or_pair": "BRFSS Ext Clean incl. Tier2B (42 feat)",
+        "n_features": 42,
+        "dm_0_1": 0.94806,
+        "dm_1_2": 0.611384,
+        "dm_0_2": 1.369528,
+        "dm_0_atrisk": 1.307253,
+        "bayes_auc_phi": 0.822352,
+        "bayes_max_pos_f1": 0.504563,
+        "bayes_max_macro_f1": 0.701429
+      },
+      {
+        "section": "cross_space_mahalanobis",
+        "space_or_pair": "NHIS 2019-2024 (26 feat)",
+        "n_features": 26,
+        "dm_0_1": 1.026955,
+        "dm_1_2": 0.676264,
+        "dm_0_2": 1.519921,
+        "dm_0_atrisk": 1.272224,
+        "bayes_auc_phi": 0.815833,
+        "bayes_max_pos_f1": 0.495673,
+        "bayes_max_macro_f1": 0.695703
+      },
+      {
+        "section": "cross_space_mahalanobis",
+        "space_or_pair": "NHANES Lab: 5 Survey vars",
+        "n_features": 5,
+        "dm_0_1": 0.91942,
+        "dm_1_2": 0.777061,
+        "dm_0_2": 1.645607,
+        "dm_0_atrisk": 1.131355,
+        "bayes_auc_phi": 0.788141,
+        "bayes_max_pos_f1": 0.460198,
+        "bayes_max_macro_f1": 0.672525
+      },
+      {
+        "section": "cross_space_mahalanobis",
+        "space_or_pair": "NHANES Lab: + WaistHeightRatio",
+        "n_features": 6,
+        "dm_0_1": 0.933081,
+        "dm_1_2": 0.832511,
+        "dm_0_2": 1.708109,
+        "dm_0_atrisk": 1.158473,
+        "bayes_auc_phi": 0.793654,
+        "bayes_max_pos_f1": 0.466977,
+        "bayes_max_macro_f1": 0.677003
+      },
+      {
+        "section": "cross_space_mahalanobis",
+        "space_or_pair": "NHANES Lab: + FPG_mgdl",
+        "n_features": 7,
+        "dm_0_1": 1.048305,
+        "dm_1_2": 2.020864,
+        "dm_0_2": 2.880356,
+        "dm_0_atrisk": 1.552288,
+        "bayes_auc_phi": 0.863818,
+        "bayes_max_pos_f1": 0.566782,
+        "bayes_max_macro_f1": 0.7407
+      },
+      {
+        "section": "cross_space_mahalanobis",
+        "space_or_pair": "NHANES Lab: + FPG + OGTT",
+        "n_features": 8,
+        "dm_0_1": 1.25983,
+        "dm_1_2": 2.89734,
+        "dm_0_2": 3.931391,
+        "dm_0_atrisk": 1.650862,
+        "bayes_auc_phi": 0.878463,
+        "bayes_max_pos_f1": 0.591475,
+        "bayes_max_macro_f1": 0.755993
+      }
+    ],
+    "brfss_ext_clean_features_all": [
+      "HighBP",
+      "HighChol",
+      "CholCheck",
+      "BMI",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "MentHlth",
+      "PhysHlth",
+      "DiffWalk",
+      "Sex",
+      "Age",
+      "Education",
+      "Income",
+      "Height_cm",
+      "Weight_kg",
+      "Race",
+      "Marital",
+      "Employment",
+      "RentHome",
+      "Veteran",
+      "Children",
+      "UseSmokelessTobacco",
+      "DrinkAny30d",
+      "PoorHlth",
+      "DiffConcentrate",
+      "DiffDress",
+      "DiffAlone",
+      "Arthritis",
+      "Asthma",
+      "Depression",
+      "COPD",
+      "SkinCancer",
+      "OtherCancer",
+      "KidneyDisease"
+    ],
+    "brfss_ext_clean_features_no_tier2b": [
+      "HighBP",
+      "HighChol",
+      "CholCheck",
+      "BMI",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "MentHlth",
+      "PhysHlth",
+      "DiffWalk",
+      "Sex",
+      "Age",
+      "Education",
+      "Income",
+      "Height_cm",
+      "Weight_kg",
+      "Race",
+      "Marital",
+      "Employment",
+      "RentHome",
+      "Veteran",
+      "Children",
+      "UseSmokelessTobacco",
+      "DrinkAny30d",
+      "PoorHlth",
+      "DiffConcentrate",
+      "DiffDress",
+      "DiffAlone",
+      "Arthritis",
+      "Asthma",
+      "Depression",
+      "COPD",
+      "SkinCancer",
+      "OtherCancer"
+    ]
+  },
+  "correlation_and_redundancy": {
+    "max_abs_pearson_y012": 0.3026,
+    "max_single_feat_mi_3c_pct_H": 9.3771,
+    "sum_individual_mi_3c_pct_H": 52.9869,
+    "max_single_feat_auc_0vs12": 0.725,
+    "max_single_feat_auc_1vs2": 0.5835,
+    "max_vif_raw": 1.796,
+    "top_collinear_raw_pairs": [
+      {
+        "feat_a": "GenHlth",
+        "feat_b": "PhysHlth",
+        "pearson_r": 0.5244,
+        "spearman_rho": 0.4518
+      },
+      {
+        "feat_a": "PhysHlth",
+        "feat_b": "DiffWalk",
+        "pearson_r": 0.4784,
+        "spearman_rho": 0.415
+      },
+      {
+        "feat_a": "GenHlth",
+        "feat_b": "DiffWalk",
+        "pearson_r": 0.4569,
+        "spearman_rho": 0.4228
+      },
+      {
+        "feat_a": "Education",
+        "feat_b": "Income",
+        "pearson_r": 0.4491,
+        "spearman_rho": 0.452
+      },
+      {
+        "feat_a": "GenHlth",
+        "feat_b": "Income",
+        "pearson_r": -0.37,
+        "spearman_rho": -0.3543
+      },
+      {
+        "feat_a": "MentHlth",
+        "feat_b": "PhysHlth",
+        "pearson_r": 0.3536,
+        "spearman_rho": 0.3081
+      },
+      {
+        "feat_a": "HighBP",
+        "feat_b": "Age",
+        "pearson_r": 0.3445,
+        "spearman_rho": 0.3445
+      },
+      {
+        "feat_a": "DiffWalk",
+        "feat_b": "Income",
+        "pearson_r": -0.3201,
+        "spearman_rho": -0.3037
+      },
+      {
+        "feat_a": "GenHlth",
+        "feat_b": "MentHlth",
+        "pearson_r": 0.3017,
+        "spearman_rho": 0.2379
+      },
+      {
+        "feat_a": "HighBP",
+        "feat_b": "GenHlth",
+        "pearson_r": 0.3005,
+        "spearman_rho": 0.3033
+      },
+      {
+        "feat_a": "HighBP",
+        "feat_b": "HighChol",
+        "pearson_r": 0.2982,
+        "spearman_rho": 0.2982
+      },
+      {
+        "feat_a": "GenHlth",
+        "feat_b": "Education",
+        "pearson_r": -0.2849,
+        "spearman_rho": -0.2758
+      },
+      {
+        "feat_a": "HighChol",
+        "feat_b": "Age",
+        "pearson_r": 0.2723,
+        "spearman_rho": 0.2664
+      },
+      {
+        "feat_a": "PhysHlth",
+        "feat_b": "Income",
+        "pearson_r": -0.2668,
+        "spearman_rho": -0.218
+      },
+      {
+        "feat_a": "PhysActivity",
+        "feat_b": "GenHlth",
+        "pearson_r": -0.2662,
+        "spearman_rho": -0.2562
+      },
+      {
+        "feat_a": "HeartDiseaseorAttack",
+        "feat_b": "GenHlth",
+        "pearson_r": 0.2584,
+        "spearman_rho": 0.2422
+      },
+      {
+        "feat_a": "Fruits",
+        "feat_b": "Veggies",
+        "pearson_r": 0.2543,
+        "spearman_rho": 0.2543
+      },
+      {
+        "feat_a": "PhysActivity",
+        "feat_b": "DiffWalk",
+        "pearson_r": -0.2532,
+        "spearman_rho": -0.2532
+      }
+    ],
+    "pca": {
+      "effective_rank": 18.08,
+      "n_features": 21,
+      "cum_var_pc5_pct": 42.77,
+      "cum_var_pc10_pct": 65.97,
+      "cum_var_pc15_pct": 84.04,
+      "total_linear_r2_pct": 17.26,
+      "top_pcs_by_target_corr": [
+        {
+          "pc": "PC01",
+          "var_x_pct": 16.71,
+          "corr_y": 0.3552,
+          "r2_y_pct": 12.62
+        },
+        {
+          "pc": "PC02",
+          "var_x_pct": 8.4,
+          "corr_y": 0.1452,
+          "r2_y_pct": 2.11
+        },
+        {
+          "pc": "PC06",
+          "var_x_pct": 5.18,
+          "corr_y": 0.118,
+          "r2_y_pct": 1.39
+        },
+        {
+          "pc": "PC04",
+          "var_x_pct": 5.67,
+          "corr_y": 0.0496,
+          "r2_y_pct": 0.25
+        },
+        {
+          "pc": "PC21",
+          "var_x_pct": 2.01,
+          "corr_y": 0.046,
+          "r2_y_pct": 0.21
+        },
+        {
+          "pc": "PC07",
+          "var_x_pct": 4.92,
+          "corr_y": -0.0451,
+          "r2_y_pct": 0.2
+        }
+      ]
+    },
+    "preprocessor_v2_redundancy": [
+      {
+        "eng_feature": "BMI_x_GenHlth",
+        "r_with_y": 0.3511,
+        "most_corr_raw": "GenHlth",
+        "max_abs_r_raw": 0.8742
+      },
+      {
+        "eng_feature": "CardioRiskScore",
+        "r_with_y": 0.3216,
+        "most_corr_raw": "HighBP",
+        "max_abs_r_raw": 0.7525
+      },
+      {
+        "eng_feature": "CardioRisk_x_Age",
+        "r_with_y": 0.3128,
+        "most_corr_raw": "HighBP",
+        "max_abs_r_raw": 0.7027
+      },
+      {
+        "eng_feature": "BP_Chol_State",
+        "r_with_y": 0.3028,
+        "most_corr_raw": "HighBP",
+        "max_abs_r_raw": 0.9237
+      },
+      {
+        "eng_feature": "BMI_x_Age",
+        "r_with_y": 0.294,
+        "most_corr_raw": "Age",
+        "max_abs_r_raw": 0.8455
+      },
+      {
+        "eng_feature": "GenHlth_per_Lifestyle",
+        "r_with_y": 0.2429,
+        "most_corr_raw": "GenHlth",
+        "max_abs_r_raw": 0.7843
+      },
+      {
+        "eng_feature": "BMI_Category",
+        "r_with_y": 0.2373,
+        "most_corr_raw": "BMI",
+        "max_abs_r_raw": 0.917
+      },
+      {
+        "eng_feature": "CholCheck_x_Age",
+        "r_with_y": 0.1914,
+        "most_corr_raw": "Age",
+        "max_abs_r_raw": 0.9124
+      },
+      {
+        "eng_feature": "Age_Group",
+        "r_with_y": 0.175,
+        "most_corr_raw": "Age",
+        "max_abs_r_raw": 0.9129
+      },
+      {
+        "eng_feature": "TotalUnhealthyDays",
+        "r_with_y": 0.1573,
+        "most_corr_raw": "PhysHlth",
+        "max_abs_r_raw": 0.8528
+      },
+      {
+        "eng_feature": "PhysShareOfUnhealthy",
+        "r_with_y": 0.147,
+        "most_corr_raw": "PhysHlth",
+        "max_abs_r_raw": 0.7201
+      },
+      {
+        "eng_feature": "LifestyleScore",
+        "r_with_y": -0.1039,
+        "most_corr_raw": "Fruits",
+        "max_abs_r_raw": 0.6322
+      },
+      {
+        "eng_feature": "NoDocbcCost_x_LowIncome",
+        "r_with_y": 0.0497,
+        "most_corr_raw": "NoDocbcCost",
+        "max_abs_r_raw": 0.5621
+      },
+      {
+        "eng_feature": "HasUnmetNeed",
+        "r_with_y": 0.0015,
+        "most_corr_raw": "AnyHealthcare",
+        "max_abs_r_raw": 0.595
+      }
+    ],
+    "brfss_ext_top_collinear_pairs": [
+      {
+        "feat_a": "BMI",
+        "feat_b": "Weight_kg",
+        "pearson_r": 0.8441
+      },
+      {
+        "feat_a": "Sex",
+        "feat_b": "Height_cm",
+        "pearson_r": 0.686
+      },
+      {
+        "feat_a": "PhysHlth",
+        "feat_b": "PoorHlth",
+        "pearson_r": 0.607
+      },
+      {
+        "feat_a": "Age",
+        "feat_b": "Employment",
+        "pearson_r": 0.5167
+      },
+      {
+        "feat_a": "GenHlth",
+        "feat_b": "PhysHlth",
+        "pearson_r": 0.5037
+      },
+      {
+        "feat_a": "Height_cm",
+        "feat_b": "Weight_kg",
+        "pearson_r": 0.4745
+      },
+      {
+        "feat_a": "DiffDress",
+        "feat_b": "DiffAlone",
+        "pearson_r": 0.4521
+      }
+    ],
+    "brfss_ext_top_non_core21": [
+      {
+        "feature": "Employment",
+        "pearson_r": 0.1953
+      },
+      {
+        "feature": "Weight_kg",
+        "pearson_r": 0.1831
+      },
+      {
+        "feature": "Arthritis",
+        "pearson_r": 0.1651
+      },
+      {
+        "feature": "DrinkAny30d",
+        "pearson_r": -0.1465
+      },
+      {
+        "feature": "KidneyDisease",
+        "pearson_r": 0.1385
+      },
+      {
+        "feature": "PoorHlth",
+        "pearson_r": 0.1207
+      },
+      {
+        "feature": "DiffAlone",
+        "pearson_r": 0.1039
+      },
+      {
+        "feature": "COPD",
+        "pearson_r": 0.1038
+      },
+      {
+        "feature": "DiffDress",
+        "pearson_r": 0.0996
+      },
+      {
+        "feature": "Children",
+        "pearson_r": -0.0995
+      },
+      {
+        "feature": "DiffConcentrate",
+        "pearson_r": 0.0738
+      },
+      {
+        "feature": "Depression",
+        "pearson_r": 0.0679
+      }
+    ]
+  },
+  "model_selection_diagnostics": {
+    "proportional_odds": {
+      "cosine_similarity": 0.998844,
+      "pearson_r": 0.998543,
+      "norm_beta_ge1": 0.976411,
+      "norm_beta_ge2": 0.997363
+    },
+    "prevalence_curves": {
+      "BMI": [
+        {
+          "bin": "(0.0, 18.5]",
+          "n": 2485,
+          "p1_pct": 0.93,
+          "p2_pct": 5.51,
+          "p_risk_pct": 6.44
+        },
+        {
+          "bin": "(18.5, 25.0]",
+          "n": 68803,
+          "p1_pct": 1.07,
+          "p2_pct": 6.21,
+          "p_risk_pct": 7.28
+        },
+        {
+          "bin": "(25.0, 30.0]",
+          "n": 72844,
+          "p1_pct": 1.81,
+          "p2_pct": 12.65,
+          "p_risk_pct": 14.46
+        },
+        {
+          "bin": "(30.0, 35.0]",
+          "n": 35704,
+          "p1_pct": 2.53,
+          "p2_pct": 21.12,
+          "p_risk_pct": 23.65
+        },
+        {
+          "bin": "(35.0, 40.0]",
+          "n": 13873,
+          "p1_pct": 3.27,
+          "p2_pct": 28.51,
+          "p_risk_pct": 31.78
+        },
+        {
+          "bin": "(40.0, 100.0]",
+          "n": 9235,
+          "p1_pct": 2.93,
+          "p2_pct": 34.2,
+          "p_risk_pct": 37.13
+        }
+      ],
+      "Age": [
+        {
+          "bin": "(0, 3]",
+          "n": 19581,
+          "p1_pct": 0.59,
+          "p2_pct": 2.2,
+          "p_risk_pct": 2.79
+        },
+        {
+          "bin": "(3, 6]",
+          "n": 39654,
+          "p1_pct": 1.26,
+          "p2_pct": 6.89,
+          "p_risk_pct": 8.15
+        },
+        {
+          "bin": "(6, 8]",
+          "n": 45769,
+          "p1_pct": 1.68,
+          "p2_pct": 12.94,
+          "p_risk_pct": 14.62
+        },
+        {
+          "bin": "(8, 10]",
+          "n": 52236,
+          "p1_pct": 2.15,
+          "p2_pct": 18.7,
+          "p_risk_pct": 20.85
+        },
+        {
+          "bin": "(10, 12]",
+          "n": 31792,
+          "p1_pct": 2.61,
+          "p2_pct": 21.51,
+          "p_risk_pct": 24.12
+        },
+        {
+          "bin": "(12, 13]",
+          "n": 13912,
+          "p1_pct": 2.63,
+          "p2_pct": 18.58,
+          "p_risk_pct": 21.21
+        }
+      ]
+    },
+    "decomposition": {
+      "linear_to_spline_bin_auc_delta": 0.005506,
+      "spline_to_lgbm4_bin_auc_delta": 0.003604,
+      "lgbm4_to_lgbm6_bin_auc_delta": -0.000851,
+      "lgbm4_to_blend_bin_auc_delta": 0.00011,
+      "linear_to_spline_logloss_delta": -0.006027,
+      "spline_to_lgbm4_logloss_delta": -0.003037,
+      "lgbm4_to_lgbm6_logloss_delta": 0.001351
+    },
+    "high_risk_class0_tail": {
+      "source_model": "8. Diverse Blend (L4+Spl+MLP)",
+      "per_class": {
+        "0": {
+          "mean": 0.1259,
+          "median": 0.0706,
+          "q25": 0.023,
+          "q75": 0.182,
+          "pct_gt_030": 12.37,
+          "pct_gt_050": 2.77
+        },
+        "1": {
+          "mean": 0.2659,
+          "median": 0.2359,
+          "q25": 0.1222,
+          "q75": 0.3927,
+          "pct_gt_030": 38.34,
+          "pct_gt_050": 12.53
+        },
+        "2": {
+          "mean": 0.3376,
+          "median": 0.324,
+          "q25": 0.1874,
+          "q75": 0.4749,
+          "pct_gt_030": 54.82,
+          "pct_gt_050": 21.15
+        }
+      }
+    },
+    "recommendations": {
+      "tier1_primary": [
+        {
+          "family": "Shallow Regularized GBDT (LightGBM / CatBoost / XGBoost)",
+          "config": "max_depth=3-5, num_leaves=15-31, min_child_samples=100-300, high L2/reg_lambda",
+          "why": "Captures mild pairwise interactions without memorizing 2.4% exact-X conflicting labels or high-noise Class 1."
+        },
+        {
+          "family": "Additive Spline / GAM Logistic (or EBM)",
+          "config": "SplineTransformer(n_knots=5, degree=3) + StandardScaler + L2 LogisticRegression",
+          "why": "Captures most of the non-linear gain over linear LR with zero interaction overfitting, strong probability calibration, and full interpretability."
+        }
+      ],
+      "tier2_complementary": [
+        {
+          "family": "Compact MLP / Tabular ResNet (with log1p + StandardScaler)",
+          "config": "2 hidden layers (64-32), dropout/early stopping, PreprocessorV2 neural_linear schema",
+          "why": "Adds architectural diversity for blending against trees; smooth decision boundaries help under heavy class overlap."
+        },
+        {
+          "family": "Diverse Probability Blend (Shallow GBDT + Spline GAM + MLP)",
+          "config": "Calibrated out-of-fold probability weights optimizing log_loss / Brier",
+          "why": "Lowest LogLoss/Brier and highest Bin-AUC in probe because errors are weakly correlated across linear-additive, tree, and neural families."
+        },
+        {
+          "family": "Binary / Ordinal Risk Framing (P(Y>=1), P(Y>=2))",
+          "config": "Continuous risk score calibrated via Platt/Isotonic with cost-sensitive threshold",
+          "why": "Proportional-odds cosine > 0.99 and LDA LD1 = 99.4% variance confirm risk lies on a single 1D axis."
+        }
+      ],
+      "excluded_or_deprioritized": [
+        {
+          "family": "Deep Unregularized Trees / High-Capacity RF / Deep GBDT (depth>=7)",
+          "why": "Overfits 1,834 exact-X conflicting label groups and noisy Class 1 without meaningful AUC gain over depth=4."
+        },
+        {
+          "family": "Euclidean k-NN / Distance-based Classifiers",
+          "why": "Balanced 3-class k-NN purity for Class 1 is ~35.8% (near 33.3% random); Silhouette on true Class 1 is negative."
+        },
+        {
+          "family": "Naive SMOTE / Aggressive Oversampling on Class 1",
+          "why": "Synthesizes points deep inside Class 0/2 overlap (86.8% of Class 1 points have negative Silhouette) and destroys calibration."
+        },
+        {
+          "family": "Standalone Flat 3-Class Argmax",
+          "why": "Collapses Class 1 recall to 0.0% because max P(Class 1) is overshadowed by Class 0/2 priors."
+        }
+      ]
+    }
+  },
+  "model_family_probe": [
+    {
+      "model": "1. Linear (Multinomial LR)",
+      "roc_auc_ovr": 0.780847,
+      "pr_auc_class1": 0.03648,
+      "pr_auc_class2": 0.398944,
+      "log_loss": 0.402284,
+      "bin_roc_auc": 0.815175,
+      "bin_macro_f1": 0.67819,
+      "bin_macro_f1_thresh": 0.27,
+      "bin_pos_f1": 0.478902,
+      "bin_pos_f1_thresh": 0.21,
+      "brier_bin": 0.109019,
+      "ece_bin": 0.014842,
+      "fit_time_sec": 0.726
+    },
+    {
+      "model": "2. Additive Spline LR",
+      "roc_auc_ovr": 0.786724,
+      "pr_auc_class1": 0.039774,
+      "pr_auc_class2": 0.422017,
+      "log_loss": 0.396257,
+      "bin_roc_auc": 0.820681,
+      "bin_macro_f1": 0.684346,
+      "bin_macro_f1_thresh": 0.3,
+      "bin_pos_f1": 0.487933,
+      "bin_pos_f1_thresh": 0.24,
+      "brier_bin": 0.106938,
+      "ece_bin": 0.008995,
+      "fit_time_sec": 6.401
+    },
+    {
+      "model": "3. LGBM Stumps (depth=1)",
+      "roc_auc_ovr": 0.785698,
+      "pr_auc_class1": 0.039321,
+      "pr_auc_class2": 0.420279,
+      "log_loss": 0.396921,
+      "bin_roc_auc": 0.820052,
+      "bin_macro_f1": 0.68443,
+      "bin_macro_f1_thresh": 0.28,
+      "bin_pos_f1": 0.487501,
+      "bin_pos_f1_thresh": 0.23,
+      "brier_bin": 0.106973,
+      "ece_bin": 0.008331,
+      "fit_time_sec": 1.869
+    },
+    {
+      "model": "4. LGBM Shallow (depth=4)",
+      "roc_auc_ovr": 0.787536,
+      "pr_auc_class1": 0.037687,
+      "pr_auc_class2": 0.432493,
+      "log_loss": 0.39322,
+      "bin_roc_auc": 0.824285,
+      "bin_macro_f1": 0.686977,
+      "bin_macro_f1_thresh": 0.29,
+      "bin_pos_f1": 0.492524,
+      "bin_pos_f1_thresh": 0.24,
+      "brier_bin": 0.105934,
+      "ece_bin": 0.002416,
+      "fit_time_sec": 3.633
+    },
+    {
+      "model": "5. LGBM Deep (depth=6)",
+      "roc_auc_ovr": 0.783605,
+      "pr_auc_class1": 0.03526,
+      "pr_auc_class2": 0.430187,
+      "log_loss": 0.394571,
+      "bin_roc_auc": 0.823434,
+      "bin_macro_f1": 0.687229,
+      "bin_macro_f1_thresh": 0.3,
+      "bin_pos_f1": 0.49165,
+      "bin_pos_f1_thresh": 0.24,
+      "brier_bin": 0.106154,
+      "ece_bin": 0.003693,
+      "fit_time_sec": 3.835
+    },
+    {
+      "model": "6. Ordinal LGBM (depth=4)",
+      "roc_auc_ovr": 0.771506,
+      "pr_auc_class1": 0.031741,
+      "pr_auc_class2": 0.432644,
+      "log_loss": 0.403284,
+      "bin_roc_auc": 0.824029,
+      "bin_macro_f1": 0.68693,
+      "bin_macro_f1_thresh": 0.3,
+      "bin_pos_f1": 0.492969,
+      "bin_pos_f1_thresh": 0.25,
+      "brier_bin": 0.105997,
+      "ece_bin": 0.002292,
+      "fit_time_sec": 2.16
+    },
+    {
+      "model": "7. MLP (64-32, scaled)",
+      "roc_auc_ovr": 0.78473,
+      "pr_auc_class1": 0.035791,
+      "pr_auc_class2": 0.426988,
+      "log_loss": 0.395344,
+      "bin_roc_auc": 0.822502,
+      "bin_macro_f1": 0.687001,
+      "bin_macro_f1_thresh": 0.31,
+      "bin_pos_f1": 0.489963,
+      "bin_pos_f1_thresh": 0.26,
+      "brier_bin": 0.106424,
+      "ece_bin": 0.005581,
+      "fit_time_sec": 5.979
+    },
+    {
+      "model": "8. Diverse Blend (L4+Spl+MLP)",
+      "roc_auc_ovr": 0.78931,
+      "pr_auc_class1": 0.039097,
+      "pr_auc_class2": 0.432089,
+      "log_loss": 0.39302,
+      "bin_roc_auc": 0.824395,
+      "bin_macro_f1": 0.687743,
+      "bin_macro_f1_thresh": 0.29,
+      "bin_pos_f1": 0.492568,
+      "bin_pos_f1_thresh": 0.24,
+      "brier_bin": 0.105943,
+      "ece_bin": 0.003828,
+      "fit_time_sec": 0.0
+    }
+  ],
+  "artifacts": {
+    "csv_files": [
+      "/home/leduc1009/Data_Mining/reports/v2/eda/label_distribution_audit.csv",
+      "/home/leduc1009/Data_Mining/reports/v2/eda/distance_geometry_audit.csv",
+      "/home/leduc1009/Data_Mining/reports/v2/eda/feature_correlation_mi_vif.csv",
+      "/home/leduc1009/Data_Mining/reports/v2/eda/feature_distribution_profile.csv",
+      "/home/leduc1009/Data_Mining/reports/v2/eda/proportional_odds_audit.csv",
+      "/home/leduc1009/Data_Mining/reports/v2/eda/model_family_probe.csv"
+    ],
+    "figures": [
+      "/home/leduc1009/Data_Mining/reports/v2/figures/data_label_and_noise_audit.png",
+      "/home/leduc1009/Data_Mining/reports/v2/figures/data_distance_and_overlap.png",
+      "/home/leduc1009/Data_Mining/reports/v2/figures/data_correlation_and_structure.png",
+      "/home/leduc1009/Data_Mining/reports/v2/figures/model_selection_diagnostics.png"
+    ]
+  }
+}

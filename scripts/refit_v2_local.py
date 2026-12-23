@@ -110,13 +110,13 @@ def _fit_member(
         skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
         oof = np.zeros((len(y_train), 3), dtype=np.float64)
         for tr_i, va_i in skf.split(X_train, y_train):
-            pr = PreprocessorV2(schema="neural_linear", groups=("G0", "G1", "G2"))
+            pr = PreprocessorV2(schema="neural_linear", feature_groups=("G0", "G1", "G2"))
             Xtr = pr.fit_transform(X_train.iloc[tr_i].reset_index(drop=True), y_train[tr_i])
             Xva = pr.transform(X_train.iloc[va_i].reset_index(drop=True))
             clf = LogisticRegression(C=best_c, max_iter=400, random_state=42)
             clf.fit(Xtr, y_train[tr_i])
             oof[va_i] = sanitize_proba(clf.predict_proba(Xva))
-        prep_full = PreprocessorV2(schema="neural_linear", groups=("G0", "G1", "G2"))
+        prep_full = PreprocessorV2(schema="neural_linear", feature_groups=("G0", "G1", "G2"))
         X_full = prep_full.fit_transform(X_train, y_train)
         clf_full = LogisticRegression(C=best_c, max_iter=400, random_state=42)
         clf_full.fit(X_full, y_train)
@@ -284,25 +284,27 @@ def _fit_member(
         skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
         oof = np.zeros((len(y_train), 3), dtype=np.float64)
         for tr_i, va_i in skf.split(X_train, y_train):
-            pr = PreprocessorV2(schema=schema, groups=eff_groups, te_m=100.0, random_state=42)
-            Xtr = (
-                pr.fit_transform_oof(
-                    X_train.iloc[tr_i].reset_index(drop=True), y_train[tr_i], n_splits=4
-                )
-                if "G3" in eff_groups
-                else pr.fit_transform(X_train.iloc[tr_i].reset_index(drop=True), y_train[tr_i])
+            pr = PreprocessorV2(
+                schema=schema,
+                feature_groups=eff_groups,
+                te_smoothing=100.0,
+                te_n_splits=4,
+                random_state=42,
             )
+            Xtr = pr.fit_transform(X_train.iloc[tr_i].reset_index(drop=True), y_train[tr_i])
             est = _fit_single_est(Xtr, y_train[tr_i], seed=42)
             tmp_m = V2BaseMember(model_name, strategy, pr, [est], cat_cols=cat_cols)
             oof[va_i] = tmp_m.predict_proba(X_train.iloc[va_i].reset_index(drop=True))
 
     # 2. Refit final authoritative full-train member on 100% of train.parquet
-    prep_full = PreprocessorV2(schema=schema, groups=eff_groups, te_m=100.0, random_state=42)
-    X_full = (
-        prep_full.fit_transform_oof(X_train, y_train, n_splits=5)
-        if "G3" in eff_groups
-        else prep_full.fit_transform(X_train, y_train)
+    prep_full = PreprocessorV2(
+        schema=schema,
+        feature_groups=eff_groups,
+        te_smoothing=100.0,
+        te_n_splits=5,
+        random_state=42,
     )
+    X_full = prep_full.fit_transform(X_train, y_train)
     ests = [_fit_single_est(X_full, y_train, seed=s) for s in seeds]
     member = V2BaseMember(model_name, strategy, prep_full, ests, cat_cols=cat_cols)
     return member, oof

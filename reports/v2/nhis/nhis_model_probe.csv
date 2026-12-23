@@ -1,0 +1,6 @@
+model,roc_auc_ovr,pr_auc_class1,pr_auc_class2,log_loss,bin_roc_auc,bin_macro_f1,bin_pos_f1,brier_bin,fit_time_sec
+1. Linear (Multinomial LR),0.7918,0.184,0.3708,0.5253,0.8129,0.694,0.5308,0.1268,6.95
+2. Additive Spline LR,0.8004,0.1926,0.3858,0.5166,0.8216,0.7035,0.5429,0.124,35.61
+3. LGBM Shallow (depth=4),0.8049,0.1979,0.3956,0.5114,0.8263,0.7071,0.5482,0.1225,10.4
+4. LGBM Deep (depth=6),0.8042,0.1954,0.3936,0.5122,0.8259,0.7064,0.5473,0.1227,12.54
+5. Blend (LGBM4 + Spline),0.8047,0.1976,0.3941,0.512,0.8257,0.7072,0.5473,0.1227,0.0
