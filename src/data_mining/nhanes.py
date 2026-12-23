@@ -834,9 +834,7 @@ def plot_nhanes_discordance(
             )
     fig.colorbar(im, ax=axes[1], fraction=0.046, pad=0.04)
 
-    cycle_names = sorted(
-        c for c in rates_df["cycle"].unique().tolist() if c != "pooled"
-    )
+    cycle_names = sorted(c for c in rates_df["cycle"].unique().tolist() if c != "pooled")
     span = (
         f"{cycle_names[0].split('-')[0]}–{cycle_names[-1].split('-')[1]}, {len(cycle_names)} Cycles"
         if cycle_names

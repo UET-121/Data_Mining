@@ -104,7 +104,9 @@ NHIS_FEATURE_COLS: list[str] = [
 
 def assert_no_nhis_leak(feature_cols: Sequence[str]) -> None:
     """Raise ValueError if a feature list includes target or forbidden NHIS diabetes items."""
-    bad = sorted(c for c in feature_cols if c in NHIS_LEAK_DENYLIST or c.startswith(("DIB", "PREDIB")))
+    bad = sorted(
+        c for c in feature_cols if c in NHIS_LEAK_DENYLIST or c.startswith(("DIB", "PREDIB"))
+    )
     if bad:
         raise ValueError(f"Leakage columns detected in NHIS feature list: {bad}")
 
@@ -344,7 +346,9 @@ def _compute_mahalanobis_dict(X: pd.DataFrame, y: np.ndarray) -> dict[str, float
     }
 
 
-def _eval_probs_nhis(name: str, y_true: np.ndarray, P: np.ndarray, fit_sec: float) -> dict[str, Any]:
+def _eval_probs_nhis(
+    name: str, y_true: np.ndarray, P: np.ndarray, fit_sec: float
+) -> dict[str, Any]:
     P_c = np.clip(P, 1e-7, 1.0)
     P_c /= P_c.sum(axis=1, keepdims=True)
     auc_ovr = float(roc_auc_score(y_true, P_c, multi_class="ovr", average="macro"))
@@ -461,7 +465,10 @@ def run_nhis_validation(
     nn = NearestNeighbors(n_neighbors=16, metric="euclidean", n_jobs=4).fit(Z_bal)
     nbr_y = y_bal[nn.kneighbors(Z_bal)[1][:, 1:]]
     knn_bal = {
-        str(c): {f"nbr_c{k}_pct": round(float((nbr_y[y_bal == c] == k).mean() * 100.0), 2) for k in CLASS_IDS}
+        str(c): {
+            f"nbr_c{k}_pct": round(float((nbr_y[y_bal == c] == k).mean() * 100.0), 2)
+            for k in CLASS_IDS
+        }
         for c in CLASS_IDS
     }
     sil = silhouette_samples(Z_bal, y_bal, metric="euclidean")
@@ -588,9 +595,31 @@ def _plot_nhis_overview(
     # Panel A: Yearly Class 1 & Class 2 prevalence (%)
     ax = axes[0]
     yrs = yr_df["survey_year"].to_numpy()
-    ax.plot(yrs, yr_df["pct_c1_unwt"], marker="o", linewidth=2.2, color="#E69F00", label="Class 1 (Pre, unwt)")
-    ax.plot(yrs, yr_df["pct_c2_unwt"], marker="s", linewidth=2.2, color="#D55E00", label="Class 2 (Diab, unwt)")
-    ax.plot(yrs, yr_df["pct_c1_wt"], marker="o", linestyle="--", color="#E69F00", alpha=0.65, label="Class 1 (wt)")
+    ax.plot(
+        yrs,
+        yr_df["pct_c1_unwt"],
+        marker="o",
+        linewidth=2.2,
+        color="#E69F00",
+        label="Class 1 (Pre, unwt)",
+    )
+    ax.plot(
+        yrs,
+        yr_df["pct_c2_unwt"],
+        marker="s",
+        linewidth=2.2,
+        color="#D55E00",
+        label="Class 2 (Diab, unwt)",
+    )
+    ax.plot(
+        yrs,
+        yr_df["pct_c1_wt"],
+        marker="o",
+        linestyle="--",
+        color="#E69F00",
+        alpha=0.65,
+        label="Class 1 (wt)",
+    )
     ax.axhline(1.83, color="#0072B2", linestyle=":", linewidth=1.2, label="BRFSS Track A C1 (1.8%)")
     for x_v, y1_v, y2_v in zip(yrs, yr_df["pct_c1_unwt"], yr_df["pct_c2_unwt"]):
         if (y2_v - y1_v) < 1.2:
@@ -600,7 +629,9 @@ def _plot_nhis_overview(
     ax.set_xticks(yrs)
     ax.set_ylim(0, max(float(yr_df["pct_c2_unwt"].max()), float(yr_df["pct_c1_unwt"].max())) + 3.0)
     ax.set_ylabel("Prevalence (%)")
-    ax.set_title("A. NHIS 2019–2024 Yearly Prevalence\nTrue C1 = (DIBEV_A=2 & PREDIB_A=1)", fontweight="bold")
+    ax.set_title(
+        "A. NHIS 2019–2024 Yearly Prevalence\nTrue C1 = (DIBEV_A=2 & PREDIB_A=1)", fontweight="bold"
+    )
     ax.legend(frameon=False, fontsize=7.6, loc="upper left")
     ax.grid(alpha=0.25)
 
@@ -615,9 +646,36 @@ def _plot_nhis_overview(
     ax.barh(yp, p1, left=p0, color="#E69F00", label="Nbr: C1")
     ax.barh(yp, p2, left=np.array(p0) + np.array(p1), color="#D55E00", label="Nbr: C2")
     for idx in range(3):
-        ax.text(p0[idx] / 2, idx, f"{p0[idx]:.0f}%", va="center", ha="center", color="white", fontweight="bold", fontsize=8.5)
-        ax.text(p0[idx] + p1[idx] / 2, idx, f"{p1[idx]:.0f}%", va="center", ha="center", color="black", fontweight="bold", fontsize=8.5)
-        ax.text(p0[idx] + p1[idx] + p2[idx] / 2, idx, f"{p2[idx]:.0f}%", va="center", ha="center", color="white", fontweight="bold", fontsize=8.5)
+        ax.text(
+            p0[idx] / 2,
+            idx,
+            f"{p0[idx]:.0f}%",
+            va="center",
+            ha="center",
+            color="white",
+            fontweight="bold",
+            fontsize=8.5,
+        )
+        ax.text(
+            p0[idx] + p1[idx] / 2,
+            idx,
+            f"{p1[idx]:.0f}%",
+            va="center",
+            ha="center",
+            color="black",
+            fontweight="bold",
+            fontsize=8.5,
+        )
+        ax.text(
+            p0[idx] + p1[idx] + p2[idx] / 2,
+            idx,
+            f"{p2[idx]:.0f}%",
+            va="center",
+            ha="center",
+            color="white",
+            fontweight="bold",
+            fontsize=8.5,
+        )
     ax.set_yticks(yp)
     ax.set_yticklabels(cats)
     ax.invert_yaxis()
@@ -633,7 +691,11 @@ def _plot_nhis_overview(
     ax = axes[2]
     names = [m.split(". ", 1)[1] for m in probe_df["model"]]
     y_pos = np.arange(len(names))
-    bars = ax.barh(y_pos, probe_df["bin_roc_auc"], color=["#6C757D", "#009E73", "#0072B2", "#E69F00", "#D55E00"])
+    bars = ax.barh(
+        y_pos,
+        probe_df["bin_roc_auc"],
+        color=["#6C757D", "#009E73", "#0072B2", "#E69F00", "#D55E00"],
+    )
     for bar, (_, r) in zip(bars, probe_df.iterrows()):
         w = bar.get_width()
         ax.text(
@@ -648,7 +710,9 @@ def _plot_nhis_overview(
     ax.invert_yaxis()
     ax.set_xlim(0.75, 0.86)
     ax.set_xlabel("Binary At-Risk ROC-AUC (5-Fold HHX GroupCV)")
-    ax.set_title("C. NHIS Model-Family Probe\nPR1 rises with 9.2% prior, AUC unchanged", fontweight="bold")
+    ax.set_title(
+        "C. NHIS Model-Family Probe\nPR1 rises with 9.2% prior, AUC unchanged", fontweight="bold"
+    )
     ax.grid(axis="x", alpha=0.25)
 
     fig.suptitle(
