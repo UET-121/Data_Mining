@@ -64,6 +64,7 @@ from data_mining.config import (
     TARGET_COL,
 )
 from data_mining.features_v2 import PreprocessorV2
+from data_mining.paths import to_repo_relative
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -1944,7 +1945,7 @@ def main() -> None:
         "model_family_probe": probe_df.to_dict(orient="records"),
         "artifacts": {
             "csv_files": [
-                str(args.output_dir / name)
+                to_repo_relative(args.output_dir / name)
                 for name in (
                     "label_distribution_audit.csv",
                     "distance_geometry_audit.csv",
@@ -1954,7 +1955,7 @@ def main() -> None:
                     "model_family_probe.csv",
                 )
             ],
-            "figures": [str(p) for p in fig_paths],
+            "figures": [to_repo_relative(p) for p in fig_paths],
         },
     }
     summary_path = args.output_dir / "label_distance_corr_summary.json"

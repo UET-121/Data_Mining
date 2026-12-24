@@ -26,6 +26,7 @@ import numpy as np
 import pandas as pd
 
 from data_mining.config import DATA_PROCESSED_DIR, DATA_RAW_DIR, REPORTS_DIR
+from data_mining.paths import to_repo_relative
 
 NHANES_V3_CYCLES: tuple[str, ...] = (
     "2005-2006",
@@ -1359,7 +1360,7 @@ def build_nhanes_v3_datasets(
         "attrition_v3c_holdout": _demographic_attrition_smd(
             all_df.loc[hold_mask_full], (c_elig & hold_mask_full)[hold_mask_full].to_numpy()
         ),
-        "output_dir": str(out_dir),
+        "output_dir": to_repo_relative(out_dir),
     }
     _write_json_atomic(audit, audit_path)
     _build_hba1c_assay_audit(

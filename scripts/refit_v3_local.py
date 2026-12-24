@@ -36,6 +36,7 @@ from data_mining.distributional_v3 import (
     aggregate_5fold_committee_probs,
 )
 from data_mining.nhanes_clinical_v3 import ALLOWED_FEATURES_V3_C
+from data_mining.paths import to_repo_relative
 from data_mining.training_v3 import (
     FAIRNESS_PAIRS_V3,
     build_fairness_group_df,
@@ -185,8 +186,8 @@ def main() -> int:
             "cpu_count": os.cpu_count(),
             "python": platform.python_version(),
         },
-        "bundle_dir": str(V3_BUNDLE_DIR),
-        "bundle_manifest_path": str(manifest_path),
+        "bundle_dir": to_repo_relative(V3_BUNDLE_DIR),
+        "bundle_manifest_path": to_repo_relative(manifest_path),
         "n_active_boosters": n_boosters,
         "check1_exact_native_artifact_parity": {
             "n_rows": len(sample_200),

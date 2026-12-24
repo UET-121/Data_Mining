@@ -23,6 +23,7 @@ import numpy as np
 import pandas as pd
 
 from data_mining.config import DATA_PROCESSED_DIR, DATA_RAW_DIR, REPORTS_DIR, TARGET_COL
+from data_mining.paths import to_repo_relative
 
 
 def _map_age_to_brfss(age_years: np.ndarray) -> np.ndarray:
@@ -826,7 +827,7 @@ def build_nhis_v3_datasets(
             pd.concat(raw_hold_parts, ignore_index=True), np.concatenate(keep_hold_parts)
         ),
         "partial_excluded_from_core": list(PARTIAL_SENSITIVITY_FEATURES_V3_A),
-        "output_dir": str(out_dir),
+        "output_dir": to_repo_relative(out_dir),
     }
     _write_json_atomic(audit, report_dir / "nhis_schema_audit.json")
     return audit

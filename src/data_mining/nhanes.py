@@ -35,6 +35,7 @@ from data_mining.config import (
     REPORTS_DIR,
 )
 from data_mining.evaluate import nested_cv_threshold_evaluation
+from data_mining.paths import to_repo_relative
 
 V2_FIGURES_DIR: Path = REPORTS_DIR / "v2" / "figures"
 
@@ -521,7 +522,7 @@ def build_nhanes_clean_dataset(
 
     meta = {
         "cycles": list(cycles),
-        "output_file": str(out_path),
+        "output_file": to_repo_relative(out_path),
         "rows_total_adults": len(df),
         "cycle_stats": cycle_stats,
     }

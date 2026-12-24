@@ -40,6 +40,7 @@ from data_mining.config import (
     REPORTS_DIR,
     TARGET_COL,
 )
+from data_mining.paths import resolve_repo_path, to_repo_relative
 
 # --------------------------------------------------------------------------- schema & denylist
 DENYLIST_PREFIXES: tuple[str, ...] = (
@@ -639,8 +640,8 @@ def process_brfss_year(
 
     return {
         "year": int(year),
-        "raw_file": str(raw_path),
-        "output_file": str(out_path),
+        "raw_file": to_repo_relative(raw_path),
+        "output_file": to_repo_relative(out_path),
         "output_size_mb": round(out_path.stat().st_size / (1024 * 1024), 2),
         "rows_in": int(rows_in),
         "rows_dropped_invalid_target": int(rows_dropped_target),
@@ -712,7 +713,7 @@ def build_extended_clean_dataset(
 
     return {
         "years": req_years,
-        "output_file": str(out_path),
+        "output_file": to_repo_relative(out_path),
         "output_size_mb": round(out_path.stat().st_size / (1024 * 1024), 2),
         "deduplication": dedup_stats,
         "conflict_groups": int(n_conflict_groups),
@@ -1120,8 +1121,8 @@ def run_python_gold_etl(
             f"Years {overlap} overlap Track A/B1 (2015) or Track B2 (2021) and are excluded."
         )
 
-    in_path = Path(in_str.removeprefix("file://"))
-    out_path = Path(out_str.removeprefix("file://"))
+    in_path = resolve_repo_path(in_str)
+    out_path = resolve_repo_path(out_str)
     report_dir = Path(report_dir)
     report_dir.mkdir(parents=True, exist_ok=True)
 
@@ -1190,8 +1191,8 @@ def run_python_gold_etl(
         "backend": "python",
         "spark_version": None,
         "master": "local-python",
-        "input_uri": in_path.resolve().as_uri(),
-        "gold_output_uri": gold_root.resolve().as_uri(),
+        "input_uri": to_repo_relative(in_path),
+        "gold_output_uri": to_repo_relative(gold_root),
         "years": req_years,
         "rows_before_cross_year_dedup": n_before,
         "rows_after_cross_year_dedup": n_after,

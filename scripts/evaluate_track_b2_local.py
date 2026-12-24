@@ -36,6 +36,7 @@ from data_mining.decision_v2 import (
     sanitize_proba,
 )
 from data_mining.evaluate import compute_metrics
+from data_mining.paths import to_repo_relative
 
 B2_CSV_PATH: Path = DATA_RAW_DIR / "diabetes_012_health_indicators_BRFSS2021.csv"
 
@@ -216,7 +217,7 @@ def evaluate_bundle_on_b2(
     m_em["ece"] = compute_ece(y_2021, proba_em)
 
     return {
-        "bundle_path": str(bundle_path),
+        "bundle_path": to_repo_relative(bundle_path),
         "model_version": bundle["model_version"],
         "decision_rule": rule,
         "primary_unadjusted": m_unadj,

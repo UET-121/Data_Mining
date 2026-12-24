@@ -1331,18 +1331,18 @@
   ],
   "artifacts": {
     "csv_files": [
-      "/home/leduc1009/Data_Mining/reports/v2/eda/label_distribution_audit.csv",
-      "/home/leduc1009/Data_Mining/reports/v2/eda/distance_geometry_audit.csv",
-      "/home/leduc1009/Data_Mining/reports/v2/eda/feature_correlation_mi_vif.csv",
-      "/home/leduc1009/Data_Mining/reports/v2/eda/feature_distribution_profile.csv",
-      "/home/leduc1009/Data_Mining/reports/v2/eda/proportional_odds_audit.csv",
-      "/home/leduc1009/Data_Mining/reports/v2/eda/model_family_probe.csv"
+      "reports/v2/eda/label_distribution_audit.csv",
+      "reports/v2/eda/distance_geometry_audit.csv",
+      "reports/v2/eda/feature_correlation_mi_vif.csv",
+      "reports/v2/eda/feature_distribution_profile.csv",
+      "reports/v2/eda/proportional_odds_audit.csv",
+      "reports/v2/eda/model_family_probe.csv"
     ],
     "figures": [
-      "/home/leduc1009/Data_Mining/reports/v2/figures/data_label_and_noise_audit.png",
-      "/home/leduc1009/Data_Mining/reports/v2/figures/data_distance_and_overlap.png",
-      "/home/leduc1009/Data_Mining/reports/v2/figures/data_correlation_and_structure.png",
-      "/home/leduc1009/Data_Mining/reports/v2/figures/model_selection_diagnostics.png"
+      "reports/v2/figures/data_label_and_noise_audit.png",
+      "reports/v2/figures/data_distance_and_overlap.png",
+      "reports/v2/figures/data_correlation_and_structure.png",
+      "reports/v2/figures/model_selection_diagnostics.png"
     ]
   }
 }

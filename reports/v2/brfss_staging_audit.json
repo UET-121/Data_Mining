@@ -52,8 +52,8 @@
   "years": {
     "2011": {
       "year": 2011,
-      "raw_file": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\data\\raw\\brfss\\2011\\LLCP2011.XPT",
-      "output_file": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\data\\processed\\brfss_staging\\brfss_2011.parquet",
+      "raw_file": "data/raw/brfss/2011/LLCP2011.XPT",
+      "output_file": "data/processed/brfss_staging/brfss_2011.parquet",
       "output_size_mb": 10.93,
       "rows_in": 506467,
       "rows_dropped_invalid_target": 1937,
@@ -152,8 +152,8 @@
     },
     "2013": {
       "year": 2013,
-      "raw_file": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\data\\raw\\brfss\\2013\\LLCP2013.XPT",
-      "output_file": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\data\\processed\\brfss_staging\\brfss_2013.parquet",
+      "raw_file": "data/raw/brfss/2013/LLCP2013.XPT",
+      "output_file": "data/processed/brfss_staging/brfss_2013.parquet",
       "output_size_mb": 11.66,
       "rows_in": 491773,
       "rows_dropped_invalid_target": 831,
@@ -250,8 +250,8 @@
     },
     "2015": {
       "year": 2015,
-      "raw_file": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\data\\raw\\2015.csv",
-      "output_file": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\data\\processed\\brfss_staging\\brfss_2015.parquet",
+      "raw_file": "data/raw/2015.csv",
+      "output_file": "data/processed/brfss_staging/brfss_2015.parquet",
       "output_size_mb": 10.38,
       "rows_in": 441456,
       "rows_dropped_invalid_target": 798,
@@ -348,8 +348,8 @@
     },
     "2017": {
       "year": 2017,
-      "raw_file": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\data\\raw\\brfss\\2017\\LLCP2017.XPT",
-      "output_file": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\data\\processed\\brfss_staging\\brfss_2017.parquet",
+      "raw_file": "data/raw/brfss/2017/LLCP2017.XPT",
+      "output_file": "data/processed/brfss_staging/brfss_2017.parquet",
       "output_size_mb": 10.59,
       "rows_in": 450016,
       "rows_dropped_invalid_target": 797,
@@ -446,8 +446,8 @@
     },
     "2019": {
       "year": 2019,
-      "raw_file": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\data\\raw\\brfss\\2019\\LLCP2019.XPT",
-      "output_file": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\data\\processed\\brfss_staging\\brfss_2019.parquet",
+      "raw_file": "data/raw/brfss/2019/LLCP2019.XPT",
+      "output_file": "data/processed/brfss_staging/brfss_2019.parquet",
       "output_size_mb": 9.99,
       "rows_in": 418268,
       "rows_dropped_invalid_target": 845,
@@ -544,8 +544,8 @@
     },
     "2023": {
       "year": 2023,
-      "raw_file": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\data\\raw\\brfss\\2023\\LLCP2023.XPT",
-      "output_file": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\data\\processed\\brfss_staging\\brfss_2023.parquet",
+      "raw_file": "data/raw/brfss/2023/LLCP2023.XPT",
+      "output_file": "data/processed/brfss_staging/brfss_2023.parquet",
       "output_size_mb": 9.88,
       "rows_in": 433323,
       "rows_dropped_invalid_target": 984,
@@ -652,7 +652,7 @@
       2019,
       2023
     ],
-    "output_file": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\data\\processed\\brfss_staging\\brfss_extended_clean.parquet",
+    "output_file": "data/processed/brfss_staging/brfss_extended_clean.parquet",
     "output_size_mb": 50.23,
     "deduplication": {
       "rows_before": 2292901,

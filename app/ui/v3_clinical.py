@@ -30,6 +30,7 @@ from data_mining.nhanes_clinical_v3 import (
     ALLOWED_FEATURES_V3_C,
     compute_clinical_derived_features,
 )
+from data_mining.paths import join_relative_posix
 
 V3_UNIT_MGDL = "mg/dL (chuẩn NHANES / Mỹ)"
 V3_UNIT_MMOLL = "mmol/L (phổ biến tại Việt Nam)"
@@ -493,8 +494,20 @@ def format_v3_feature_value(col: str, value: float | None) -> str:
 
 
 def is_v3_bundle_available() -> bool:
-    """Kiểm tra tệp manifest của bundle V3-C có sẵn trên đĩa hay không."""
-    return (V3_BUNDLE_DIR / V3_MANIFEST_FILENAME).is_file()
+    """Kiểm tra manifest và toàn bộ tệp trọng số/nền của bundle V3-C có sẵn trên đĩa."""
+    manifest_path = V3_BUNDLE_DIR / V3_MANIFEST_FILENAME
+    if not manifest_path.is_file():
+        return False
+    if not (V3_BUNDLE_DIR / "shap_background.parquet").is_file():
+        return False
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    files = manifest.get("files", {})
+    if not isinstance(files, dict) or not files:
+        return False
+    return all(join_relative_posix(V3_BUNDLE_DIR, rel_path).is_file() for rel_path in files)
 
 
 @st.cache_resource(show_spinner="Đang tải Model V3-C (48 mô hình GBDT chuẩn NHANES)...")

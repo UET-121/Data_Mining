@@ -19,32 +19,32 @@ uv run python scripts/analyze_data_structure_and_models.py
 
 ### Đầu ra được sinh tự động
 - **Báo cáo tổng hợp đa nguồn (`reports/v2/eda/`):**
-  - [label_distance_corr_summary.json](file:///home/leduc1009/Data_Mining/reports/v2/eda/label_distance_corr_summary.json)
-  - [label_distribution_audit.csv](file:///home/leduc1009/Data_Mining/reports/v2/eda/label_distribution_audit.csv)
-  - [distance_geometry_audit.csv](file:///home/leduc1009/Data_Mining/reports/v2/eda/distance_geometry_audit.csv)
-  - [feature_correlation_mi_vif.csv](file:///home/leduc1009/Data_Mining/reports/v2/eda/feature_correlation_mi_vif.csv)
-  - [feature_distribution_profile.csv](file:///home/leduc1009/Data_Mining/reports/v2/eda/feature_distribution_profile.csv)
-  - [proportional_odds_audit.csv](file:///home/leduc1009/Data_Mining/reports/v2/eda/proportional_odds_audit.csv)
-  - [model_family_probe.csv](file:///home/leduc1009/Data_Mining/reports/v2/eda/model_family_probe.csv)
+  - [label_distance_corr_summary.json](../reports/v2/eda/label_distance_corr_summary.json)
+  - [label_distribution_audit.csv](../reports/v2/eda/label_distribution_audit.csv)
+  - [distance_geometry_audit.csv](../reports/v2/eda/distance_geometry_audit.csv)
+  - [feature_correlation_mi_vif.csv](../reports/v2/eda/feature_correlation_mi_vif.csv)
+  - [feature_distribution_profile.csv](../reports/v2/eda/feature_distribution_profile.csv)
+  - [proportional_odds_audit.csv](../reports/v2/eda/proportional_odds_audit.csv)
+  - [model_family_probe.csv](../reports/v2/eda/model_family_probe.csv)
 - **Kiểm định NHANES 2005–2023 (`reports/v2/nhanes/`):**
-  - [nhanes_validation_summary.json](file:///home/leduc1009/Data_Mining/reports/v2/nhanes/nhanes_validation_summary.json)
-  - [undiagnosed_rates_by_cycle.csv](file:///home/leduc1009/Data_Mining/reports/v2/nhanes/undiagnosed_rates_by_cycle.csv)
-  - [nhanes_signal_ceiling.csv](file:///home/leduc1009/Data_Mining/reports/v2/nhanes/nhanes_signal_ceiling.csv)
+  - [nhanes_validation_summary.json](../reports/v2/nhanes/nhanes_validation_summary.json)
+  - [undiagnosed_rates_by_cycle.csv](../reports/v2/nhanes/undiagnosed_rates_by_cycle.csv)
+  - [nhanes_signal_ceiling.csv](../reports/v2/nhanes/nhanes_signal_ceiling.csv)
 - **Kiểm định NHIS 2019–2024 (`reports/v2/nhis/`):**
-  - [nhis_validation_summary.json](file:///home/leduc1009/Data_Mining/reports/v2/nhis/nhis_validation_summary.json)
-  - [nhis_yearly_distribution.csv](file:///home/leduc1009/Data_Mining/reports/v2/nhis/nhis_yearly_distribution.csv)
-  - [nhis_feature_separability.csv](file:///home/leduc1009/Data_Mining/reports/v2/nhis/nhis_feature_separability.csv)
-  - [nhis_model_probe.csv](file:///home/leduc1009/Data_Mining/reports/v2/nhis/nhis_model_probe.csv)
+  - [nhis_validation_summary.json](../reports/v2/nhis/nhis_validation_summary.json)
+  - [nhis_yearly_distribution.csv](../reports/v2/nhis/nhis_yearly_distribution.csv)
+  - [nhis_feature_separability.csv](../reports/v2/nhis/nhis_feature_separability.csv)
+  - [nhis_model_probe.csv](../reports/v2/nhis/nhis_model_probe.csv)
 - **Biểu đồ trực quan (`reports/v2/figures/`):**
-  - [data_label_and_noise_audit.png](file:///home/leduc1009/Data_Mining/reports/v2/figures/data_label_and_noise_audit.png)
-  - [data_distance_and_overlap.png](file:///home/leduc1009/Data_Mining/reports/v2/figures/data_distance_and_overlap.png)
-  - [data_correlation_and_structure.png](file:///home/leduc1009/Data_Mining/reports/v2/figures/data_correlation_and_structure.png)
-  - [model_selection_diagnostics.png](file:///home/leduc1009/Data_Mining/reports/v2/figures/model_selection_diagnostics.png)
-  - [nhanes_self_report_vs_lab.png](file:///home/leduc1009/Data_Mining/reports/v2/figures/nhanes_self_report_vs_lab.png)
-  - [nhanes_signal_ceiling.png](file:///home/leduc1009/Data_Mining/reports/v2/figures/nhanes_signal_ceiling.png)
-  - [nhis_overview_and_separability.png](file:///home/leduc1009/Data_Mining/reports/v2/figures/nhis_overview_and_separability.png)
+  - [data_label_and_noise_audit.png](../reports/v2/figures/data_label_and_noise_audit.png)
+  - [data_distance_and_overlap.png](../reports/v2/figures/data_distance_and_overlap.png)
+  - [data_correlation_and_structure.png](../reports/v2/figures/data_correlation_and_structure.png)
+  - [model_selection_diagnostics.png](../reports/v2/figures/model_selection_diagnostics.png)
+  - [nhanes_self_report_vs_lab.png](../reports/v2/figures/nhanes_self_report_vs_lab.png)
+  - [nhanes_signal_ceiling.png](../reports/v2/figures/nhanes_signal_ceiling.png)
+  - [nhis_overview_and_separability.png](../reports/v2/figures/nhis_overview_and_separability.png)
 
-*(Ghi chú: BRFSS năm chẵn 2012–2024 không được gộp theo khuyến nghị trong [extended_data_sources.md](file:///home/leduc1009/Data_Mining/docs/extended_data_sources.md) vì thiếu 5/21 biến lõi quan trọng, đặc biệt là `HighBP` và `HighChol`; KNHANES và WHO STEPS cần đăng ký/duyệt ngoài.)*
+*(Ghi chú: BRFSS năm chẵn 2012–2024 không được gộp theo khuyến nghị trong [extended_data_sources.md](./extended_data_sources.md) vì thiếu 5/21 biến lõi quan trọng, đặc biệt là `HighBP` và `HighChol`; KNHANES và WHO STEPS cần đăng ký/duyệt ngoài.)*
 
 ---
 
@@ -101,7 +101,7 @@ uv run python scripts/analyze_data_structure_and_models.py
 
 ### 2.4. Tương quan, đa cộng tuyến & phân phối (Track A)
 - `GenHlth` mạnh nhất nhưng chỉ đạt `|r| = 0.3026`, `MI = 9.38% H(Y)`, `AUC 0 vs {1,2} = 0.7250` và `AUC 1 vs 2 = 0.5835`. Tổng $R^2$ tuyến tính của cả 21 feature là `17.26%` (Effective Rank PCA = `18.08 / 21`, Max VIF = `1.796`).
-- Nhiều biến `PreprocessorV2` (`G0+G1+G2`) đa cộng tuyến cao với biến gốc (`BP_Chol_State–HighBP = 0.924`, `BMI_Category–BMI = 0.917`, `Age_Group–Age = 0.913`, `BMI_x_GenHlth–GenHlth = 0.874`), giải thích lý do `G0` thắng 4/5 fold trong [nested_fe_selection.json](file:///home/leduc1009/Data_Mining/reports/v2/nested_fe_selection.json).
+- Nhiều biến `PreprocessorV2` (`G0+G1+G2`) đa cộng tuyến cao với biến gốc (`BP_Chol_State–HighBP = 0.924`, `BMI_Category–BMI = 0.917`, `Age_Group–Age = 0.913`, `BMI_x_GenHlth–GenHlth = 0.874`), giải thích lý do `G0` thắng 4/5 fold trong [nested_fe_selection.json](../reports/v2/nested_fe_selection.json).
 - `MentHlth` (`69.3%` số 0, skew `+2.73`), `PhysHlth` (`63.2%` số 0, skew `+2.21`), `BMI` (skew `+2.12`, kurtosis `10.99`) → cần `Spline` hoặc `log1p + StandardScaler` cho mô hình tuyến tính/neural.
 
 ---
@@ -151,3 +151,48 @@ Cả hai khảo sát độc lập (BRFSS và NHIS) đều tái lặp chính xác
 - **BRFSS Extended (5 năm, `44,731` ca C1, temporal split):** Dùng hết nguồn 2011/2013/2017 → 2019 → 2023 cho bài toán sàng lọc câu hỏi đầy đủ `40+` biến (kiểm tra riêng có/không `KidneyDisease`).
 - **NHIS 2019–2024 (`16,886` ca C1, `9.25%`):** Chỉ dùng làm **kiểm định ngoài (external survey validation)** với `StratifiedGroupKFold(groups=HHX)`.
 - **NHANES 2005–2023 (`11,112` ca C1 theo HbA1c, `406` ca chỉ OGTT):** Chỉ dùng làm **đối chứng nhãn sinh hóa (lab ground-truth)**, chứng minh trần thông tin và giá trị của chỉ số lâm sàng (`FPG_mgdl`, `OGTT_mgdl`).
+
+---
+
+## 5. Thử nghiệm Phương án 1: Selective Prediction / Phân luồng từ chối vùng biên
+
+Để kiểm định khả năng tiến tới mục tiêu `3-class Macro-F1 ≈ 0.80` bằng cách **tự động kết luận ca rõ ràng và chuyển vùng biên sang xét nghiệm xác nhận**, toàn bộ thí nghiệm nested out-of-fold (cả hệ số quyết định 2-DOF lẫn ngưỡng từ chối `τ` đều được khớp nghiêm ngặt trên tập `fold != k`) đã được đóng gói trong:
+
+- **Module & Script tái lập:** [selective_triage.py](../src/data_mining/selective_triage.py), [run_selective_triage_experiment.py](../scripts/run_selective_triage_experiment.py)
+- **Dữ liệu kết quả (`reports/v2/selective_triage/`):**
+  - [selective_triage_summary.json](../reports/v2/selective_triage/selective_triage_summary.json)
+  - [risk_coverage_curves.csv](../reports/v2/selective_triage/risk_coverage_curves.csv)
+  - [strategy_comparison.csv](../reports/v2/selective_triage/strategy_comparison.csv)
+  - [v3_locked_s2_comparison.csv](../reports/v2/selective_triage/v3_locked_s2_comparison.csv)
+- **Biểu đồ trực quan (`reports/v2/figures/`):**
+  - [selective_triage_risk_coverage.png](../reports/v2/figures/selective_triage_risk_coverage.png)
+  - [selective_triage_strategy_comparison.png](../reports/v2/figures/selective_triage_strategy_comparison.png)
+
+### 5.1. Đường cong Risk–Coverage theo `Simplex Margin (S2)` trên 5 cohort cục bộ
+
+| Cohort (Shallow LGBM, nested OOF) | $N$ | Full (`100%`) | `@70%` Cov | `@50%` Cov | `F1_C1 @70%` | `F1_C1 @50%` | `AURC` | `Gap @70%` (tuổi) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **BRFSS Track A** (`train → test`, 21 feat) | 50,736 | 0.4683 | 0.4836 | 0.4479 | 0.012 | 0.000 | 0.5271 | 37.5 pp |
+| **NHIS 2019–2024** (`GroupKFold HHX`, 26 feat) | 182,548 | 0.5111 | 0.5350 | 0.4841 | 0.188 | 0.056 | 0.4821 | 42.4 pp |
+| **NHANES-C** (Chưa chẩn đoán + `FPG`, 16 feat) | 17,872 | 0.6303 | 0.6968 | 0.7357 | 0.568 | 0.559 | 0.3069 | 40.4 pp |
+| **NHANES-C-OGTT** (+ `OGTT`, 17 feat) | 10,554 | 0.6525 | 0.7137 | 0.7441 | 0.583 | 0.584 | 0.2943 | 39.9 pp |
+| **NHANES-B2** (Tất cả fasting + `FPG`, 16 feat)* | 23,083 | 0.6791 | **0.7430** | **0.7739** | 0.534 | 0.498 | **0.2642** | **34.2 pp** |
+
+*(*Lưu ý đối chiếu V3: `NHANES-B2` cục bộ chỉ dùng 16 biến cơ bản và **không đưa `self_report_012` hay mỡ máu/thận** vào mô hình. Trên tập holdout V3 đã khóa với đầy đủ biến lâm sàng, `V3-B2 S2` đạt **`0.7914 @ 69.8% coverage`** (tăng từ `0.7242`), `V3-C-OGTT S2` đạt `0.7438 @ 72.1%`, `V3-C S2` đạt `0.7048 @ 71.1%`, và `V3-A (NHIS 2024) S2` chỉ đạt `0.5212 @ 85.6%` — xem [v3_locked_s2_comparison.csv](../reports/v2/selective_triage/v3_locked_s2_comparison.csv).)*
+
+### 5.2. So sánh 5 chính sách từ chối trên `NHANES-B2` (Tại `50%` coverage)
+
+| Chính sách | Macro-F1 `@50%` | Macro-F1 `@45%` | `F1_C1 @50%` | Retention thật `[C0, C1, C2]` | `Gap` tuổi (`@50%`) | `AURC` |
+|---|---:|---:|---:|---|---:|---:|
+| `max_prob_raw` (Raw Argmax + MSP) | 0.6335 | 0.6385 | **0.0039** | `[0.62, 0.19, 0.52]` | 64.8 pp | 0.3449 |
+| `neg_entropy_raw` (Raw Argmax + NegEnt) | 0.6345 | 0.6395 | **0.0019** | `[0.62, 0.19, 0.51]` | 66.8 pp | 0.3533 |
+| `simplex_margin` (`2DOF + S2`) | 0.7739 | 0.7749 | 0.4979 | `[0.57, 0.27, 0.60]` | 50.4 pp | 0.2647 |
+| `per_class_equal_q` (`2DOF + Equal-q`) | 0.7735 | 0.7798 | **0.6132** | **`[0.52, 0.39, 0.57]`** | **30.3 pp** | 0.2656 |
+| **`per_class_tuned` (`2DOF + Tuned`)** | **0.7880** | **0.7976** | 0.5905 | `[0.54, 0.33, 0.60]` | 39.3 pp | **0.2597** |
+
+### 5.3. Kết luận thực nghiệm & khuyến nghị triển khai
+1. **Không thể cứu dữ liệu khảo sát thuần túy bằng abstention:** Trên `BRFSS Track A` và `NHIS`, giảm coverage xuống `50%` thậm chí làm **giảm** `Macro-F1` (`0.468 → 0.448`, `0.511 → 0.484`) vì Lớp 1 bị loại bỏ gần hết (`F1_C1 ≈ 0.00–0.06`).
+2. **Triage chỉ phát huy giá trị khi có chỉ số sinh hóa (`FPG` / `OGTT`):** `NHANES-B2` (16 biến) tăng `+0.095` đến `+0.119` Macro-F1 (lên **`0.7880 @ 50%`** và **`0.7976 @ 45%`** với `per_class_tuned`). Bản đầy đủ biến lâm sàng `V3-B2` trên holdout đã khóa tiệm cận `0.80` ngay ở `~70%` coverage (**`0.7914 @ 69.8%`**).
+3. **Tuyệt đối tránh `Raw MSP` và `Raw NegEntropy`:** Hai baseline này **làm sụp đổ hoàn toàn Lớp 1** (`F1_C1` tụt từ `0.414` xuống `0.002–0.004` tại `50%` coverage) và đẩy chênh lệch từ chối theo nhóm tuổi lên `65–67 pp`.
+4. **Cân bằng tối ưu cho tiền tiểu đường:** `per_class_equal_q` giữ `F1_C1` cao nhất (`0.613 @ 50%`, `0.625 @ 45%`), giữ lại `39%` ca tiền tiểu đường thật thay vì `19%`, đồng thời **cắt giảm hơn một nửa độ lệch công bằng giữa các nhóm tuổi** (`64.8 → 30.3 pp`). `per_class_tuned` đạt `AURC` thấp nhất (`0.2597`) và `Macro-F1` cao nhất (`0.7976 @ 45%`).
+5. **Cảnh báo công bằng (Fairness Caveat):** Ở mọi cấu hình `S2`, nhóm `60+` bị chuyển xét nghiệm nhiều hơn nhóm `18–39` từ `34–50 pp` (cũng phù hợp lâm sàng vì người lớn tuổi tập trung nhiều ca vùng biên `5.7–6.4% HbA1c`, nhưng cần công bố minh bạch nếu triển khai thực tế).

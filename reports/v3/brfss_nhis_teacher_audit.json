@@ -169,5 +169,5 @@
     },
     "teacher_go_nogo_verdict": "MARGINAL_OR_NO_GAIN_OPTIONAL_ONLY"
   },
-  "model_path": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\models\\v3\\brfss_nhis_teacher_v3.joblib"
+  "model_path": "models/v3/brfss_nhis_teacher_v3.joblib"
 }
