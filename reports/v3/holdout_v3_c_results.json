@@ -1,0 +1,527 @@
+{
+  "schema_version": "1.0.0",
+  "track": "V3-C",
+  "holdout_status": "semi_blind_locked_from_rev1",
+  "winner_name": "pure_gbdt_committee",
+  "used_pure_gbdt_fallback": false,
+  "contaminated_rerun": false,
+  "override_reason": "",
+  "created_at_utc": "2026-12-23T23:34:57.158676+00:00",
+  "n_rows": 2159,
+  "class_counts": {
+    "0": 1666,
+    "1": 455,
+    "2": 38
+  },
+  "headline_unweighted_macro_f1": 0.65788,
+  "per_class_f1": [
+    0.842139,
+    0.545295,
+    0.586207
+  ],
+  "per_class_recall": [
+    0.789316,
+    0.681319,
+    0.447368
+  ],
+  "roc_auc_ovr": 0.87771,
+  "pr_auc_c1": 0.511332,
+  "pr_auc_c2": 0.747595,
+  "three_tier_verdict": {
+    "tier": "Tier 3",
+    "label": "Below 0.80 (Failure Branch Triggered Unconditionally)",
+    "point_f1": 0.65788,
+    "ci_low": 0.599389,
+    "gap_to_080": 0.14212
+  },
+  "bootstrap_ci_95": {
+    "point": 0.65788,
+    "n_boot": 2000,
+    "seed": 42,
+    "ci_pct_low": 0.599389,
+    "ci_pct_high": 0.706554,
+    "ci_bca_low": 0.601983,
+    "ci_bca_high": 0.711486,
+    "recall_c2": {
+      "point": 0.447368,
+      "ci_pct_low": 0.289474,
+      "ci_pct_high": 0.605263,
+      "n_valid_boot": 2000
+    },
+    "paired_delta": {
+      "ref_point": 0.582564,
+      "delta_point": 0.075316,
+      "ci_low": 0.042923,
+      "ci_high": 0.111695
+    }
+  },
+  "survey_jackknife_ci_95": {
+    "point": 0.672278,
+    "se": 0.031086,
+    "ci_low": 0.606065,
+    "ci_high": 0.73849,
+    "df_domain": 15,
+    "n_strata_design_preserved": 15,
+    "n_psu_design_preserved": 30,
+    "n_strata_with_c2": 13,
+    "n_psu_with_c2": 22,
+    "n_replicates": 30,
+    "n_degenerate_replicates": 0,
+    "degenerate_rate": 0.0,
+    "ci_status": "OK",
+    "recall_c2": {
+      "point": 0.446352,
+      "se": 0.075983,
+      "ci_low": 0.284508,
+      "ci_high": 0.608196
+    },
+    "taylor_crosscheck": {
+      "prev_c2_rel_diff": 0.00054,
+      "recall_c1_rel_diff": 0.0009,
+      "recall_c2_rel_diff": 0.01307,
+      "prec_c2_rel_diff": 0.01067,
+      "max_rel_diff": 0.01307
+    }
+  },
+  "calibration_holdout": {
+    "n_rows": 2159,
+    "logloss": 0.435,
+    "multiclass_brier": 0.274002,
+    "adaptive_ece_10": 0.039864,
+    "slope_c0": 1.10751,
+    "slope_c1": 1.05579,
+    "slope_c2": 1.30031,
+    "intercept_c0": 0.34142,
+    "intercept_c1": -0.3734,
+    "intercept_c2": 0.94394
+  },
+  "calibration_dev_outer_ref": {
+    "n_rows": 14424,
+    "logloss": 0.46161,
+    "multiclass_brier": 0.290348,
+    "adaptive_ece_10": 0.00647,
+    "slope_c0": 1.03175,
+    "slope_c1": 1.00045,
+    "slope_c2": 0.99345,
+    "intercept_c0": -0.00293,
+    "intercept_c1": -0.01159,
+    "intercept_c2": -0.07804
+  },
+  "ada_fpg_comparator": {
+    "macro_f1": 0.572615,
+    "boot_paired_vs_ada": {
+      "ref_point": 0.572615,
+      "delta_point": 0.085265,
+      "ci_low": 0.03127,
+      "ci_high": 0.129883
+    }
+  },
+  "fpg_only_calibrated_comparator": {
+    "macro_f1_2dof": 0.582564,
+    "calibration": {
+      "n_rows": 2159,
+      "logloss": 0.529383,
+      "multiclass_brier": 0.327248,
+      "adaptive_ece_10": 0.034397,
+      "slope_c0": 0.92217,
+      "slope_c1": 0.78201,
+      "slope_c2": 1.18863,
+      "intercept_c0": 0.25934,
+      "intercept_c1": -0.42279,
+      "intercept_c2": 0.74999
+    }
+  },
+  "secondary_s1_binary": {
+    "binary_macro_f1": 0.720142,
+    "binary_roc_auc": 0.834817
+  },
+  "secondary_s2_triage": {
+    "tau_ref": 0.593669,
+    "full_cohort_macro_f1": 0.65788,
+    "auto_only_macro_f1": 0.704775,
+    "coverage": 0.71098,
+    "refer_rate": 0.28902,
+    "retention_per_class": {
+      "0": 0.73109,
+      "1": 0.62857,
+      "2": 0.81579
+    },
+    "recall_1_auto": 0.72378,
+    "fnr_1_auto": 0.27622,
+    "recall_2_auto": 0.45161,
+    "fnr_2_auto": 0.54839,
+    "subgroup_refer_rate_gap": 0.43794
+  },
+  "hba1c_assay_shift_sensitivity": {
+    "pure_hba1c_012_minus01": {
+      "macro_f1": 0.643461,
+      "c2_count": 51,
+      "recall_c2": 0.35294
+    },
+    "pure_hba1c_012_plus01": {
+      "macro_f1": 0.640464,
+      "c2_count": 32,
+      "recall_c2": 0.5
+    },
+    "pure_hba1c_012_biorad_2p3pct": {
+      "macro_f1": 0.643461,
+      "c2_count": 51,
+      "recall_c2": 0.35294
+    },
+    "pure_hba1c_012_biorad_asym": {
+      "macro_f1": 0.643461,
+      "c2_count": 51,
+      "recall_c2": 0.35294
+    },
+    "boundary_band_audit": {
+      "in_band_n": 505,
+      "in_band_macro_f1": 0.42431,
+      "out_of_band_n": 1654,
+      "out_of_band_macro_f1": 0.697148
+    }
+  },
+  "raw_vs_bridged_trigly_sensitivity": {
+    "raw_tg_macro_f1": 0.6593,
+    "bridged_tg_macro_f1": 0.65788,
+    "prediction_flip_rate": 0.00232,
+    "max_prob_abs_diff": 0.021438
+  },
+  "auxiliary_slices": {
+    "aux_toldpre": {
+      "n_rows": 345,
+      "c2_count": 22,
+      "macro_f1": 0.593945,
+      "calibration": {
+        "n_rows": 345,
+        "logloss": 0.765177,
+        "multiclass_brier": 0.473366,
+        "adaptive_ece_10": 0.084282,
+        "slope_c0": 0.95036,
+        "slope_c1": 0.77901,
+        "slope_c2": 0.70418,
+        "intercept_c0": -0.61551,
+        "intercept_c1": 0.41667,
+        "intercept_c2": -0.05986
+      }
+    },
+    "aux_borderline": {
+      "n_rows": 91,
+      "c2_count": 13,
+      "macro_f1": 0.581339,
+      "calibration": {
+        "n_rows": 91,
+        "logloss": 0.809824,
+        "multiclass_brier": 0.46833,
+        "adaptive_ece_10": 0.114077,
+        "slope_c0": 1.11721,
+        "slope_c1": 0.90645,
+        "slope_c2": 0.63652,
+        "intercept_c0": -0.35105,
+        "intercept_c1": 0.08681,
+        "intercept_c2": 0.07687
+      }
+    }
+  },
+  "fairness_vs_fpg_only": {
+    "Age_Group": {
+      "class_1": {
+        "overall_status": "Non-Degrading",
+        "n_supported_groups": 3,
+        "delta_max_gap_ci_high": 0.30088,
+        "subgroups": {
+          "18-39": {
+            "n_c": 56,
+            "status": "Non-Degrading",
+            "recall_base": 0.23214,
+            "recall_cand": 0.35714,
+            "delta_mean": 0.125,
+            "delta_ci_low": 0.01786,
+            "delta_ci_high": 0.23214
+          },
+          "40-59": {
+            "n_c": 115,
+            "status": "Non-Degrading",
+            "recall_base": 0.36522,
+            "recall_cand": 0.62609,
+            "delta_mean": 0.26087,
+            "delta_ci_low": 0.16935,
+            "delta_ci_high": 0.35652
+          },
+          "60+": {
+            "n_c": 284,
+            "status": "Non-Degrading",
+            "recall_base": 0.46127,
+            "recall_cand": 0.76761,
+            "delta_mean": 0.30634,
+            "delta_ci_low": 0.25167,
+            "delta_ci_high": 0.3662
+          }
+        }
+      },
+      "class_2": {
+        "overall_status": "Insufficient Support / Undefined",
+        "n_supported_groups": 0,
+        "delta_max_gap_ci_high": null,
+        "subgroups": {
+          "18-39": {
+            "n_c": 4,
+            "status": "Insufficient Support / Undefined",
+            "recall_base": null,
+            "recall_cand": null,
+            "delta_ci_low": null,
+            "delta_ci_high": null
+          },
+          "40-59": {
+            "n_c": 13,
+            "status": "Insufficient Support / Undefined",
+            "recall_base": null,
+            "recall_cand": null,
+            "delta_ci_low": null,
+            "delta_ci_high": null
+          },
+          "60+": {
+            "n_c": 21,
+            "status": "Insufficient Support / Undefined",
+            "recall_base": null,
+            "recall_cand": null,
+            "delta_ci_low": null,
+            "delta_ci_high": null
+          }
+        }
+      }
+    },
+    "Sex": {
+      "class_1": {
+        "overall_status": "Non-Degrading",
+        "n_supported_groups": 2,
+        "delta_max_gap_ci_high": 0.00477,
+        "subgroups": {
+          "Female": {
+            "n_c": 254,
+            "status": "Non-Degrading",
+            "recall_base": 0.33465,
+            "recall_cand": 0.69291,
+            "delta_mean": 0.35827,
+            "delta_ci_low": 0.30108,
+            "delta_ci_high": 0.41339
+          },
+          "Male": {
+            "n_c": 201,
+            "status": "Non-Degrading",
+            "recall_base": 0.50249,
+            "recall_cand": 0.66667,
+            "delta_mean": 0.16418,
+            "delta_ci_low": 0.09453,
+            "delta_ci_high": 0.22388
+          }
+        }
+      },
+      "class_2": {
+        "overall_status": "Insufficient Support / Undefined",
+        "n_supported_groups": 0,
+        "delta_max_gap_ci_high": null,
+        "subgroups": {
+          "Female": {
+            "n_c": 20,
+            "status": "Insufficient Support / Undefined",
+            "recall_base": null,
+            "recall_cand": null,
+            "delta_ci_low": null,
+            "delta_ci_high": null
+          },
+          "Male": {
+            "n_c": 18,
+            "status": "Insufficient Support / Undefined",
+            "recall_base": null,
+            "recall_cand": null,
+            "delta_ci_low": null,
+            "delta_ci_high": null
+          }
+        }
+      }
+    },
+    "PIR_Tier": {
+      "class_1": {
+        "overall_status": "Non-Degrading",
+        "n_supported_groups": 4,
+        "delta_max_gap_ci_high": 0.1714,
+        "subgroups": {
+          "Missing": {
+            "n_c": 58,
+            "status": "Non-Degrading",
+            "recall_base": 0.36207,
+            "recall_cand": 0.74138,
+            "delta_mean": 0.37931,
+            "delta_ci_low": 0.24138,
+            "delta_ci_high": 0.5
+          },
+          "high_ge3.5": {
+            "n_c": 154,
+            "status": "Non-Degrading",
+            "recall_base": 0.37013,
+            "recall_cand": 0.63636,
+            "delta_mean": 0.26623,
+            "delta_ci_low": 0.18831,
+            "delta_ci_high": 0.35065
+          },
+          "low_lt1.3": {
+            "n_c": 91,
+            "status": "Non-Degrading",
+            "recall_base": 0.46154,
+            "recall_cand": 0.63736,
+            "delta_mean": 0.17582,
+            "delta_ci_low": 0.06593,
+            "delta_ci_high": 0.27473
+          },
+          "mid_1.3_3.5": {
+            "n_c": 152,
+            "status": "Non-Degrading",
+            "recall_base": 0.43421,
+            "recall_cand": 0.73026,
+            "delta_mean": 0.29605,
+            "delta_ci_low": 0.21365,
+            "delta_ci_high": 0.375
+          }
+        }
+      },
+      "class_2": {
+        "overall_status": "Insufficient Support / Undefined",
+        "n_supported_groups": 0,
+        "delta_max_gap_ci_high": null,
+        "subgroups": {
+          "Missing": {
+            "n_c": 4,
+            "status": "Insufficient Support / Undefined",
+            "recall_base": null,
+            "recall_cand": null,
+            "delta_ci_low": null,
+            "delta_ci_high": null
+          },
+          "high_ge3.5": {
+            "n_c": 8,
+            "status": "Insufficient Support / Undefined",
+            "recall_base": null,
+            "recall_cand": null,
+            "delta_ci_low": null,
+            "delta_ci_high": null
+          },
+          "low_lt1.3": {
+            "n_c": 5,
+            "status": "Insufficient Support / Undefined",
+            "recall_base": null,
+            "recall_cand": null,
+            "delta_ci_low": null,
+            "delta_ci_high": null
+          },
+          "mid_1.3_3.5": {
+            "n_c": 21,
+            "status": "Insufficient Support / Undefined",
+            "recall_base": null,
+            "recall_cand": null,
+            "delta_ci_low": null,
+            "delta_ci_high": null
+          }
+        }
+      }
+    },
+    "Race": {
+      "class_1": {
+        "overall_status": "Non-Degrading",
+        "n_supported_groups": 3,
+        "delta_max_gap_ci_high": 0.12203,
+        "subgroups": {
+          "MexAm": {
+            "n_c": 40,
+            "status": "Insufficient Support / Undefined",
+            "recall_base": null,
+            "recall_cand": null,
+            "delta_ci_low": null,
+            "delta_ci_high": null
+          },
+          "NHBlack": {
+            "n_c": 67,
+            "status": "Non-Degrading",
+            "recall_base": 0.34328,
+            "recall_cand": 0.70149,
+            "delta_mean": 0.35821,
+            "delta_ci_low": 0.23881,
+            "delta_ci_high": 0.47761
+          },
+          "NHWhite": {
+            "n_c": 250,
+            "status": "Non-Degrading",
+            "recall_base": 0.408,
+            "recall_cand": 0.692,
+            "delta_mean": 0.284,
+            "delta_ci_low": 0.232,
+            "delta_ci_high": 0.3461
+          },
+          "OtherHisp": {
+            "n_c": 46,
+            "status": "Insufficient Support / Undefined",
+            "recall_base": null,
+            "recall_cand": null,
+            "delta_ci_low": null,
+            "delta_ci_high": null
+          },
+          "OtherMulti": {
+            "n_c": 52,
+            "status": "Non-Degrading",
+            "recall_base": 0.38462,
+            "recall_cand": 0.69231,
+            "delta_mean": 0.30769,
+            "delta_ci_low": 0.15385,
+            "delta_ci_high": 0.46154
+          }
+        }
+      },
+      "class_2": {
+        "overall_status": "Insufficient Support / Undefined",
+        "n_supported_groups": 0,
+        "delta_max_gap_ci_high": null,
+        "subgroups": {
+          "MexAm": {
+            "n_c": 6,
+            "status": "Insufficient Support / Undefined",
+            "recall_base": null,
+            "recall_cand": null,
+            "delta_ci_low": null,
+            "delta_ci_high": null
+          },
+          "NHBlack": {
+            "n_c": 9,
+            "status": "Insufficient Support / Undefined",
+            "recall_base": null,
+            "recall_cand": null,
+            "delta_ci_low": null,
+            "delta_ci_high": null
+          },
+          "NHWhite": {
+            "n_c": 19,
+            "status": "Insufficient Support / Undefined",
+            "recall_base": null,
+            "recall_cand": null,
+            "delta_ci_low": null,
+            "delta_ci_high": null
+          },
+          "OtherHisp": {
+            "n_c": 2,
+            "status": "Insufficient Support / Undefined",
+            "recall_base": null,
+            "recall_cand": null,
+            "delta_ci_low": null,
+            "delta_ci_high": null
+          },
+          "OtherMulti": {
+            "n_c": 2,
+            "status": "Insufficient Support / Undefined",
+            "recall_base": null,
+            "recall_cand": null,
+            "delta_ci_low": null,
+            "delta_ci_high": null
+          }
+        }
+      }
+    }
+  }
+}

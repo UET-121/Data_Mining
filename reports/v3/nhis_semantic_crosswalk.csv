@@ -1,0 +1,15 @@
+feature,nhis_source,status,placement,notes
+Age / Age_BRFSS_1_13,AGEP_A (18..85),Exact,core,Top-coded 85+; BRFSS bin 13=80+
+Sex,"SEX_A (1=M,2=F)",Exact,core,"1->1, 2->0"
+BMI / Height_cm / Weight_kg,"HEIGHTTC_A, WEIGHTLBTC_A",Exact,core,"Clipped BMI [12,70]"
+HighBP / HighChol,"HYPEV_A, CHLEV_A",Exact,core,"1->1, 2->0"
+GenHlth,PHSTAT_A,Exact,core,1=Excellent..5=Poor
+HeartDiseaseorAttack,CHDEV_A|MIEV_A|ANGEV_A,Exact,core,Composite ever-told CHD/MI/Angina
+Stroke / Smoker,"STREV_A, SMKEV_A",Exact,core,"1->1, 2->0"
+DiffWalk / DiffWalk_level,DIFF_A (1..4),Exact,core,Excluded from BRFSS 2011 teacher (100% NaN in 2011)
+Education_4lvl,"EDUC_A (2019), EDUCP_A (2021-24)",Exact,core,4-level harmonized across NHIS & BRFSS
+IncomePIR,POVRATTC_A,Exact,core,Clipped at 10.0 (2019=10 vs 2021-24=11)
+AnyHealthcare / NoDocbcCost,"NOTCOV_A, MEDNG12M_A",Exact,core,"NOTCOV_A inverted (2->1, 1->0)"
+HYP12M_A / CHL12M_A / HYPDIF_A / RXDG12M_A,Native NHIS,Exact,core,"Present all 5 years 2019,2021-24"
+URBRRL_partial,URBRRL (2019-23) -> URBRRL23 (2024),Partial,V3-A-PartialSens_ONLY,Excluded from primary core allowlist
+DRK* / PA18* / MOD* / VIG*,Even-year rotated modules,Partial,excluded_core,Not consistently available across Dev+Holdout

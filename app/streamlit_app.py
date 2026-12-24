@@ -1,4 +1,4 @@
-"""GlucoLens — BRFSS 2015 Three-Class Diabetes Risk Explorer (Streamlit Entrypoint)."""
+"""GlucoLens — Ứng dụng Khám phá Nguy cơ Tiểu đường BRFSS 2015."""
 
 from __future__ import annotations
 
@@ -18,6 +18,7 @@ from app.ui.state import (
     init_state,
     load_artifacts,
     load_fairness_table,
+    toggle_theme_mode,
     validate_raw_inputs,
 )
 from app.ui.theme import inject_global_styles
@@ -30,9 +31,10 @@ from app.ui.views import (
 
 _ASSETS_DIR = Path(__file__).resolve().parent / "assets"
 _LOGO_PATH = _ASSETS_DIR / "logo.svg"
+_LOGO_DARK_PATH = _ASSETS_DIR / "logo_dark.svg"
 _ICON_PATH = _ASSETS_DIR / "icon.svg"
 
-# Re-exported for compatibility with existing tests and integrations.
+# Xuất lại để tương thích với các kiểm thử và tích hợp hiện có.
 PRESETS = EXAMPLE_PROFILES
 __all__ = [
     "PRESETS",
@@ -45,27 +47,32 @@ __all__ = [
 
 
 def main() -> None:
-    """Configure GlucoLens navigation, design tokens, artifacts, and multi-page routes."""
+    """Cấu hình điều hướng đa trang, giao diện Sáng/Tối IAI và nạp mô hình cho GlucoLens."""
     st.set_page_config(
-        page_title=f"{APP_NAME} — Diabetes Risk Explorer",
+        page_title=f"{APP_NAME} — Khám phá Nguy cơ Tiểu đường",
         page_icon=str(_ICON_PATH) if _ICON_PATH.exists() else "🩺",
         layout="wide",
         initial_sidebar_state="collapsed",
     )
 
-    if _LOGO_PATH.exists() and _ICON_PATH.exists():
-        st.logo(str(_LOGO_PATH), icon_image=str(_ICON_PATH), size="medium")
-
-    inject_global_styles()
     init_state()
+    theme_mode = str(st.session_state.get("theme_mode", "light")).lower()
+
+    active_logo = (
+        _LOGO_DARK_PATH if (theme_mode == "dark" and _LOGO_DARK_PATH.exists()) else _LOGO_PATH
+    )
+    if active_logo.exists() and _ICON_PATH.exists():
+        st.logo(str(active_logo), icon_image=str(_ICON_PATH), size="medium")
+
+    inject_global_styles(theme_mode)
 
     try:
         bundle, cluster_model = load_artifacts()
     except FileNotFoundError as exc:
-        st.error(f"Missing required model file: {exc}")
+        st.error(f"Thiếu tệp mô hình bắt buộc: {exc}")
         st.stop()
     except (OSError, ValueError, RuntimeError, TypeError) as exc:
-        st.error(f"Unable to load model artifacts: {exc}")
+        st.error(f"Không thể nạp tệp mô hình: {exc}")
         st.stop()
 
     cohort_baselines = compute_cohort_cluster_baselines(cluster_model)
@@ -87,38 +94,51 @@ def main() -> None:
 
     pages["home"] = st.Page(
         _home,
-        title="Home",
+        title="Trang chủ",
         icon=":material/home:",
         url_path="home",
         default=True,
     )
     pages["assessment"] = st.Page(
         _assessment,
-        title="Health Assessment",
+        title="Đánh giá sức khỏe",
         icon=":material/assignment:",
         url_path="assessment",
     )
     pages["results"] = st.Page(
         _results,
-        title="Results",
+        title="Kết quả",
         icon=":material/analytics:",
         url_path="results",
     )
     pages["about"] = st.Page(
         _about,
-        title="About & Guide",
+        title="Giới thiệu & Hướng dẫn",
         icon=":material/info:",
         url_path="about",
     )
 
     pg = st.navigation(list(pages.values()), position="top")
+
+    # Nút chuyển Sáng/Tối cố định góc trên bên phải thanh điều hướng (hình vuông bo góc).
+    is_dark = theme_mode == "dark"
+    with st.container(key="theme_toggle_fab"):
+        if st.button(
+            "",
+            key="global_theme_toggle_btn",
+            type="secondary",
+            icon=":material/dark_mode:" if is_dark else ":material/light_mode:",
+            help="Chuyển sang Chế độ sáng" if is_dark else "Chuyển sang Chế độ tối",
+        ):
+            toggle_theme_mode()
+            st.rerun()
+
     pg.run()
 
-    # Compact utility link & consistent footer shared across every route.
     _, guide_col = st.columns([5.2, 1.0])
     with guide_col:
         if st.button(
-            "User Guide",
+            "Hướng dẫn",
             key="global_quick_guide_btn",
             type="tertiary",
             icon=":material/help_outline:",

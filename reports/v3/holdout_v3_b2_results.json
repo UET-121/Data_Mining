@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0.0",
+  "track": "V3-B2",
+  "holdout_status": "semi_blind_locked_from_rev1",
+  "winner_name": "pure_gbdt_committee",
+  "used_pure_gbdt_fallback": false,
+  "contaminated_rerun": false,
+  "override_reason": "",
+  "created_at_utc": "2026-12-23T23:35:06.741981+00:00",
+  "n_rows": 3059,
+  "class_counts": {
+    "0": 1879,
+    "1": 806,
+    "2": 374
+  },
+  "headline_unweighted_macro_f1": 0.724188,
+  "per_class_f1": [
+    0.808535,
+    0.589744,
+    0.774286
+  ],
+  "per_class_recall": [
+    0.746142,
+    0.7134,
+    0.724599
+  ],
+  "roc_auc_ovr": 0.888388,
+  "pr_auc_c1": 0.554633,
+  "pr_auc_c2": 0.869979,
+  "three_tier_verdict": {
+    "tier": "Tier 3",
+    "label": "Below 0.80 (Failure Branch Triggered Unconditionally)",
+    "point_f1": 0.724188,
+    "ci_low": 0.706775,
+    "gap_to_080": 0.075812
+  },
+  "bootstrap_ci_95": {
+    "point": 0.724188,
+    "n_boot": 2000,
+    "seed": 42,
+    "ci_pct_low": 0.706775,
+    "ci_pct_high": 0.740835,
+    "ci_bca_low": 0.707204,
+    "ci_bca_high": 0.740987,
+    "recall_c2": {
+      "point": 0.724599,
+      "ci_pct_low": 0.679144,
+      "ci_pct_high": 0.767447,
+      "n_valid_boot": 2000
+    }
+  },
+  "survey_jackknife_ci_95": {
+    "point": 0.739306,
+    "se": 0.014373,
+    "ci_low": 0.70869,
+    "ci_high": 0.769921,
+    "df_domain": 15,
+    "n_strata_design_preserved": 15,
+    "n_psu_design_preserved": 30,
+    "n_strata_with_c2": 15,
+    "n_psu_with_c2": 30,
+    "n_replicates": 30,
+    "n_degenerate_replicates": 0,
+    "degenerate_rate": 0.0,
+    "ci_status": "OK",
+    "recall_c2": {
+      "point": 0.741963,
+      "se": 0.025977,
+      "ci_low": 0.686632,
+      "ci_high": 0.797293
+    },
+    "taylor_crosscheck": {
+      "prev_c2_rel_diff": 0.00036,
+      "recall_c1_rel_diff": 0.00052,
+      "recall_c2_rel_diff": 0.00057,
+      "prec_c2_rel_diff": 0.00128,
+      "max_rel_diff": 0.00128
+    }
+  },
+  "calibration_holdout": {
+    "n_rows": 3059,
+    "logloss": 0.525097,
+    "multiclass_brier": 0.322327,
+    "adaptive_ece_10": 0.029285,
+    "slope_c0": 1.10867,
+    "slope_c1": 1.0386,
+    "slope_c2": 1.06446,
+    "intercept_c0": 0.23155,
+    "intercept_c1": -0.24286,
+    "intercept_c2": 0.21601
+  },
+  "calibration_dev_outer_ref": {
+    "n_rows": 18366,
+    "logloss": 0.513855,
+    "multiclass_brier": 0.315449,
+    "adaptive_ece_10": 0.008452,
+    "slope_c0": 1.0168,
+    "slope_c1": 0.97027,
+    "slope_c2": 1.01507,
+    "intercept_c0": 0.01073,
+    "intercept_c1": -0.02601,
+    "intercept_c2": -0.01358
+  },
+  "ada_fpg_comparator": {
+    "macro_f1": 0.633191,
+    "boot_paired_vs_ada": {
+      "ref_point": 0.633191,
+      "delta_point": 0.090997,
+      "ci_low": 0.076124,
+      "ci_high": 0.105279
+    }
+  },
+  "fpg_only_calibrated_comparator": null,
+  "secondary_s1_binary": {
+    "binary_macro_f1": 0.791491,
+    "binary_roc_auc": 0.885907
+  },
+  "secondary_s2_triage": {
+    "tau_ref": 0.624958,
+    "full_cohort_macro_f1": 0.724188,
+    "auto_only_macro_f1": 0.791368,
+    "coverage": 0.69761,
+    "refer_rate": 0.30239,
+    "retention_per_class": {
+      "0": 0.70942,
+      "1": 0.61166,
+      "2": 0.82353
+    },
+    "recall_1_auto": 0.77079,
+    "fnr_1_auto": 0.22921,
+    "recall_2_auto": 0.77922,
+    "fnr_2_auto": 0.22078,
+    "subgroup_refer_rate_gap": 0.3486
+  },
+  "hba1c_assay_shift_sensitivity": {
+    "pure_hba1c_012_minus01": {
+      "macro_f1": 0.728573,
+      "c2_count": 419,
+      "recall_c2": 0.67303
+    },
+    "pure_hba1c_012_plus01": {
+      "macro_f1": 0.704276,
+      "c2_count": 346,
+      "recall_c2": 0.75434
+    },
+    "pure_hba1c_012_biorad_2p3pct": {
+      "macro_f1": 0.728573,
+      "c2_count": 419,
+      "recall_c2": 0.67303
+    },
+    "pure_hba1c_012_biorad_asym": {
+      "macro_f1": 0.728573,
+      "c2_count": 419,
+      "recall_c2": 0.67303
+    },
+    "boundary_band_audit": {
+      "in_band_n": 754,
+      "in_band_macro_f1": 0.533765,
+      "out_of_band_n": 2305,
+      "out_of_band_macro_f1": 0.751439
+    }
+  },
+  "raw_vs_bridged_trigly_sensitivity": {
+    "raw_tg_macro_f1": 0.72519,
+    "bridged_tg_macro_f1": 0.724188,
+    "prediction_flip_rate": 0.00229,
+    "max_prob_abs_diff": 0.011779
+  },
+  "auxiliary_slices": {},
+  "fairness_vs_fpg_only": {}
+}

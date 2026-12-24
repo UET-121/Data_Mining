@@ -138,8 +138,12 @@ def gaussian_bayes_ceiling(mahalanobis_d: float, pi_pos: float = 0.1576) -> dict
     fp = pi0 * fpr
     fn = pi_pos * (1.0 - tpr)
     tn = pi0 * (1.0 - fpr)
-    f1_pos = np.divide(2 * tp, 2 * tp + fp + fn, out=np.zeros_like(tp), where=(2 * tp + fp + fn) > 0)
-    f1_neg = np.divide(2 * tn, 2 * tn + fn + fp, out=np.zeros_like(tn), where=(2 * tn + fn + fp) > 0)
+    f1_pos = np.divide(
+        2 * tp, 2 * tp + fp + fn, out=np.zeros_like(tp), where=(2 * tp + fp + fn) > 0
+    )
+    f1_neg = np.divide(
+        2 * tn, 2 * tn + fn + fp, out=np.zeros_like(tn), where=(2 * tn + fn + fp) > 0
+    )
     f1_mac = 0.5 * (f1_pos + f1_neg)
     return {
         "bayes_auc": round(auc, 6),
@@ -187,7 +191,9 @@ def compute_exact_conflict_stats(
         }
 
     rep_total = int(row_totals[row_totals > 1].sum())
-    rep_err = float((row_totals[row_totals > 1] - row_max[row_totals > 1]).sum() / max(rep_total, 1))
+    rep_err = float(
+        (row_totals[row_totals > 1] - row_max[row_totals > 1]).sum() / max(rep_total, 1)
+    )
     conf_err = (
         float((vc_conf.sum(axis=1) - vc_conf.max(axis=1)).sum() / max(rows_in_conf, 1))
         if n_conf_profiles > 0
@@ -515,7 +521,9 @@ def compute_distance_geometry(
     c_mat = np.vstack([centroids[0], centroids[1], centroids[2]])
     nearest_c = np.argmin(cdist(Z_a, c_mat, metric="euclidean"), axis=1)
     ct_nc = (
-        pd.crosstab(pd.Series(y_a, name="true"), pd.Series(nearest_c, name="pred"), normalize="index")
+        pd.crosstab(
+            pd.Series(y_a, name="true"), pd.Series(nearest_c, name="pred"), normalize="index"
+        )
         * 100.0
     ).round(2)
 
@@ -573,9 +581,7 @@ def compute_distance_geometry(
             }
             for c in (0, 1, 2)
         },
-        "samples_per_class": {
-            str(c): np.round(sil_bal[y_bal == c], 4).tolist() for c in (0, 1, 2)
-        },
+        "samples_per_class": {str(c): np.round(sil_bal[y_bal == c], 4).tolist() for c in (0, 1, 2)},
     }
 
     # k-NN & Silhouette balanced binary 1:1 (0 vs {1,2})
@@ -799,7 +805,12 @@ def compute_correlation_and_redundancy(
             rs = float(R_s.iloc[i, j])
             if abs(rp) >= 0.25 or abs(rs) >= 0.25:
                 collinear_pairs.append(
-                    {"feat_a": a, "feat_b": b, "pearson_r": round(rp, 4), "spearman_rho": round(rs, 4)}
+                    {
+                        "feat_a": a,
+                        "feat_b": b,
+                        "pearson_r": round(rp, 4),
+                        "spearman_rho": round(rs, 4),
+                    }
                 )
     collinear_pairs.sort(key=lambda d: abs(d["pearson_r"]), reverse=True)
 
@@ -913,9 +924,7 @@ def compute_model_selection_diagnostics(
         q1, q3 = float(s.quantile(0.25)), float(s.quantile(0.75))
         iqr = q3 - q1
         out_pct = (
-            float(((s < q1 - 3.0 * iqr) | (s > q3 + 3.0 * iqr)).mean() * 100.0)
-            if iqr > 0
-            else 0.0
+            float(((s < q1 - 3.0 * iqr) | (s > q3 + 3.0 * iqr)).mean() * 100.0) if iqr > 0 else 0.0
         )
         dist_rows.append(
             {
@@ -973,7 +982,11 @@ def compute_model_selection_diagnostics(
     t0 = time.perf_counter()
     lr3 = LogisticRegression(max_iter=500).fit(Z_tr, y_tr)
     p_lr3 = lr3.predict_proba(Z_te)
-    probe_rows.append(evaluate_prob_predictions("1. Linear (Multinomial LR)", y_te, p_lr3, time.perf_counter() - t0))
+    probe_rows.append(
+        evaluate_prob_predictions(
+            "1. Linear (Multinomial LR)", y_te, p_lr3, time.perf_counter() - t0
+        )
+    )
 
     # Model 2: Additive Spline LR (1D non-linear, zero interactions)
     t0 = time.perf_counter()
@@ -984,7 +997,9 @@ def compute_model_selection_diagnostics(
     )
     spl.fit(X_tr, y_tr)
     p_spl = spl.predict_proba(X_te)
-    probe_rows.append(evaluate_prob_predictions("2. Additive Spline LR", y_te, p_spl, time.perf_counter() - t0))
+    probe_rows.append(
+        evaluate_prob_predictions("2. Additive Spline LR", y_te, p_spl, time.perf_counter() - t0)
+    )
 
     # Model 3: LGBM Stumps (depth=1, additive non-linear)
     t0 = time.perf_counter()
@@ -998,7 +1013,11 @@ def compute_model_selection_diagnostics(
         n_jobs=4,
     ).fit(X_tr, y_tr)
     p_lgb1 = lgb_d1.predict_proba(X_te)
-    probe_rows.append(evaluate_prob_predictions("3. LGBM Stumps (depth=1)", y_te, p_lgb1, time.perf_counter() - t0))
+    probe_rows.append(
+        evaluate_prob_predictions(
+            "3. LGBM Stumps (depth=1)", y_te, p_lgb1, time.perf_counter() - t0
+        )
+    )
 
     # Model 4: LGBM Shallow (depth=4, leaves=15, min_child_samples=100)
     t0 = time.perf_counter()
@@ -1013,7 +1032,11 @@ def compute_model_selection_diagnostics(
         n_jobs=4,
     ).fit(X_tr, y_tr)
     p_lgb4 = lgb_d4.predict_proba(X_te)
-    probe_rows.append(evaluate_prob_predictions("4. LGBM Shallow (depth=4)", y_te, p_lgb4, time.perf_counter() - t0))
+    probe_rows.append(
+        evaluate_prob_predictions(
+            "4. LGBM Shallow (depth=4)", y_te, p_lgb4, time.perf_counter() - t0
+        )
+    )
 
     # Model 5: LGBM Deep (depth=6, leaves=31, min_child_samples=50)
     t0 = time.perf_counter()
@@ -1028,7 +1051,9 @@ def compute_model_selection_diagnostics(
         n_jobs=4,
     ).fit(X_tr, y_tr)
     p_lgb6 = lgb_d6.predict_proba(X_te)
-    probe_rows.append(evaluate_prob_predictions("5. LGBM Deep (depth=6)", y_te, p_lgb6, time.perf_counter() - t0))
+    probe_rows.append(
+        evaluate_prob_predictions("5. LGBM Deep (depth=6)", y_te, p_lgb6, time.perf_counter() - t0)
+    )
 
     # Model 6: Ordinal Cumulative LGBM (depth=4)
     t0 = time.perf_counter()
@@ -1056,7 +1081,11 @@ def compute_model_selection_diagnostics(
     p_ge2 = np.minimum(lgb_ge2.predict_proba(X_te)[:, 1], p_ge1)
     p_ord = np.clip(np.column_stack([1.0 - p_ge1, p_ge1 - p_ge2, p_ge2]), 1e-7, 1.0)
     p_ord /= p_ord.sum(axis=1, keepdims=True)
-    probe_rows.append(evaluate_prob_predictions("6. Ordinal LGBM (depth=4)", y_te, p_ord, time.perf_counter() - t0))
+    probe_rows.append(
+        evaluate_prob_predictions(
+            "6. Ordinal LGBM (depth=4)", y_te, p_ord, time.perf_counter() - t0
+        )
+    )
 
     # Model 7: Compact MLP (64-32, scaled, early stopping)
     t0 = time.perf_counter()
@@ -1068,12 +1097,18 @@ def compute_model_selection_diagnostics(
         random_state=seed,
     ).fit(Z_tr, y_tr)
     p_mlp = mlp.predict_proba(Z_te)
-    probe_rows.append(evaluate_prob_predictions("7. MLP (64-32, scaled)", y_te, p_mlp, time.perf_counter() - t0))
+    probe_rows.append(
+        evaluate_prob_predictions("7. MLP (64-32, scaled)", y_te, p_mlp, time.perf_counter() - t0)
+    )
 
     # Model 8: Diverse Blend (0.45 Shallow LGBM + 0.35 Spline LR + 0.20 MLP)
     t0 = time.perf_counter()
     p_blend = 0.45 * p_lgb4 + 0.35 * p_spl + 0.20 * p_mlp
-    probe_rows.append(evaluate_prob_predictions("8. Diverse Blend (L4+Spl+MLP)", y_te, p_blend, time.perf_counter() - t0))
+    probe_rows.append(
+        evaluate_prob_predictions(
+            "8. Diverse Blend (L4+Spl+MLP)", y_te, p_blend, time.perf_counter() - t0
+        )
+    )
 
     probe_df = pd.DataFrame(probe_rows)
 
@@ -1112,8 +1147,12 @@ def compute_model_selection_diagnostics(
     m_bl = probe_df.loc[probe_df["model"] == "8. Diverse Blend (L4+Spl+MLP)"].iloc[0]
 
     decomposition = {
-        "linear_to_spline_bin_auc_delta": round(float(m_spl["bin_roc_auc"] - m_lin["bin_roc_auc"]), 6),
-        "spline_to_lgbm4_bin_auc_delta": round(float(m_l4["bin_roc_auc"] - m_spl["bin_roc_auc"]), 6),
+        "linear_to_spline_bin_auc_delta": round(
+            float(m_spl["bin_roc_auc"] - m_lin["bin_roc_auc"]), 6
+        ),
+        "spline_to_lgbm4_bin_auc_delta": round(
+            float(m_l4["bin_roc_auc"] - m_spl["bin_roc_auc"]), 6
+        ),
         "lgbm4_to_lgbm6_bin_auc_delta": round(float(m_l6["bin_roc_auc"] - m_l4["bin_roc_auc"]), 6),
         "lgbm4_to_blend_bin_auc_delta": round(float(m_bl["bin_roc_auc"] - m_l4["bin_roc_auc"]), 6),
         "linear_to_spline_logloss_delta": round(float(m_spl["log_loss"] - m_lin["log_loss"]), 6),
@@ -1171,15 +1210,20 @@ def compute_model_selection_diagnostics(
         ],
     }
 
-    return dist_profile_df, po_df, probe_df, {
-        "proportional_odds": po_summary,
-        "prevalence_curves": prev_curves,
-        "decomposition": decomposition,
-        "high_risk_class0_tail": tail_audit,
-        "recommendations": recommendations,
-        "_plot_p_risk_best": p_risk_best,
-        "_plot_y_te": y_te,
-    }
+    return (
+        dist_profile_df,
+        po_df,
+        probe_df,
+        {
+            "proportional_odds": po_summary,
+            "prevalence_curves": prev_curves,
+            "decomposition": decomposition,
+            "high_risk_class0_tail": tail_audit,
+            "recommendations": recommendations,
+            "_plot_p_risk_best": p_risk_best,
+            "_plot_y_te": y_te,
+        },
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -1240,7 +1284,11 @@ def _plot_label_and_noise_audit(
         bd["0_vs_1_vs_2"]["profiles"],
         bd["1_vs_2_only"]["profiles"],
     ]
-    bars = ax.barh(cats[::-1], row_vals[::-1], color=[PALETTE["risk"], PALETTE["c2"], PALETTE["c1"], PALETTE["c0"]])
+    bars = ax.barh(
+        cats[::-1],
+        row_vals[::-1],
+        color=[PALETTE["risk"], PALETTE["c2"], PALETTE["c1"], PALETTE["c0"]],
+    )
     max_r = max(row_vals) if row_vals else 1
     for bar, pv in zip(bars, prof_vals[::-1]):
         wv = bar.get_width()
@@ -1268,7 +1316,9 @@ def _plot_label_and_noise_audit(
     if nh_data is not None:
         mat = np.zeros((3, 3), dtype=float)
         for r in range(3):
-            row_map = nh_data["row_pct_self_to_lab"].get(r, nh_data["row_pct_self_to_lab"].get(str(r), {}))
+            row_map = nh_data["row_pct_self_to_lab"].get(
+                r, nh_data["row_pct_self_to_lab"].get(str(r), {})
+            )
             for c in range(3):
                 mat[r, c] = float(row_map.get(c, row_map.get(str(c), 0.0)))
         im = ax.imshow(mat, cmap="YlOrRd", vmin=0, vmax=100, aspect="auto")
@@ -1350,13 +1400,24 @@ def _plot_distance_and_overlap(
     b02 = ax.bar(x + w, d02, width=w, color=PALETTE["c2"], label="$D_M(0, 2)$")
     for bar in b02:
         h = bar.get_height()
-        ax.text(bar.get_x() + bar.get_width() / 2, h + 0.05, f"{h:.2f}", ha="center", va="bottom", fontsize=6.6)
+        ax.text(
+            bar.get_x() + bar.get_width() / 2,
+            h + 0.05,
+            f"{h:.2f}",
+            ha="center",
+            va="bottom",
+            fontsize=6.6,
+        )
     ax.axhline(1.25, color=PALETTE["gray"], linestyle="--", linewidth=1.0, alpha=0.7)
     ax.set_xticks(x)
     ax.set_xticklabels(short_names, fontsize=6.9, rotation=22, ha="right")
     ax.set_ylim(0, max(d02) * 1.18)
     ax.set_ylabel("Mahalanobis distance $D_M$")
-    ax.set_title("A. Cross-Space Class Separation ($D_M$)\nOnly clinical FPG breaks the ceiling", fontweight="bold", fontsize=10.2)
+    ax.set_title(
+        "A. Cross-Space Class Separation ($D_M$)\nOnly clinical FPG breaks the ceiling",
+        fontweight="bold",
+        fontsize=10.2,
+    )
     ax.legend(frameon=False, fontsize=8.2, loc="upper left")
     ax.grid(axis="y", alpha=0.25)
 
@@ -1365,7 +1426,13 @@ def _plot_distance_and_overlap(
     kb3 = dist_summary["knn_k15_balanced_3c"]
     kbb = dist_summary["knn_k15_balanced_binary"]
     cats = ["3c True 0", "3c True 1", "3c True 2", "Bin True 0", "Bin At-Risk"]
-    p0 = [kb3["0"]["nbr_c0_pct"], kb3["1"]["nbr_c0_pct"], kb3["2"]["nbr_c0_pct"], kbb["0"]["nbr_c0_pct"], kbb["1"]["nbr_c0_pct"]]
+    p0 = [
+        kb3["0"]["nbr_c0_pct"],
+        kb3["1"]["nbr_c0_pct"],
+        kb3["2"]["nbr_c0_pct"],
+        kbb["0"]["nbr_c0_pct"],
+        kbb["1"]["nbr_c0_pct"],
+    ]
     p1 = [kb3["0"]["nbr_c1_pct"], kb3["1"]["nbr_c1_pct"], kb3["2"]["nbr_c1_pct"], 0.0, 0.0]
     p2 = [kb3["0"]["nbr_c2_pct"], kb3["1"]["nbr_c2_pct"], kb3["2"]["nbr_c2_pct"], 0.0, 0.0]
     pr = [0.0, 0.0, 0.0, kbb["0"]["nbr_atrisk_pct"], kbb["1"]["nbr_atrisk_pct"]]
@@ -1373,22 +1440,68 @@ def _plot_distance_and_overlap(
     ax.barh(y_pos, p0, color=PALETTE["c0"], label="Nbr: C0")
     ax.barh(y_pos, p1, left=p0, color=PALETTE["c1"], label="Nbr: C1")
     ax.barh(y_pos, p2, left=np.array(p0) + np.array(p1), color=PALETTE["c2"], label="Nbr: C2")
-    ax.barh(y_pos, pr, left=np.array(p0) + np.array(p1) + np.array(p2), color=PALETTE["risk"], label="Nbr: At-Risk")
+    ax.barh(
+        y_pos,
+        pr,
+        left=np.array(p0) + np.array(p1) + np.array(p2),
+        color=PALETTE["risk"],
+        label="Nbr: At-Risk",
+    )
     for idx in range(len(cats)):
         if p0[idx] >= 12:
-            ax.text(p0[idx] / 2, idx, f"{p0[idx]:.0f}%", va="center", ha="center", color="white", fontsize=8, fontweight="bold")
+            ax.text(
+                p0[idx] / 2,
+                idx,
+                f"{p0[idx]:.0f}%",
+                va="center",
+                ha="center",
+                color="white",
+                fontsize=8,
+                fontweight="bold",
+            )
         if p1[idx] >= 12:
-            ax.text(p0[idx] + p1[idx] / 2, idx, f"{p1[idx]:.0f}%", va="center", ha="center", color="black", fontsize=8, fontweight="bold")
+            ax.text(
+                p0[idx] + p1[idx] / 2,
+                idx,
+                f"{p1[idx]:.0f}%",
+                va="center",
+                ha="center",
+                color="black",
+                fontsize=8,
+                fontweight="bold",
+            )
         if p2[idx] >= 12:
-            ax.text(p0[idx] + p1[idx] + p2[idx] / 2, idx, f"{p2[idx]:.0f}%", va="center", ha="center", color="white", fontsize=8, fontweight="bold")
+            ax.text(
+                p0[idx] + p1[idx] + p2[idx] / 2,
+                idx,
+                f"{p2[idx]:.0f}%",
+                va="center",
+                ha="center",
+                color="white",
+                fontsize=8,
+                fontweight="bold",
+            )
         if pr[idx] >= 12:
-            ax.text(p0[idx] + pr[idx] / 2, idx, f"{pr[idx]:.0f}%", va="center", ha="center", color="white", fontsize=8, fontweight="bold")
+            ax.text(
+                p0[idx] + pr[idx] / 2,
+                idx,
+                f"{pr[idx]:.0f}%",
+                va="center",
+                ha="center",
+                color="white",
+                fontsize=8,
+                fontweight="bold",
+            )
     ax.set_yticks(y_pos)
     ax.set_yticklabels(cats, fontsize=8.8)
     ax.invert_yaxis()
     ax.set_xlim(0, 100)
     ax.set_xlabel("Share of k=15 nearest neighbors (%)")
-    ax.set_title("B. Balanced k-NN Neighbor Overlap\nClass 1 ≈ random 33/33/33", fontweight="bold", fontsize=10.2)
+    ax.set_title(
+        "B. Balanced k-NN Neighbor Overlap\nClass 1 ≈ random 33/33/33",
+        fontweight="bold",
+        fontsize=10.2,
+    )
     ax.legend(frameon=False, fontsize=7.6, ncol=2, loc="lower center", bbox_to_anchor=(0.5, -0.24))
 
     # Panel C: Balanced 3-class per-class Silhouette distribution
@@ -1416,7 +1529,7 @@ def _plot_distance_and_overlap(
     ax.set_title(
         f"C. Silhouette Overlap & 1D Axis\n"
         f"Mean={dist_summary['silhouette_balanced_3c']['overall_mean']:+.4f}, "
-        f"LDA LD1={col_meta['lda_explained_variance_ratio'][0]*100:.1f}%",
+        f"LDA LD1={col_meta['lda_explained_variance_ratio'][0] * 100:.1f}%",
         fontweight="bold",
         fontsize=10.2,
     )
@@ -1426,7 +1539,12 @@ def _plot_distance_and_overlap(
         f"C1 angle vs (C0→C2): {col_meta['angle_degrees']:.1f}°\nProj. t = {col_meta['projection_t_along_0_to_2']:.2f}",
         transform=ax.transAxes,
         fontsize=8.2,
-        bbox={"boxstyle": "round,pad=0.3", "facecolor": "white", "alpha": 0.85, "edgecolor": "#CCCCCC"},
+        bbox={
+            "boxstyle": "round,pad=0.3",
+            "facecolor": "white",
+            "alpha": 0.85,
+            "edgecolor": "#CCCCCC",
+        },
     )
     ax.grid(axis="y", alpha=0.25)
 
@@ -1468,7 +1586,9 @@ def _plot_correlation_and_structure(
     ax = axes[1]
     top = corr_df.head(15).iloc[::-1]
     y_pos = np.arange(len(top))
-    ax.barh(y_pos - 0.18, top["auc_0vs12"], height=0.35, color=PALETTE["c0"], label="AUC 0 vs {1,2}")
+    ax.barh(
+        y_pos - 0.18, top["auc_0vs12"], height=0.35, color=PALETTE["c0"], label="AUC 0 vs {1,2}"
+    )
     ax.barh(y_pos + 0.18, top["auc_1vs2"], height=0.35, color=PALETTE["c1"], label="AUC 1 vs 2")
     ax.axvline(0.5, color="#B22222", linestyle="--", linewidth=1.0, label="Random (0.50)")
     ax.set_yticks(y_pos)
@@ -1491,7 +1611,11 @@ def _plot_correlation_and_structure(
     ax.scatter(xs, ys, s=75, color=PALETTE["teal"], edgecolor=PALETTE["dark"], alpha=0.9)
     for e in eng:
         name = e["eng_feature"]
-        if abs(e["r_with_y"]) >= 0.18 or e["max_abs_r_raw"] >= 0.85 or name in ("HasUnmetNeed", "LifestyleScore"):
+        if (
+            abs(e["r_with_y"]) >= 0.18
+            or e["max_abs_r_raw"] >= 0.85
+            or name in ("HasUnmetNeed", "LifestyleScore")
+        ):
             offset = (-4, 5)
             ha = "right"
             if name == "BMI_x_Age":
@@ -1511,13 +1635,25 @@ def _plot_correlation_and_structure(
                 ha=ha,
                 fontsize=6.6,
             )
-    ax.axvline(0.80, color="#B22222", linestyle="--", linewidth=1.0, label="High collinearity (0.80)")
-    ax.axhline(0.3026, color=PALETTE["gray"], linestyle=":", linewidth=1.0, label="Best raw GenHlth |r|=0.30")
+    ax.axvline(
+        0.80, color="#B22222", linestyle="--", linewidth=1.0, label="High collinearity (0.80)"
+    )
+    ax.axhline(
+        0.3026,
+        color=PALETTE["gray"],
+        linestyle=":",
+        linewidth=1.0,
+        label="Best raw GenHlth |r|=0.30",
+    )
     ax.set_xlabel("Max |r| with any single raw feature (redundancy)")
     ax.set_ylabel("|r| with Diabetes_012 (target signal)")
     ax.set_xlim(0.50, 0.98)
     ax.set_ylim(-0.02, 0.385)
-    ax.set_title("C. PreprocessorV2 (G0+G1+G2) Redundancy\nExplains why G0 won 4/5 nested-CV folds", fontweight="bold", fontsize=9.8)
+    ax.set_title(
+        "C. PreprocessorV2 (G0+G1+G2) Redundancy\nExplains why G0 won 4/5 nested-CV folds",
+        fontweight="bold",
+        fontsize=9.8,
+    )
     ax.legend(frameon=False, fontsize=7.4, loc="upper left")
     ax.grid(alpha=0.25)
 
@@ -1545,7 +1681,14 @@ def _plot_model_selection_diagnostics(
     ax.scatter(b1, b2, s=65, color=PALETTE["c0"], edgecolor=PALETTE["dark"], alpha=0.9)
     lim_min = min(float(b1.min()), float(b2.min())) - 0.05
     lim_max = max(float(b1.max()), float(b2.max())) + 0.05
-    ax.plot([lim_min, lim_max], [lim_min, lim_max], color="#B22222", linestyle="--", linewidth=1.1, label="y = x (exact prop. odds)")
+    ax.plot(
+        [lim_min, lim_max],
+        [lim_min, lim_max],
+        color="#B22222",
+        linestyle="--",
+        linewidth=1.1,
+        label="y = x (exact prop. odds)",
+    )
     po_offsets: dict[str, tuple[int, int, str]] = {
         "GenHlth": (5, -3, "left"),
         "BMI": (5, 4, "left"),
@@ -1584,8 +1727,23 @@ def _plot_model_selection_diagnostics(
     age_c = ms_summary["prevalence_curves"]["Age"]
     x_bmi = np.arange(len(bmi_c))
     x_age = np.arange(len(age_c))
-    ax.plot(x_bmi, [d["p_risk_pct"] for d in bmi_c], marker="o", linewidth=2.2, color=PALETTE["c2"], label="BMI bins: P(At-Risk %)")
-    ax.plot(x_age, [d["p_risk_pct"] for d in age_c], marker="s", linewidth=2.2, linestyle="--", color=PALETTE["c0"], label="Age bins: P(At-Risk %)")
+    ax.plot(
+        x_bmi,
+        [d["p_risk_pct"] for d in bmi_c],
+        marker="o",
+        linewidth=2.2,
+        color=PALETTE["c2"],
+        label="BMI bins: P(At-Risk %)",
+    )
+    ax.plot(
+        x_age,
+        [d["p_risk_pct"] for d in age_c],
+        marker="s",
+        linewidth=2.2,
+        linestyle="--",
+        color=PALETTE["c0"],
+        label="Age bins: P(At-Risk %)",
+    )
     ax.set_xticks(range(6))
     ax.set_xticklabels(
         [f"{b['bin']}\n[Age {a['bin']}]" for b, a in zip(bmi_c, age_c)],
@@ -1593,7 +1751,11 @@ def _plot_model_selection_diagnostics(
     )
     ax.set_ylabel("Empirical prevalence P(Y ≥ 1) %")
     ax.set_xlabel("BMI bin  [paired Age-bracket bin]")
-    ax.set_title("B. Non-Linear Risk Curves (Age plateaus at 80+; BMI accelerates)\nExplains why 1D Spline beats Linear LR", fontweight="bold", fontsize=10.2)
+    ax.set_title(
+        "B. Non-Linear Risk Curves (Age plateaus at 80+; BMI accelerates)\nExplains why 1D Spline beats Linear LR",
+        fontweight="bold",
+        fontsize=10.2,
+    )
     ax.legend(frameon=False, fontsize=8.2, loc="upper left")
     ax.grid(alpha=0.25)
 
@@ -1611,7 +1773,9 @@ def _plot_model_selection_diagnostics(
         "#56B4E9",
         PALETTE["c2"],
     ]
-    bars = ax.barh(y_pos, probe_df["bin_roc_auc"], color=bar_colors, edgecolor=PALETTE["dark"], linewidth=0.5)
+    bars = ax.barh(
+        y_pos, probe_df["bin_roc_auc"], color=bar_colors, edgecolor=PALETTE["dark"], linewidth=0.5
+    )
     for bar, (_, r) in zip(bars, probe_df.iterrows()):
         w = bar.get_width()
         ax.text(
@@ -1657,7 +1821,13 @@ def _plot_model_selection_diagnostics(
             label=label,
         )
     tail0 = ms_summary["high_risk_class0_tail"]["per_class"]["0"]
-    ax.axvline(0.30, color="#B22222", linestyle="--", linewidth=1.1, label=f"P=0.30 ({tail0['pct_gt_030']:.1f}% of C0 above)")
+    ax.axvline(
+        0.30,
+        color="#B22222",
+        linestyle="--",
+        linewidth=1.1,
+        label=f"P=0.30 ({tail0['pct_gt_030']:.1f}% of C0 above)",
+    )
     ax.set_xlabel("Predicted P(At-Risk) = P(C1) + P(C2)")
     ax.set_ylabel("Density")
     ax.set_title(
@@ -1716,9 +1886,7 @@ def main() -> None:
             break
 
     print("[1/4] Computing label distribution, exact-X conflict, NHIS & NHANES noise...")
-    dist_df, label_summary = compute_label_audit(
-        df_a, df_b1, df_b2, df_ext, df_nh, df_nhis=df_nhis
-    )
+    dist_df, label_summary = compute_label_audit(df_a, df_b1, df_b2, df_ext, df_nh, df_nhis=df_nhis)
 
     print("[2/4] Computing distance geometry, Mahalanobis, k-NN overlap, and Silhouette...")
     geo_df, dist_summary = compute_distance_geometry(

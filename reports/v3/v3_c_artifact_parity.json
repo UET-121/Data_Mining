@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "created_at_utc": "2026-12-23T23:42:58.901358+00:00",
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "python": "3.12.10"
+  },
+  "bundle_dir": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\models\\v3\\v3_c_bundle",
+  "bundle_manifest_path": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\models\\v3\\v3_c_bundle\\bundle_manifest.json",
+  "n_active_boosters": 48,
+  "check1_exact_native_artifact_parity": {
+    "n_rows": 200,
+    "max_abs_prob_diff": 1.3002890986157922e-09,
+    "threshold": 1e-06,
+    "passed": true
+  },
+  "check2_cross_platform_fold0_refit_parity": {
+    "cb_cls_ab0_3s_seed42": {
+      "best_iteration": 671,
+      "max_abs_prob_diff": 0.1604359,
+      "mean_abs_prob_diff": 0.0134183,
+      "prediction_agreement_rate": 0.9747,
+      "macro_f1_kaggle_native": 0.630929,
+      "macro_f1_windows_cpu_refit": 0.618478,
+      "macro_f1_abs_diff": 0.012451
+    },
+    "xgb_cls_a025_g00": {
+      "best_iteration": 218,
+      "max_abs_prob_diff": 0.1403749,
+      "mean_abs_prob_diff": 0.0133383,
+      "prediction_agreement_rate": 0.97643,
+      "macro_f1_kaggle_native": 0.631757,
+      "macro_f1_windows_cpu_refit": 0.627234,
+      "macro_f1_abs_diff": 0.004523
+    }
+  }
+}

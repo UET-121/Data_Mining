@@ -1,0 +1,621 @@
+{
+  "schema_version": "1.0.0",
+  "holdout_status": "Semi-Blind Locked Holdout (locked from PLAN_v3 Rev 1 onward)",
+  "total_adults_ge18": 54133,
+  "ridexprg_4way_counts": {
+    "structural_na": 42219,
+    "not_pregnant": 9998,
+    "pregnant": 810,
+    "cannot_ascertain_or_untested": 1106
+  },
+  "seqn_dev_holdout_overlap": 0,
+  "composite_quasi_id_dev_vs_holdout": {
+    "n_unique_dev_keys": 36519,
+    "n_unique_holdout_keys": 5961,
+    "n_quasi_id_collisions": 1683,
+    "holdout_collision_rate_pct": 28.234
+  },
+  "medication_skip_audit_v3c": {
+    "dev_2005_2020": {
+      "n_before_med_filter": 14427,
+      "DIQ050_counts": {
+        "2.0": 11636,
+        "nan": 2788,
+        "1.0": 3
+      },
+      "DIQ070_counts": {
+        "nan": 14427
+      }
+    },
+    "holdout_2021_2023": {
+      "n_before_med_filter": 2159,
+      "DIQ050_counts": {
+        "nan": 2159
+      },
+      "DIQ070_counts": {
+        "nan": 2159
+      }
+    }
+  },
+  "tracks": {
+    "V3-C_dev": {
+      "n_rows": 14424,
+      "class_counts": {
+        "0": 10446,
+        "1": 3655,
+        "2": 323
+      },
+      "class_pcts": {
+        "0": 72.421,
+        "1": 25.34,
+        "2": 2.239
+      },
+      "n_strata_total": 114,
+      "n_strata_with_c2": 108,
+      "n_psu_total": 233,
+      "n_psu_with_c2": 166
+    },
+    "V3-C_holdout_2021_2023": {
+      "n_rows": 2159,
+      "class_counts": {
+        "0": 1666,
+        "1": 455,
+        "2": 38
+      },
+      "class_pcts": {
+        "0": 77.165,
+        "1": 21.075,
+        "2": 1.76
+      },
+      "n_strata_total": 15,
+      "n_strata_with_c2": 13,
+      "n_psu_total": 30,
+      "n_psu_with_c2": 22
+    },
+    "V3-C-Aux-ToldPre_dev": {
+      "n_rows": 1040,
+      "class_counts": {
+        "0": 462,
+        "1": 489,
+        "2": 89
+      },
+      "class_pcts": {
+        "0": 44.423,
+        "1": 47.019,
+        "2": 8.558
+      },
+      "n_strata_total": 114,
+      "n_strata_with_c2": 60,
+      "n_psu_total": 222,
+      "n_psu_with_c2": 77
+    },
+    "V3-C-Aux-ToldPre_holdout": {
+      "n_rows": 345,
+      "class_counts": {
+        "0": 140,
+        "1": 183,
+        "2": 22
+      },
+      "class_pcts": {
+        "0": 40.58,
+        "1": 53.043,
+        "2": 6.377
+      },
+      "n_strata_total": 15,
+      "n_strata_with_c2": 12,
+      "n_psu_total": 30,
+      "n_psu_with_c2": 16
+    },
+    "V3-C-Aux-Borderline_dev": {
+      "n_rows": 340,
+      "class_counts": {
+        "0": 98,
+        "1": 191,
+        "2": 51
+      },
+      "class_pcts": {
+        "0": 28.824,
+        "1": 56.176,
+        "2": 15.0
+      },
+      "n_strata_total": 102,
+      "n_strata_with_c2": 40,
+      "n_psu_total": 164,
+      "n_psu_with_c2": 45
+    },
+    "V3-C-Aux-Borderline_holdout": {
+      "n_rows": 91,
+      "class_counts": {
+        "0": 30,
+        "1": 48,
+        "2": 13
+      },
+      "class_pcts": {
+        "0": 32.967,
+        "1": 52.747,
+        "2": 14.286
+      },
+      "n_strata_total": 15,
+      "n_strata_with_c2": 8,
+      "n_psu_total": 28,
+      "n_psu_with_c2": 10
+    },
+    "V3-C-OGTT_dev_2005_2014": {
+      "n_rows": 8983,
+      "class_counts": {
+        "0": 6600,
+        "1": 2192,
+        "2": 191
+      },
+      "class_pcts": {
+        "0": 73.472,
+        "1": 24.402,
+        "2": 2.126
+      },
+      "n_strata_total": 75,
+      "n_strata_with_c2": 69,
+      "n_psu_total": 154,
+      "n_psu_with_c2": 104
+    },
+    "V3-C-OGTT_holdout_2015_2016": {
+      "n_rows": 1516,
+      "class_counts": {
+        "0": 1076,
+        "1": 410,
+        "2": 30
+      },
+      "class_pcts": {
+        "0": 70.976,
+        "1": 27.045,
+        "2": 1.979
+      },
+      "n_strata_total": 15,
+      "n_strata_with_c2": 13,
+      "n_psu_total": 30,
+      "n_psu_with_c2": 16
+    },
+    "V3-B2_dev": {
+      "n_rows": 18366,
+      "class_counts": {
+        "0": 11211,
+        "1": 5011,
+        "2": 2144
+      },
+      "class_pcts": {
+        "0": 61.042,
+        "1": 27.284,
+        "2": 11.674
+      },
+      "n_strata_total": 114,
+      "n_strata_with_c2": 114,
+      "n_psu_total": 233,
+      "n_psu_with_c2": 232
+    },
+    "V3-B2_holdout_2021_2023": {
+      "n_rows": 3059,
+      "class_counts": {
+        "0": 1879,
+        "1": 806,
+        "2": 374
+      },
+      "class_pcts": {
+        "0": 61.425,
+        "1": 26.348,
+        "2": 12.226
+      },
+      "n_strata_total": 15,
+      "n_strata_with_c2": 15,
+      "n_psu_total": 30,
+      "n_psu_with_c2": 30
+    },
+    "V3-B1a_dev": {
+      "n_rows": 40602,
+      "class_counts": {
+        "0": 24923,
+        "1": 10968,
+        "2": 4711
+      },
+      "class_pcts": {
+        "0": 61.384,
+        "1": 27.013,
+        "2": 11.603
+      },
+      "n_strata_total": 114,
+      "n_strata_with_c2": 114,
+      "n_psu_total": 233,
+      "n_psu_with_c2": 233
+    },
+    "V3-B1a_holdout_2021_2023": {
+      "n_rows": 5943,
+      "class_counts": {
+        "0": 3639,
+        "1": 1584,
+        "2": 720
+      },
+      "class_pcts": {
+        "0": 61.232,
+        "1": 26.653,
+        "2": 12.115
+      },
+      "n_strata_total": 15,
+      "n_strata_with_c2": 15,
+      "n_psu_total": 30,
+      "n_psu_with_c2": 30
+    }
+  },
+  "attrition_v3c_dev": {
+    "smd_definition": {
+      "continuous": "(mean_kept - mean_drop) / sqrt((s_kept^2 + s_drop^2) / 2) with ddof=1 (Austin 2009)",
+      "binary_category": "(p_kept - p_drop) / sqrt((p_kept*(1-p_kept) + p_drop*(1-p_drop)) / 2) (Austin 2009)",
+      "thresholds": "|SMD| < 0.10 negligible; 0.10-0.20 mild; > 0.20 notable imbalance"
+    },
+    "n_kept": 14424,
+    "n_dropped": 31556,
+    "kept_rate_pct": 31.37,
+    "by_class": {
+      "0": {
+        "total": 25788,
+        "kept": 10446,
+        "kept_pct": 40.51,
+        "p_kept": 0.72421,
+        "p_drop": 0.56544,
+        "smd": 0.3364
+      },
+      "1": {
+        "total": 11041,
+        "kept": 3655,
+        "kept_pct": 33.1,
+        "p_kept": 0.2534,
+        "p_drop": 0.27221,
+        "smd": -0.0428
+      },
+      "2": {
+        "total": 4728,
+        "kept": 323,
+        "kept_pct": 6.83,
+        "p_kept": 0.02239,
+        "p_drop": 0.16235,
+        "smd": -0.4981
+      }
+    },
+    "by_sex": {
+      "Female": {
+        "total": 23644,
+        "kept": 7232,
+        "kept_pct": 30.59,
+        "p_kept": 0.50139,
+        "p_drop": 0.52009,
+        "smd": -0.0374
+      },
+      "Male": {
+        "total": 22336,
+        "kept": 7192,
+        "kept_pct": 32.2,
+        "p_kept": 0.49861,
+        "p_drop": 0.47991,
+        "smd": 0.0374
+      }
+    },
+    "by_age_group": {
+      "18-39": {
+        "total": 17147,
+        "kept": 6019,
+        "kept_pct": 35.1,
+        "p_kept": 0.41729,
+        "p_drop": 0.35264,
+        "smd": 0.1332
+      },
+      "40-59": {
+        "total": 14081,
+        "kept": 4593,
+        "kept_pct": 32.62,
+        "p_kept": 0.31843,
+        "p_drop": 0.30067,
+        "smd": 0.0384
+      },
+      "60+": {
+        "total": 14752,
+        "kept": 3812,
+        "kept_pct": 25.84,
+        "p_kept": 0.26428,
+        "p_drop": 0.34669,
+        "smd": -0.1796
+      }
+    },
+    "by_pir_tier": {
+      "High(>3.5)": {
+        "total": 12334,
+        "kept": 4059,
+        "kept_pct": 32.91,
+        "p_kept": 0.28141,
+        "p_drop": 0.26223,
+        "smd": 0.0431
+      },
+      "Low(<1.3)": {
+        "total": 13516,
+        "kept": 4175,
+        "kept_pct": 30.89,
+        "p_kept": 0.28945,
+        "p_drop": 0.29601,
+        "smd": -0.0144
+      },
+      "Mid(1.3-3.5)": {
+        "total": 15412,
+        "kept": 4914,
+        "kept_pct": 31.88,
+        "p_kept": 0.34068,
+        "p_drop": 0.33268,
+        "smd": 0.0169
+      },
+      "Missing": {
+        "total": 4718,
+        "kept": 1276,
+        "kept_pct": 27.05,
+        "p_kept": 0.08846,
+        "p_drop": 0.10908,
+        "smd": -0.0691
+      }
+    },
+    "by_race": {
+      "Mexican American": {
+        "total": 7141,
+        "kept": 2255,
+        "kept_pct": 31.58,
+        "p_kept": 0.15634,
+        "p_drop": 0.15484,
+        "smd": 0.0041
+      },
+      "Non-Hispanic Black": {
+        "total": 10465,
+        "kept": 2943,
+        "kept_pct": 28.12,
+        "p_kept": 0.20403,
+        "p_drop": 0.23837,
+        "smd": -0.0828
+      },
+      "Non-Hispanic White": {
+        "total": 18532,
+        "kept": 6120,
+        "kept_pct": 33.02,
+        "p_kept": 0.42429,
+        "p_drop": 0.39333,
+        "smd": 0.063
+      },
+      "Other Hispanic": {
+        "total": 4489,
+        "kept": 1421,
+        "kept_pct": 31.66,
+        "p_kept": 0.09852,
+        "p_drop": 0.09722,
+        "smd": 0.0043
+      },
+      "Other/Multi-Racial": {
+        "total": 5353,
+        "kept": 1685,
+        "kept_pct": 31.48,
+        "p_kept": 0.11682,
+        "p_drop": 0.11624,
+        "smd": 0.0018
+      }
+    },
+    "smd_continuous": {
+      "RIDAGEYR": {
+        "mean_kept": 45.6705,
+        "sd_kept": 18.4542,
+        "mean_drop": 49.1231,
+        "sd_drop": 18.9727,
+        "smd": -0.1845
+      },
+      "BMXBMI": {
+        "mean_kept": 28.2901,
+        "sd_kept": 6.7387,
+        "mean_drop": 29.4763,
+        "sd_drop": 7.2216,
+        "smd": -0.1698
+      },
+      "INDFMPIR": {
+        "mean_kept": 2.5169,
+        "sd_kept": 1.6363,
+        "mean_drop": 2.4556,
+        "sd_drop": 1.6264,
+        "smd": 0.0376
+      },
+      "HbA1c_pct": {
+        "mean_kept": 5.4591,
+        "sd_kept": 0.5701,
+        "mean_drop": 5.8867,
+        "sd_drop": 1.2443,
+        "smd": -0.4418
+      }
+    },
+    "max_abs_demographic_smd": 0.1796
+  },
+  "attrition_v3c_holdout": {
+    "smd_definition": {
+      "continuous": "(mean_kept - mean_drop) / sqrt((s_kept^2 + s_drop^2) / 2) with ddof=1 (Austin 2009)",
+      "binary_category": "(p_kept - p_drop) / sqrt((p_kept*(1-p_kept) + p_drop*(1-p_drop)) / 2) (Austin 2009)",
+      "thresholds": "|SMD| < 0.10 negligible; 0.10-0.20 mild; > 0.20 notable imbalance"
+    },
+    "n_kept": 2159,
+    "n_dropped": 5994,
+    "kept_rate_pct": 26.48,
+    "by_class": {
+      "0": {
+        "total": 3691,
+        "kept": 1666,
+        "kept_pct": 45.14,
+        "p_kept": 0.77165,
+        "p_drop": 0.52693,
+        "smd": 0.5306
+      },
+      "1": {
+        "total": 1590,
+        "kept": 455,
+        "kept_pct": 28.62,
+        "p_kept": 0.21075,
+        "p_drop": 0.29534,
+        "smd": -0.1955
+      },
+      "2": {
+        "total": 721,
+        "kept": 38,
+        "kept_pct": 5.27,
+        "p_kept": 0.0176,
+        "p_drop": 0.17773,
+        "smd": -0.5602
+      }
+    },
+    "by_sex": {
+      "Female": {
+        "total": 4496,
+        "kept": 1217,
+        "kept_pct": 27.07,
+        "p_kept": 0.56369,
+        "p_drop": 0.54705,
+        "smd": 0.0335
+      },
+      "Male": {
+        "total": 3657,
+        "kept": 942,
+        "kept_pct": 25.76,
+        "p_kept": 0.43631,
+        "p_drop": 0.45295,
+        "smd": -0.0335
+      }
+    },
+    "by_age_group": {
+      "18-39": {
+        "total": 2428,
+        "kept": 711,
+        "kept_pct": 29.28,
+        "p_kept": 0.32932,
+        "p_drop": 0.28645,
+        "smd": 0.093
+      },
+      "40-59": {
+        "total": 2221,
+        "kept": 608,
+        "kept_pct": 27.38,
+        "p_kept": 0.28161,
+        "p_drop": 0.2691,
+        "smd": 0.028
+      },
+      "60+": {
+        "total": 3504,
+        "kept": 840,
+        "kept_pct": 23.97,
+        "p_kept": 0.38907,
+        "p_drop": 0.44444,
+        "smd": -0.1125
+      }
+    },
+    "by_pir_tier": {
+      "High(>3.5)": {
+        "total": 2634,
+        "kept": 850,
+        "kept_pct": 32.27,
+        "p_kept": 0.3937,
+        "p_drop": 0.29763,
+        "smd": 0.203
+      },
+      "Low(<1.3)": {
+        "total": 1609,
+        "kept": 370,
+        "kept_pct": 23.0,
+        "p_kept": 0.17138,
+        "p_drop": 0.20671,
+        "smd": -0.0903
+      },
+      "Mid(1.3-3.5)": {
+        "total": 2524,
+        "kept": 679,
+        "kept_pct": 26.9,
+        "p_kept": 0.3145,
+        "p_drop": 0.30781,
+        "smd": 0.0144
+      },
+      "Missing": {
+        "total": 1386,
+        "kept": 260,
+        "kept_pct": 18.76,
+        "p_kept": 0.12043,
+        "p_drop": 0.18785,
+        "smd": -0.1876
+      }
+    },
+    "by_race": {
+      "Mexican American": {
+        "total": 598,
+        "kept": 159,
+        "kept_pct": 26.59,
+        "p_kept": 0.07365,
+        "p_drop": 0.07324,
+        "smd": 0.0016
+      },
+      "Non-Hispanic Black": {
+        "total": 1045,
+        "kept": 209,
+        "kept_pct": 20.0,
+        "p_kept": 0.0968,
+        "p_drop": 0.13947,
+        "smd": -0.1325
+      },
+      "Non-Hispanic White": {
+        "total": 4704,
+        "kept": 1329,
+        "kept_pct": 28.25,
+        "p_kept": 0.61556,
+        "p_drop": 0.56306,
+        "smd": 0.1069
+      },
+      "Other Hispanic": {
+        "total": 819,
+        "kept": 217,
+        "kept_pct": 26.5,
+        "p_kept": 0.10051,
+        "p_drop": 0.10043,
+        "smd": 0.0003
+      },
+      "Other/Multi-Racial": {
+        "total": 987,
+        "kept": 245,
+        "kept_pct": 24.82,
+        "p_kept": 0.11348,
+        "p_drop": 0.12379,
+        "smd": -0.0319
+      }
+    },
+    "smd_continuous": {
+      "RIDAGEYR": {
+        "mean_kept": 50.2362,
+        "sd_kept": 18.3851,
+        "mean_drop": 52.8317,
+        "sd_drop": 18.5667,
+        "smd": -0.1405
+      },
+      "BMXBMI": {
+        "mean_kept": 28.5901,
+        "sd_kept": 6.8469,
+        "mean_drop": 30.2177,
+        "sd_drop": 7.6082,
+        "smd": -0.2249
+      },
+      "INDFMPIR": {
+        "mean_kept": 3.1034,
+        "sd_kept": 1.6606,
+        "mean_drop": 2.7809,
+        "sd_drop": 1.6598,
+        "smd": 0.1943
+      },
+      "HbA1c_pct": {
+        "mean_kept": 5.4157,
+        "sd_kept": 0.5384,
+        "mean_drop": 5.9605,
+        "sd_drop": 1.2706,
+        "smd": -0.5583
+      }
+    },
+    "max_abs_demographic_smd": 0.203
+  },
+  "output_dir": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\data\\processed\\nhanes_v3"
+}

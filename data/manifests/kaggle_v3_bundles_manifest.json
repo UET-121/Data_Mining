@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0.0",
+  "created_at_utc": "2026-12-23T17:47:09.566778+00:00",
+  "git_commit_sha": "a0184fa98545627d0b2cbe43b3283a2e899b6057",
+  "env_lockfile": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10",
+    "shap": "0.54.1",
+    "pyarrow": "26.0.1"
+  },
+  "zero_holdout_in_dev_bundle": true,
+  "dev_bundle": {
+    "id": "datuet/diabetes-v3-dev-bundle",
+    "code_bundle": {
+      "filename": "v3_code_bundle.bin",
+      "sha256": "e958946fdead867cd8dabac4fb43577b00ed541e73597d9327b4a51255dff607",
+      "size_bytes": 61014,
+      "packed_src_modules": [
+        "__init__.py",
+        "config.py",
+        "nhanes_clinical_v3.py",
+        "nhis_v3.py",
+        "antibias_v3.py",
+        "distributional_v3.py",
+        "training_v3.py"
+      ],
+      "packed_common_modules": [
+        "__init__.py",
+        "torch_v3.py"
+      ]
+    },
+    "files": {
+      "v3_c_dev.parquet": {
+        "source_rel": "data/processed/nhanes_v3/v3_c_dev.parquet",
+        "sha256": "cefe69dcad4b8f54a92233695dbfebe25b215e49696b6c6680943a9ddcf33650",
+        "size_bytes": 2726222,
+        "n_rows": 14424,
+        "n_cols": 99
+      },
+      "v3_c_aux_toldpre_dev.parquet": {
+        "source_rel": "data/processed/nhanes_v3/v3_c_aux_toldpre_dev.parquet",
+        "sha256": "389df73c27cbd6abe82369d2a7f9ba7f479fb074e493a0cfd7d136cbf4f0a8bb",
+        "size_bytes": 293929,
+        "n_rows": 1040,
+        "n_cols": 99
+      },
+      "v3_c_aux_borderline_dev.parquet": {
+        "source_rel": "data/processed/nhanes_v3/v3_c_aux_borderline_dev.parquet",
+        "sha256": "6f8ab224a358ce6f29cabb8cff4cd139bc581dfb8b69af8d27a452de85eaec6e",
+        "size_bytes": 147491,
+        "n_rows": 340,
+        "n_cols": 99
+      },
+      "v3_c_ogtt_dev_2005_2014.parquet": {
+        "source_rel": "data/processed/nhanes_v3/v3_c_ogtt_dev_2005_2014.parquet",
+        "sha256": "9afc3093fe132eff036f173b5d3f95322c71151244e43b6dcd57267141ea7d79",
+        "size_bytes": 1777142,
+        "n_rows": 8983,
+        "n_cols": 100
+      },
+      "v3_b2_dev.parquet": {
+        "source_rel": "data/processed/nhanes_v3/v3_b2_dev.parquet",
+        "sha256": "ea83b395575056931c65b5a29b6f78a30377909e8b6fd5eaafe5d1d826bbaffe",
+        "size_bytes": 3474554,
+        "n_rows": 18366,
+        "n_cols": 99
+      },
+      "v3_b1a_dev.parquet": {
+        "source_rel": "data/processed/nhanes_v3/v3_b1a_dev.parquet",
+        "sha256": "41b1d174dccc6f102e3277cdddc9af178fa969f9f595357c4207e1bb9f061a4d",
+        "size_bytes": 4065852,
+        "n_rows": 40602,
+        "n_cols": 86
+      },
+      "nhis_v3_dev.parquet": {
+        "source_rel": "data/processed/nhis_v3/nhis_v3_dev.parquet",
+        "sha256": "25cfce5a79267500be6890103d6aa201be2ad32ff9b87ecb5f9c3347a5e20837",
+        "size_bytes": 3920044,
+        "n_rows": 117317,
+        "n_cols": 42
+      },
+      "nhis_v3_teacher_probs_dev.parquet": {
+        "source_rel": "data/processed/nhis_v3/nhis_v3_teacher_probs_dev.parquet",
+        "sha256": "2721673184f31d2473cf2616b1d127726e37a0b75c0c1daec7cf71215c3539ef",
+        "size_bytes": 2212053,
+        "n_rows": 117317,
+        "n_cols": 4
+      }
+    }
+  },
+  "holdout_bundle": {
+    "id": "datuet/diabetes-v3-holdout-bundle",
+    "files": {
+      "v3_c_holdout_2021_2023.parquet": {
+        "source_rel": "data/processed/nhanes_v3/v3_c_holdout_2021_2023.parquet",
+        "sha256": "6b330e6622def7629ffbaf29eefac1970df4e8b077a266c5bcd9b53016ee788b",
+        "size_bytes": 457530,
+        "n_rows": 2159,
+        "n_cols": 99
+      },
+      "v3_c_aux_toldpre_holdout.parquet": {
+        "source_rel": "data/processed/nhanes_v3/v3_c_aux_toldpre_holdout.parquet",
+        "sha256": "23193db32bd202fc6097e5cf8740651a383fe0c6021e936d64678501e557cc2d",
+        "size_bytes": 136789,
+        "n_rows": 345,
+        "n_cols": 99
+      },
+      "v3_c_aux_borderline_holdout.parquet": {
+        "source_rel": "data/processed/nhanes_v3/v3_c_aux_borderline_holdout.parquet",
+        "sha256": "9956d0ba6d7a845fba976d464ba2f5925af60a22ec88781838e5672a165d290f",
+        "size_bytes": 84124,
+        "n_rows": 91,
+        "n_cols": 99
+      },
+      "v3_c_ogtt_holdout_2015_2016.parquet": {
+        "source_rel": "data/processed/nhanes_v3/v3_c_ogtt_holdout_2015_2016.parquet",
+        "sha256": "ba8960ad2b91b3204d758db89d1a36f23cd33ca438cd44a4e0c73c52e6820600",
+        "size_bytes": 377901,
+        "n_rows": 1516,
+        "n_cols": 100
+      },
+      "v3_b2_holdout_2021_2023.parquet": {
+        "source_rel": "data/processed/nhanes_v3/v3_b2_holdout_2021_2023.parquet",
+        "sha256": "633c13c4496217c9774420e334575a15e82f2cbd53736e75c0534e06242d21ef",
+        "size_bytes": 619405,
+        "n_rows": 3059,
+        "n_cols": 99
+      },
+      "v3_b1a_holdout_2021_2023.parquet": {
+        "source_rel": "data/processed/nhanes_v3/v3_b1a_holdout_2021_2023.parquet",
+        "sha256": "469979f2cbefcef62dde8d1e2a9b98a67a2cfb29ce6f2c43b8e73ddb949e28a8",
+        "size_bytes": 678095,
+        "n_rows": 5943,
+        "n_cols": 86
+      },
+      "nhis_v3_holdout_2024.parquet": {
+        "source_rel": "data/processed/nhis_v3/nhis_v3_holdout_2024.parquet",
+        "sha256": "8920b688fec684dffd9b143b384f57d8c099ab95d3816825813b656dbfc76f3d",
+        "size_bytes": 1132093,
+        "n_rows": 32282,
+        "n_cols": 42
+      },
+      "nhis_v3_teacher_probs_holdout_2024.parquet": {
+        "source_rel": "data/processed/nhis_v3/nhis_v3_teacher_probs_holdout_2024.parquet",
+        "sha256": "4e547c9fec29609044adad97773dae912546cdf16c5de30c6c8cf2f300694b9a",
+        "size_bytes": 659622,
+        "n_rows": 32282,
+        "n_cols": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0.0",
+  "excluded_year": 2020,
+  "holdout_status": "Semi-Blind Locked Holdout (locked from PLAN_v3 Rev 1 onward)",
+  "record_group_id_overlap": 0,
+  "composite_quasi_id_dev_vs_holdout": {
+    "n_unique_dev_keys": 73856,
+    "n_unique_holdout_keys": 25607,
+    "n_quasi_id_collisions": 10516,
+    "holdout_collision_rate_pct": 41.067
+  },
+  "dev_summary": {
+    "n_rows": 117317,
+    "class_counts": {
+      "0": 94037,
+      "1": 10575,
+      "2": 12705
+    },
+    "class_pcts": {
+      "0": 80.156,
+      "1": 9.014,
+      "2": 10.83
+    },
+    "ratio_0_1_2": "8.89 : 1 : 1.20",
+    "k4_bag_ratio": "2.22 : 1 : 1.20",
+    "n_strata_total": 208,
+    "n_strata_with_c1": 208,
+    "n_strata_with_c2": 208,
+    "n_psu_total": 2536,
+    "n_psu_with_c1": 2415,
+    "n_psu_with_c2": 2468
+  },
+  "holdout_2024_summary": {
+    "n_rows": 32282,
+    "class_counts": {
+      "0": 24988,
+      "1": 3598,
+      "2": 3696
+    },
+    "class_pcts": {
+      "0": 77.405,
+      "1": 11.146,
+      "2": 11.449
+    },
+    "ratio_0_1_2": "6.94 : 1 : 1.03",
+    "k4_bag_ratio": "1.74 : 1 : 1.03",
+    "n_strata_total": 52,
+    "n_strata_with_c1": 52,
+    "n_strata_with_c2": 52,
+    "n_psu_total": 662,
+    "n_psu_with_c1": 647,
+    "n_psu_with_c2": 650
+  },
+  "year_attrition": [
+    {
+      "year": 2019,
+      "rows_raw": 31997,
+      "dropped_sex_age": 83,
+      "dropped_pregnant": 231,
+      "dropped_preg_unknown": 9,
+      "dropped_invalid_target": 53,
+      "rows_final": 31621,
+      "class_counts": {
+        "0": 25921,
+        "1": 2347,
+        "2": 3353
+      },
+      "n_gesdib_eq_1_with_c2": 260,
+      "n_gesdib_eq_1_with_c1": 137,
+      "n_gestational_only": 484
+    },
+    {
+      "year": 2021,
+      "rows_raw": 29482,
+      "dropped_sex_age": 88,
+      "dropped_pregnant": 206,
+      "dropped_preg_unknown": 7,
+      "dropped_invalid_target": 42,
+      "rows_final": 29139,
+      "class_counts": {
+        "0": 23466,
+        "1": 2549,
+        "2": 3124
+      },
+      "n_gesdib_eq_1_with_c2": 254,
+      "n_gesdib_eq_1_with_c1": 181,
+      "n_gestational_only": 456
+    },
+    {
+      "year": 2022,
+      "rows_raw": 27651,
+      "dropped_sex_age": 67,
+      "dropped_pregnant": 162,
+      "dropped_preg_unknown": 8,
+      "dropped_invalid_target": 42,
+      "rows_final": 27372,
+      "class_counts": {
+        "0": 21766,
+        "1": 2666,
+        "2": 2940
+      },
+      "n_gesdib_eq_1_with_c2": 228,
+      "n_gesdib_eq_1_with_c1": 179,
+      "n_gestational_only": 433
+    },
+    {
+      "year": 2023,
+      "rows_raw": 29522,
+      "dropped_sex_age": 71,
+      "dropped_pregnant": 212,
+      "dropped_preg_unknown": 3,
+      "dropped_invalid_target": 51,
+      "rows_final": 29185,
+      "class_counts": {
+        "0": 22884,
+        "1": 3013,
+        "2": 3288
+      },
+      "n_gesdib_eq_1_with_c2": 265,
+      "n_gesdib_eq_1_with_c1": 198,
+      "n_gestational_only": 530
+    },
+    {
+      "year": 2024,
+      "rows_raw": 32629,
+      "dropped_sex_age": 57,
+      "dropped_pregnant": 238,
+      "dropped_preg_unknown": 5,
+      "dropped_invalid_target": 47,
+      "rows_final": 32282,
+      "class_counts": {
+        "0": 24988,
+        "1": 3598,
+        "2": 3696
+      },
+      "n_gesdib_eq_1_with_c2": 289,
+      "n_gesdib_eq_1_with_c1": 231,
+      "n_gestational_only": 499
+    }
+  ],
+  "codebook_verification_age_pregnow": [
+    {
+      "year": 2019,
+      "sex_codes": {
+        "2.0": 17261,
+        "1.0": 14733,
+        "7.0": 3
+      },
+      "age_eq_85_topcode": 1203,
+      "age_special_97_98_99": {
+        "97": 73,
+        "98": 0,
+        "99": 8
+      },
+      "males_with_non_na_pregnow": 0,
+      "fem_18_49_na_pregnow": 0,
+      "fem_50_85_non_na_pregnow": 0,
+      "fem_age_97_99_asked_pregnow": {
+        "2.0": 49
+      },
+      "pregnow_code_counts": {
+        "nan": 24417,
+        "2.0": 7340,
+        "1.0": 231,
+        "9.0": 6,
+        "7.0": 3
+      },
+      "codebook_note": "Matches NCHS codebook: AGEP_A=85 top-codes 85+ (kept as bin 13); AGEP_A in {97,98,99} are Refused/NA/DK (excluded even when asked PREGNOW_A); PREGNOW_A is strictly asked of females 18-49 (and unknown-age females); PREGNOW_A=8 (Not Ascertained) excluded under dropped_preg_unknown."
+    },
+    {
+      "year": 2021,
+      "sex_codes": {
+        "2.0": 16102,
+        "1.0": 13378,
+        "9.0": 1,
+        "7.0": 1
+      },
+      "age_eq_85_topcode": 1032,
+      "age_special_97_98_99": {
+        "97": 76,
+        "98": 0,
+        "99": 10
+      },
+      "males_with_non_na_pregnow": 0,
+      "fem_18_49_na_pregnow": 0,
+      "fem_50_85_non_na_pregnow": 0,
+      "fem_age_97_99_asked_pregnow": {
+        "2.0": 60,
+        "7.0": 1
+      },
+      "pregnow_code_counts": {
+        "nan": 22557,
+        "2.0": 6711,
+        "1.0": 206,
+        "9.0": 5,
+        "8.0": 2,
+        "7.0": 1
+      },
+      "codebook_note": "Matches NCHS codebook: AGEP_A=85 top-codes 85+ (kept as bin 13); AGEP_A in {97,98,99} are Refused/NA/DK (excluded even when asked PREGNOW_A); PREGNOW_A is strictly asked of females 18-49 (and unknown-age females); PREGNOW_A=8 (Not Ascertained) excluded under dropped_preg_unknown."
+    },
+    {
+      "year": 2022,
+      "sex_codes": {
+        "2.0": 15050,
+        "1.0": 12598,
+        "9.0": 2,
+        "7.0": 1
+      },
+      "age_eq_85_topcode": 1002,
+      "age_special_97_98_99": {
+        "97": 59,
+        "98": 0,
+        "99": 5
+      },
+      "males_with_non_na_pregnow": 0,
+      "fem_18_49_na_pregnow": 0,
+      "fem_50_85_non_na_pregnow": 0,
+      "fem_age_97_99_asked_pregnow": {
+        "2.0": 41
+      },
+      "pregnow_code_counts": {
+        "nan": 21303,
+        "2.0": 6178,
+        "1.0": 162,
+        "7.0": 4,
+        "9.0": 2,
+        "8.0": 2
+      },
+      "codebook_note": "Matches NCHS codebook: AGEP_A=85 top-codes 85+ (kept as bin 13); AGEP_A in {97,98,99} are Refused/NA/DK (excluded even when asked PREGNOW_A); PREGNOW_A is strictly asked of females 18-49 (and unknown-age females); PREGNOW_A=8 (Not Ascertained) excluded under dropped_preg_unknown."
+    },
+    {
+      "year": 2023,
+      "sex_codes": {
+        "2.0": 16059,
+        "1.0": 13457,
+        "7.0": 4,
+        "9.0": 2
+      },
+      "age_eq_85_topcode": 1111,
+      "age_special_97_98_99": {
+        "97": 59,
+        "98": 0,
+        "99": 6
+      },
+      "males_with_non_na_pregnow": 0,
+      "fem_18_49_na_pregnow": 0,
+      "fem_50_85_non_na_pregnow": 0,
+      "fem_age_97_99_asked_pregnow": {
+        "2.0": 37
+      },
+      "pregnow_code_counts": {
+        "nan": 22805,
+        "2.0": 6502,
+        "1.0": 212,
+        "9.0": 3
+      },
+      "codebook_note": "Matches NCHS codebook: AGEP_A=85 top-codes 85+ (kept as bin 13); AGEP_A in {97,98,99} are Refused/NA/DK (excluded even when asked PREGNOW_A); PREGNOW_A is strictly asked of females 18-49 (and unknown-age females); PREGNOW_A=8 (Not Ascertained) excluded under dropped_preg_unknown."
+    },
+    {
+      "year": 2024,
+      "sex_codes": {
+        "2.0": 17639,
+        "1.0": 14985,
+        "7.0": 3,
+        "9.0": 2
+      },
+      "age_eq_85_topcode": 1189,
+      "age_special_97_98_99": {
+        "97": 48,
+        "98": 0,
+        "99": 4
+      },
+      "males_with_non_na_pregnow": 0,
+      "fem_18_49_na_pregnow": 0,
+      "fem_50_85_non_na_pregnow": 0,
+      "fem_age_97_99_asked_pregnow": {
+        "2.0": 30
+      },
+      "pregnow_code_counts": {
+        "nan": 25333,
+        "2.0": 7053,
+        "1.0": 238,
+        "9.0": 5
+      },
+      "codebook_note": "Matches NCHS codebook: AGEP_A=85 top-codes 85+ (kept as bin 13); AGEP_A in {97,98,99} are Refused/NA/DK (excluded even when asked PREGNOW_A); PREGNOW_A is strictly asked of females 18-49 (and unknown-age females); PREGNOW_A=8 (Not Ascertained) excluded under dropped_preg_unknown."
+    }
+  ],
+  "attrition_dev": {
+    "smd_definition": {
+      "continuous": "(mean_kept - mean_drop) / sqrt((s_kept^2 + s_drop^2) / 2) with ddof=1 (Austin 2009)",
+      "binary_category": "(p_kept - p_drop) / sqrt((p_kept*(1-p_kept) + p_drop*(1-p_drop)) / 2) (Austin 2009)",
+      "thresholds": "|SMD| < 0.10 negligible; 0.10-0.20 mild; > 0.20 notable imbalance"
+    },
+    "n_kept": 117317,
+    "n_dropped": 1335,
+    "kept_rate_pct": 98.87,
+    "by_class": {
+      "0": {
+        "total": 95086,
+        "kept": 94037,
+        "kept_pct": 98.9,
+        "p_kept": 0.80156,
+        "p_drop": 0.92668,
+        "smd": -0.3714
+      },
+      "1": {
+        "total": 10634,
+        "kept": 10575,
+        "kept_pct": 99.45,
+        "p_kept": 0.09014,
+        "p_drop": 0.05212,
+        "smd": 0.1483
+      },
+      "2": {
+        "total": 12729,
+        "kept": 12705,
+        "kept_pct": 99.81,
+        "p_kept": 0.1083,
+        "p_drop": 0.0212,
+        "smd": 0.3596
+      }
+    },
+    "by_sex": {
+      "Female": {
+        "total": 64472,
+        "kept": 63347,
+        "kept_pct": 98.26,
+        "p_kept": 0.53996,
+        "p_drop": 0.8427,
+        "smd": -0.6936
+      },
+      "Male": {
+        "total": 54166,
+        "kept": 53970,
+        "kept_pct": 99.64,
+        "p_kept": 0.46004,
+        "p_drop": 0.14682,
+        "smd": 0.7246
+      },
+      "Missing": {
+        "total": 14,
+        "kept": 0,
+        "kept_pct": 0.0,
+        "p_kept": 0.0,
+        "p_drop": 0.01049,
+        "smd": -0.1456
+      }
+    },
+    "by_age_group": {
+      "18-39": {
+        "total": 34642,
+        "kept": 33827,
+        "kept_pct": 97.65,
+        "p_kept": 0.28834,
+        "p_drop": 0.61049,
+        "smd": -0.6845
+      },
+      "40-59": {
+        "total": 35926,
+        "kept": 35809,
+        "kept_pct": 99.67,
+        "p_kept": 0.30523,
+        "p_drop": 0.08764,
+        "smd": 0.5694
+      },
+      "60+": {
+        "total": 47788,
+        "kept": 47681,
+        "kept_pct": 99.78,
+        "p_kept": 0.40643,
+        "p_drop": 0.08015,
+        "smd": 0.8222
+      },
+      "Missing": {
+        "total": 296,
+        "kept": 0,
+        "kept_pct": 0.0,
+        "p_kept": 0.0,
+        "p_drop": 0.22172,
+        "smd": -0.7548
+      }
+    },
+    "by_pir_tier": {
+      "High(>3.5)": {
+        "total": 57951,
+        "kept": 57330,
+        "kept_pct": 98.93,
+        "p_kept": 0.48868,
+        "p_drop": 0.46517,
+        "smd": 0.0471
+      },
+      "Low(<1.3)": {
+        "total": 18155,
+        "kept": 17923,
+        "kept_pct": 98.72,
+        "p_kept": 0.15277,
+        "p_drop": 0.17378,
+        "smd": -0.0569
+      },
+      "Mid(1.3-3.5)": {
+        "total": 42546,
+        "kept": 42064,
+        "kept_pct": 98.87,
+        "p_kept": 0.35855,
+        "p_drop": 0.36105,
+        "smd": -0.0052
+      }
+    },
+    "by_race": {
+      "Hispanic": {
+        "total": 16594,
+        "kept": 16381,
+        "kept_pct": 98.72,
+        "p_kept": 0.13963,
+        "p_drop": 0.15955,
+        "smd": -0.0559
+      },
+      "NH AIAN": {
+        "total": 774,
+        "kept": 764,
+        "kept_pct": 98.71,
+        "p_kept": 0.00651,
+        "p_drop": 0.00749,
+        "smd": -0.0117
+      },
+      "NH AIAN+Other": {
+        "total": 873,
+        "kept": 868,
+        "kept_pct": 99.43,
+        "p_kept": 0.0074,
+        "p_drop": 0.00375,
+        "smd": 0.0491
+      },
+      "NH Asian": {
+        "total": 6789,
+        "kept": 6676,
+        "kept_pct": 98.34,
+        "p_kept": 0.05691,
+        "p_drop": 0.08464,
+        "smd": -0.1083
+      },
+      "NH Black": {
+        "total": 12971,
+        "kept": 12796,
+        "kept_pct": 98.65,
+        "p_kept": 0.10907,
+        "p_drop": 0.13109,
+        "smd": -0.0678
+      },
+      "NH White": {
+        "total": 79310,
+        "kept": 78521,
+        "kept_pct": 99.01,
+        "p_kept": 0.66931,
+        "p_drop": 0.59101,
+        "smd": 0.1627
+      },
+      "Other/Multiple": {
+        "total": 1341,
+        "kept": 1311,
+        "kept_pct": 97.76,
+        "p_kept": 0.01117,
+        "p_drop": 0.02247,
+        "smd": -0.0879
+      }
+    },
+    "smd_continuous": {
+      "AGEP_A_18_85": {
+        "mean_kept": 52.7829,
+        "sd_kept": 18.39,
+        "mean_drop": 36.204,
+        "sd_drop": 14.2784,
+        "smd": 1.007
+      },
+      "POVRATTC_A_clip10": {
+        "mean_kept": 4.0972,
+        "sd_kept": 2.8224,
+        "mean_drop": 4.0623,
+        "sd_drop": 2.9385,
+        "smd": 0.0121
+      }
+    },
+    "max_abs_demographic_smd": 0.8222
+  },
+  "attrition_holdout_2024": {
+    "smd_definition": {
+      "continuous": "(mean_kept - mean_drop) / sqrt((s_kept^2 + s_drop^2) / 2) with ddof=1 (Austin 2009)",
+      "binary_category": "(p_kept - p_drop) / sqrt((p_kept*(1-p_kept) + p_drop*(1-p_drop)) / 2) (Austin 2009)",
+      "thresholds": "|SMD| < 0.10 negligible; 0.10-0.20 mild; > 0.20 notable imbalance"
+    },
+    "n_kept": 32282,
+    "n_dropped": 347,
+    "kept_rate_pct": 98.94,
+    "by_class": {
+      "0": {
+        "total": 25256,
+        "kept": 24988,
+        "kept_pct": 98.94,
+        "p_kept": 0.77405,
+        "p_drop": 0.89933,
+        "smd": -0.3439
+      },
+      "1": {
+        "total": 3615,
+        "kept": 3598,
+        "kept_pct": 99.53,
+        "p_kept": 0.11146,
+        "p_drop": 0.05705,
+        "smd": 0.1968
+      },
+      "2": {
+        "total": 3709,
+        "kept": 3696,
+        "kept_pct": 99.65,
+        "p_kept": 0.11449,
+        "p_drop": 0.04362,
+        "smd": 0.2649
+      }
+    },
+    "by_sex": {
+      "Female": {
+        "total": 17639,
+        "kept": 17344,
+        "kept_pct": 98.33,
+        "p_kept": 0.53727,
+        "p_drop": 0.85014,
+        "smd": -0.7216
+      },
+      "Male": {
+        "total": 14985,
+        "kept": 14938,
+        "kept_pct": 99.69,
+        "p_kept": 0.46273,
+        "p_drop": 0.13545,
+        "smd": 0.7654
+      },
+      "Missing": {
+        "total": 5,
+        "kept": 0,
+        "kept_pct": 0.0,
+        "p_kept": 0.0,
+        "p_drop": 0.01441,
+        "smd": -0.171
+      }
+    },
+    "by_age_group": {
+      "18-39": {
+        "total": 9356,
+        "kept": 9124,
+        "kept_pct": 97.52,
+        "p_kept": 0.28263,
+        "p_drop": 0.66859,
+        "smd": -0.8379
+      },
+      "40-59": {
+        "total": 9295,
+        "kept": 9260,
+        "kept_pct": 99.62,
+        "p_kept": 0.28685,
+        "p_drop": 0.10086,
+        "smd": 0.484
+      },
+      "60+": {
+        "total": 13926,
+        "kept": 13898,
+        "kept_pct": 99.8,
+        "p_kept": 0.43052,
+        "p_drop": 0.08069,
+        "smd": 0.8755
+      },
+      "Missing": {
+        "total": 52,
+        "kept": 0,
+        "kept_pct": 0.0,
+        "p_kept": 0.0,
+        "p_drop": 0.14986,
+        "smd": -0.5938
+      }
+    },
+    "by_pir_tier": {
+      "High(>3.5)": {
+        "total": 15531,
+        "kept": 15374,
+        "kept_pct": 98.99,
+        "p_kept": 0.47624,
+        "p_drop": 0.45245,
+        "smd": 0.0477
+      },
+      "Low(<1.3)": {
+        "total": 5102,
+        "kept": 5032,
+        "kept_pct": 98.63,
+        "p_kept": 0.15588,
+        "p_drop": 0.20173,
+        "smd": -0.1199
+      },
+      "Mid(1.3-3.5)": {
+        "total": 11996,
+        "kept": 11876,
+        "kept_pct": 99.0,
+        "p_kept": 0.36788,
+        "p_drop": 0.34582,
+        "smd": 0.0461
+      }
+    },
+    "by_race": {
+      "Hispanic": {
+        "total": 4762,
+        "kept": 4697,
+        "kept_pct": 98.64,
+        "p_kept": 0.1455,
+        "p_drop": 0.18732,
+        "smd": -0.1125
+      },
+      "NH AIAN": {
+        "total": 268,
+        "kept": 262,
+        "kept_pct": 97.76,
+        "p_kept": 0.00812,
+        "p_drop": 0.01729,
+        "smd": -0.082
+      },
+      "NH AIAN+Other": {
+        "total": 253,
+        "kept": 249,
+        "kept_pct": 98.42,
+        "p_kept": 0.00771,
+        "p_drop": 0.01153,
+        "smd": -0.0391
+      },
+      "NH Asian": {
+        "total": 1869,
+        "kept": 1842,
+        "kept_pct": 98.56,
+        "p_kept": 0.05706,
+        "p_drop": 0.07781,
+        "smd": -0.0828
+      },
+      "NH Black": {
+        "total": 3296,
+        "kept": 3266,
+        "kept_pct": 99.09,
+        "p_kept": 0.10117,
+        "p_drop": 0.08646,
+        "smd": 0.0505
+      },
+      "NH White": {
+        "total": 21770,
+        "kept": 21565,
+        "kept_pct": 99.06,
+        "p_kept": 0.66802,
+        "p_drop": 0.59078,
+        "smd": 0.1604
+      },
+      "Other/Multiple": {
+        "total": 411,
+        "kept": 401,
+        "kept_pct": 97.57,
+        "p_kept": 0.01242,
+        "p_drop": 0.02882,
+        "smd": -0.1156
+      }
+    },
+    "smd_continuous": {
+      "AGEP_A_18_85": {
+        "mean_kept": 53.5441,
+        "sd_kept": 18.5648,
+        "mean_drop": 35.8102,
+        "sd_drop": 14.3128,
+        "smd": 1.0699
+      },
+      "POVRATTC_A_clip10": {
+        "mean_kept": 4.0547,
+        "sd_kept": 2.8109,
+        "mean_drop": 4.0769,
+        "sd_drop": 3.0347,
+        "smd": -0.0076
+      }
+    },
+    "max_abs_demographic_smd": 0.8755
+  },
+  "partial_excluded_from_core": [
+    "URBRRL_partial"
+  ],
+  "output_dir": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\data\\processed\\nhis_v3"
+}

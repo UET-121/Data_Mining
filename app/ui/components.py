@@ -1,4 +1,4 @@
-"""Reusable design-system UI components for GlucoLens."""
+"""Các thành phần giao diện tái sử dụng cho GlucoLens (tiếng Việt, chuẩn WCAG 2.2 AA)."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ from html import escape
 from typing import Any
 
 import numpy as np
+import pandas as pd
 import streamlit as st
 
 from app.ui.content import (
@@ -17,6 +18,7 @@ from app.ui.content import (
     DISCLAIMER,
     QUESTIONS,
     REVIEW_STEP_INDEX,
+    STEP_SHORT_TITLES,
     STEP_TITLES,
     STEPS,
     bmi_category,
@@ -63,7 +65,7 @@ _SVG_ICONS: dict[str, str] = {
 
 
 def render_callout(title: str, body: str, tone: str = "info") -> None:
-    """Render an accessible status callout with dual icon + color encoding."""
+    """Hiển thị thông báo trạng thái kết hợp đồng thời biểu tượng và màu sắc."""
     safe_tone = tone if tone in ("info", "success", "warning", "danger") else "info"
     icon = _SVG_ICONS.get(safe_tone, _SVG_ICONS["info"])
     st.html(
@@ -75,22 +77,22 @@ def render_callout(title: str, body: str, tone: str = "info") -> None:
 
 
 def render_disclaimer_banner(compact: bool = False) -> None:
-    """Render the mandatory educational and non-diagnostic disclaimer."""
-    title = "Educational & Research Tool" if compact else "Important Medical Notice"
+    """Hiển thị cảnh báo bắt buộc về mục đích giáo dục và không thay thế chẩn đoán."""
+    title = "Công cụ giáo dục & nghiên cứu" if compact else "Lưu ý y khoa quan trọng"
     st.html(
         f'<section class="gl-callout gl-tone-info" role="note" '
-        f'aria-label="Educational and medical disclaimer">'
+        f'aria-label="Cảnh báo giáo dục và y khoa">'
         f"{_SVG_ICONS['shield']}"
         f"<div><strong>{escape(title)}</strong><p>{escape(DISCLAIMER)}</p></div>"
         f"</section>"
     )
 
 
-def render_page_header(eyebrow: str, title: str, subtitle: str) -> None:
-    """Render a consistent page header with eyebrow kicker, H1, and lead copy."""
+def render_page_header(context: str, title: str, subtitle: str) -> None:
+    """Hiển thị tiêu đề trang đồng nhất (nhãn ngữ cảnh sentence-case, H1, mô tả ngắn)."""
     st.html(
         f'<header class="gl-page-header">'
-        f'<span class="gl-eyebrow">{escape(eyebrow)}</span>'
+        f'<div class="gl-context-label">{escape(context)}</div>'
         f'<h1 class="gl-h1">{escape(title)}</h1>'
         f'<p class="gl-lead">{escape(subtitle)}</p>'
         f"</header>"
@@ -98,10 +100,10 @@ def render_page_header(eyebrow: str, title: str, subtitle: str) -> None:
 
 
 def render_step_progress(current_step: int, answers: dict[str, Any]) -> None:
-    """Render the 7-stage horizontal step progress bar and completion summary."""
+    """Hiển thị thanh tiến độ 7 chặng nằm ngang kèm số câu đã hoàn tất."""
     answered, total = completion_counts(answers)
     items_html: list[str] = []
-    for idx, label in enumerate(STEP_TITLES):
+    for idx, short_label in enumerate(STEP_SHORT_TITLES):
         if idx < len(STEPS):
             step_done, step_total = step_completion_counts(idx, answers)
             is_done = step_done == step_total and idx != current_step
@@ -113,17 +115,17 @@ def render_step_progress(current_step: int, answers: dict[str, Any]) -> None:
         items_html.append(
             f'<li class="{cls}"{aria_curr}>'
             f'<div class="bar"></div>'
-            f'<span class="lbl">{idx + 1}. {escape(label)}</span>'
+            f'<span class="lbl">{idx + 1}. {escape(short_label)}</span>'
             f"</li>"
         )
 
     step_name = STEP_TITLES[current_step]
     st.html(
-        f'<nav aria-label="Assessment progress">'
+        f'<nav aria-label="Tiến độ đánh giá">'
         f'<ol class="gl-steps">{"".join(items_html)}</ol>'
         f'<div class="gl-step-meta">'
-        f"Step {current_step + 1} of {len(STEP_TITLES)}: <strong>{escape(step_name)}</strong>"
-        f" &middot; {answered} of {total} questions answered"
+        f"Bước {current_step + 1} / {len(STEP_TITLES)}: <strong>{escape(step_name)}</strong>"
+        f" · Đã trả lời {answered}/{total} câu hỏi"
         f"</div></nav>"
     )
 
@@ -138,27 +140,30 @@ def _render_field_error(message: str | None) -> None:
     )
 
 
+def _apply_bmi_value(bmi_value: float, category_label: str) -> None:
+    set_answer("BMI", bmi_value)
+    st.toast(f"Đã điền BMI = {bmi_value:.1f} ({category_label}).", icon=":material/check:")
+
+
 def render_bmi_calculator_card() -> None:
-    """Render an inline metric/imperial BMI helper inside the Body Measurements step."""
+    """Hiển thị bộ tính nhanh chỉ số BMI theo hệ mét hoặc hệ Anh."""
     with st.container(border=True, key="card-muted-bmi-calc"):
-        st.markdown("**Need to calculate your BMI?**")
-        st.caption(
-            "Choose Metric or Imperial units, enter height and weight, then apply the value."
-        )
+        st.markdown("**Chưa biết chỉ số BMI của bạn?**")
+        st.caption("Chọn đơn vị, nhập chiều cao và cân nặng, rồi nhấn áp dụng để điền tự động.")
         unit = st.segmented_control(
-            "Measurement units",
-            options=["Metric (cm, kg)", "Imperial (ft/in, lb)"],
+            "Đơn vị đo",
+            options=["Hệ mét (cm, kg)", "Hệ Anh (ft/in, lb)"],
             key="bmi_unit",
             label_visibility="collapsed",
         )
         if unit is None:
-            unit = "Metric (cm, kg)"
+            unit = "Hệ mét (cm, kg)"
 
-        if unit.startswith("Metric"):
+        if unit.startswith("Hệ mét"):
             c1, c2 = st.columns(2)
             with c1:
                 h_cm = st.number_input(
-                    "Height (cm)",
+                    "Chiều cao (cm)",
                     min_value=100.0,
                     max_value=240.0,
                     step=0.5,
@@ -167,7 +172,7 @@ def render_bmi_calculator_card() -> None:
                 )
             with c2:
                 w_kg = st.number_input(
-                    "Weight (kg)",
+                    "Cân nặng (kg)",
                     min_value=25.0,
                     max_value=250.0,
                     step=0.5,
@@ -179,23 +184,15 @@ def render_bmi_calculator_card() -> None:
             c1, c2, c3 = st.columns(3)
             with c1:
                 h_ft = st.number_input(
-                    "Feet",
-                    min_value=3,
-                    max_value=7,
-                    step=1,
-                    key="calc_height_ft",
+                    "Feet", min_value=3, max_value=7, step=1, key="calc_height_ft"
                 )
             with c2:
                 h_in = st.number_input(
-                    "Inches",
-                    min_value=0,
-                    max_value=11,
-                    step=1,
-                    key="calc_height_in",
+                    "Inch", min_value=0, max_value=11, step=1, key="calc_height_in"
                 )
             with c3:
                 w_lb = st.number_input(
-                    "Weight (lb)",
+                    "Cân nặng (lb)",
                     min_value=60.0,
                     max_value=550.0,
                     step=1.0,
@@ -207,18 +204,21 @@ def render_bmi_calculator_card() -> None:
 
         clamped_bmi = round(float(np.clip(raw_bmi, BMI_MIN, BMI_MAX)), 1)
         cat_label = bmi_category(clamped_bmi)
-        c_prev, c_btn = st.columns([1.4, 1.0], vertical_alignment="center")
+        c_prev, c_btn = st.columns([1.3, 1.1], vertical_alignment="center")
         with c_prev:
-            st.markdown(f"Calculated BMI: **`{clamped_bmi:.1f}`** ({cat_label})")
+            st.markdown(f"BMI ước tính: **`{clamped_bmi:.1f}`** ({cat_label})")
         with c_btn:
-            if st.button("Use this BMI", key="btn_apply_bmi", width="stretch"):
-                set_answer("BMI", clamped_bmi)
-                st.toast(f"BMI set to {clamped_bmi:.1f} ({cat_label}).", icon=":material/check:")
-                st.rerun()
+            st.button(
+                "Áp dụng chỉ số BMI này",
+                key="btn_apply_bmi",
+                width="stretch",
+                on_click=_apply_bmi_value,
+                args=(clamped_bmi, cat_label),
+            )
 
 
 def render_question_control(col: str, field_error: str | None = None) -> None:
-    """Render one accessible, plain-language input control backed by canonical state."""
+    """Hiển thị một trường câu hỏi tiếng Việt dễ tiếp cận liên kết với session state."""
     q = QUESTIONS[col]
     seed_widget_key(col)
     label_text = f"{q.label} *"
@@ -242,7 +242,7 @@ def render_question_control(col: str, field_error: str | None = None) -> None:
             label_text,
             options=opts,
             index=None,
-            placeholder="Choose an option...",
+            placeholder="Chọn một mục...",
             format_func=lambda k, m=q.options: m[k],
             help=q.help,
             key=f"w_{col}",
@@ -257,7 +257,7 @@ def render_question_control(col: str, field_error: str | None = None) -> None:
             value=None,
             step=0.1,
             format="%.1f",
-            placeholder="Enter BMI between 12.0 and 98.0",
+            placeholder="Nhập BMI từ 12.0 đến 98.0",
             help=q.help,
             key=f"w_{col}",
             on_change=sync_widget_to_answer,
@@ -267,12 +267,14 @@ def render_question_control(col: str, field_error: str | None = None) -> None:
         if curr_bmi is not None:
             cat_label = bmi_category(float(curr_bmi))
             st.badge(
-                f"WHO Category: {cat_label}", icon=":material/monitor_weight:", color="primary"
+                f"Phân loại WHO: {cat_label}",
+                icon=":material/monitor_weight:",
+                color="primary",
             )
             if float(curr_bmi) > BMI_MODEL_CAP:
                 st.caption(
-                    f"Note: Values above {BMI_MODEL_CAP:.0f} are accepted and capped at "
-                    f"{BMI_MODEL_CAP:.0f} during model inference to reduce survey outlier noise."
+                    f"Lưu ý: Giá trị trên {BMI_MODEL_CAP:.0f} vẫn được chấp nhận và được giới hạn "
+                    f"ở mức {BMI_MODEL_CAP:.0f} khi mô hình suy luận để giảm nhiễu ngoại lai."
                 )
     elif q.kind == "days":
         st.number_input(
@@ -281,38 +283,41 @@ def render_question_control(col: str, field_error: str | None = None) -> None:
             max_value=30,
             value=None,
             step=1,
-            placeholder="Whole number of days (0 – 30)",
+            placeholder="Số ngày nguyên (0 – 30)",
             help=q.help,
             key=f"w_{col}",
             on_change=sync_widget_to_answer,
             args=(col,),
         )
         with st.container(horizontal=True, wrap=True, gap="small"):
-            for lbl, preset_val in (("0 days", 0), ("3 days", 3), ("7 days", 7), ("14 days", 14)):
-                if st.button(lbl, key=f"quick_{col}_{preset_val}"):
-                    set_answer(col, preset_val)
-                    st.rerun()
+            for lbl, preset_val in (("0 ngày", 0), ("3 ngày", 3), ("7 ngày", 7), ("14 ngày", 14)):
+                st.button(
+                    lbl,
+                    key=f"quick_{col}_{preset_val}",
+                    on_click=set_answer,
+                    args=(col, preset_val),
+                )
 
     _render_field_error(field_error)
 
 
 def render_probability_bars_html(probabilities: list[float], predicted_class: int) -> None:
-    """Render semantic accessible progress bars across all three diabetes classes."""
+    """Hiển thị 3 thanh xác suất dễ đọc kèm thuộc tính ARIA đầy đủ."""
     rows: list[str] = []
     for cls_id in CLASS_IDS:
         meta = CLASS_META[cls_id]
         pct = float(probabilities[cls_id]) * 100.0
         bar_w = min(max(pct, 0.0), 100.0)
-        tag = '<span class="gl-tag">Screening Category</span>' if cls_id == predicted_class else ""
+        tag = '<span class="gl-tag">Nhóm sàng lọc</span>' if cls_id == predicted_class else ""
         rows.append(
             f'<li class="gl-prob-row gl-tone-{meta.tone}">'
             f'<div class="gl-prob-head">'
-            f'<span class="gl-prob-name">Class {cls_id}: {escape(meta.label)}{tag}</span>'
+            f'<span class="gl-prob-name">Nhóm {cls_id}: {escape(meta.label)}{tag}</span>'
             f'<span class="gl-prob-val">{pct:.1f}%</span>'
             f"</div>"
             f'<div class="gl-prob-track" role="progressbar" aria-valuenow="{pct:.1f}" '
             f'aria-valuemin="0" aria-valuemax="100" '
-            f'aria-label="{escape(meta.label)} model probability {pct:.1f}%">'
+            f'aria-label="{escape(meta.label)} xác suất mô hình {pct:.1f}%">'
             f'<div class="gl-prob-fill" style="width:{bar_w:.2f}%"></div>'
             f"</div>"
             f"</li>"
@@ -320,8 +325,52 @@ def render_probability_bars_html(probabilities: list[float], predicted_class: in
     st.html(f'<ul class="gl-prob">{"".join(rows)}</ul>')
 
 
+def render_data_table_html(
+    df: pd.DataFrame,
+    aria_label: str,
+    max_height_px: int | None = None,
+) -> None:
+    """Kết xuất bảng HTML ngữ nghĩa tương thích Sáng/Tối (không bị nền trắng ở Dark mode)."""
+    if df is None or df.empty:
+        st.caption("Không có dữ liệu để hiển thị.")
+        return
+
+    cols = list(df.columns)
+    numeric_cols = {
+        c
+        for c in cols
+        if pd.api.types.is_numeric_dtype(df[c])
+        or all(
+            isinstance(v, str) and (v.startswith(("+", "-")) or v.replace(".", "", 1).isdigit())
+            for v in df[c].dropna().head(5)
+        )
+    }
+    thead = "".join(
+        f'<th scope="col" class="{"num" if c in numeric_cols else ""}">{escape(str(c))}</th>'
+        for c in cols
+    )
+    body_rows: list[str] = []
+    for _, row in df.iterrows():
+        cells = []
+        for c in cols:
+            val = row[c]
+            text = "—" if val is None or (isinstance(val, float) and np.isnan(val)) else str(val)
+            cls_attr = ' class="num"' if c in numeric_cols else ""
+            cells.append(f"<td{cls_attr}>{escape(text)}</td>")
+        body_rows.append(f"<tr>{''.join(cells)}</tr>")
+
+    style_attr = f' style="max-height:{max_height_px}px; overflow-y:auto;"' if max_height_px else ""
+    st.html(
+        f'<div class="gl-table-wrap"{style_attr} role="region" aria-label="{escape(aria_label)}">'
+        f'<table class="gl-table">'
+        f"<thead><tr>{thead}</tr></thead>"
+        f"<tbody>{''.join(body_rows)}</tbody>"
+        f"</table></div>"
+    )
+
+
 def render_skeleton_loading() -> None:
-    """Show a lightweight skeleton placeholder while loading artifacts or computing."""
+    """Khung giữ chỗ nhẹ trong lúc nạp mô hình hoặc tính toán."""
     st.html(
         '<div class="gl-skel" aria-hidden="true">'
         '<span class="lg"></span>'
@@ -332,56 +381,56 @@ def render_skeleton_loading() -> None:
     )
 
 
-@st.dialog("Clear your current answers?", width="small")
+@st.dialog("Xóa các câu trả lời hiện tại?", width="small")
 def open_reset_confirm_dialog() -> None:
-    """Confirm destructive reset before clearing entered health answers and results."""
+    """Xác nhận trước khi xóa toàn bộ câu trả lời và kết quả đã nhập."""
     st.write(
-        "This will erase all answers you have entered so far and clear any displayed results. "
-        "You can reload a sample profile anytime."
+        "Thao tác này sẽ xóa toàn bộ câu trả lời bạn đã nhập cùng kết quả đang hiển thị. "
+        "Bạn có thể tải lại hồ sơ mẫu bất cứ lúc nào."
     )
     c1, c2 = st.columns(2)
     with c1:
-        if st.button("Cancel", key="dlg_cancel_reset", width="stretch"):
+        if st.button("Hủy", key="dlg_cancel_reset", width="stretch"):
             st.rerun()
     with c2:
         if st.button(
-            "Yes, clear answers", key="dlg_confirm_reset", type="primary", width="stretch"
+            "Có, xóa câu trả lời", key="dlg_confirm_reset", type="primary", width="stretch"
         ):
             reset_assessment()
-            st.toast("Assessment cleared.", icon=":material/refresh:")
+            st.toast("Đã xóa biểu mẫu đánh giá.", icon=":material/refresh:")
             st.rerun()
 
 
-@st.dialog("How to Use GlucoLens", width="medium")
+@st.dialog("Hướng dẫn sử dụng GlucoLens", width="medium")
 def open_quick_guide_dialog() -> None:
-    """Modal quick guide accessible from any page."""
+    """Hộp thoại hướng dẫn nhanh mở được từ mọi trang."""
     st.markdown(
         f"""
-1. **Start an Assessment (or Try a Sample):** Open **Health Assessment** and answer 6 short
-   sections (`21` questions total), or click any example profile on **Home** to explore right away.
-2. **Navigate Without Losing Answers:** Move freely between steps or switch between *Guided steps*
-   and *All sections* — all answers stay saved in your current session.
-3. **Review Screening Results Responsibly:** See the model's screening category, all three class
-   probabilities (`No Diabetes`, `Prediabetes`, `Diabetes`), plain-language SHAP factors, and your
-   nearest survey health-profile group.
-4. **Medical Notice:** {DISCLAIMER}
+1. **Bắt đầu đánh giá (hoặc thử mẫu 1 chạm):** Vào **Đánh giá sức khỏe** và điền 6 mục ngắn
+   (`21` câu hỏi), hoặc nhấn **Xem thử hồ sơ này** ngay trên **Trang chủ**.
+2. **Thao tác tối giản, không mất dữ liệu:** Dùng các nút điền nhanh theo từng mục, chuyển đổi
+   giữa *Theo từng bước* và *Tất cả các mục* bất kỳ lúc nào mà vẫn giữ nguyên mọi câu trả lời.
+3. **Đổi giao diện Sáng / Tối:** Nhấn biểu tượng mặt trời / mặt trăng ở góc trên bên phải thanh điều hướng để chuyển giữa Chế độ sáng và Chế độ tối.
+4. **Đọc kết quả có trách nhiệm:** Xem nhóm sàng lọc, xác suất cả ba nhóm (*Không mắc tiểu đường*,
+   *Tiền tiểu đường*, *Tiểu đường*), giải thích SHAP và nhóm hồ sơ khảo sát tương đồng.
+5. **Lưu ý y khoa:** {DISCLAIMER}
 """
     )
-    if st.button("Got it", key="dlg_close_guide", type="primary", width="stretch"):
+    if st.button("Đã hiểu", key="dlg_close_guide", type="primary", width="stretch"):
         st.rerun()
 
 
 def render_footer() -> None:
-    """Render consistent footer across all pages."""
+    """Hiển thị chân trang đồng nhất trên toàn bộ các trang."""
     st.html(
         f'<footer class="gl-footer">'
-        f"<span><strong>{escape(APP_NAME)}</strong> &middot; CDC BRFSS 2015 Research Explorer "
-        f"(n = 253,680)</span>"
+        f"<span><strong>{escape(APP_NAME)}</strong> · Khám phá Nguy cơ Tiểu đường · "
+        f"CDC BRFSS 2015 (n = 253,680)</span>"
         f"<span>{escape(DISCLAIMER)}</span>"
         f"</footer>"
     )
 
 
 def get_review_step_index() -> int:
-    """Return canonical index of the Review & Submit step."""
+    """Trả về chỉ số bước Xem lại & Gửi."""
     return REVIEW_STEP_INDEX

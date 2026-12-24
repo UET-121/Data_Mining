@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0.0",
+  "verified_against_cdc_htm": true,
+  "analytes": {
+    "LBXGH": {
+      "units": "%",
+      "target_era": "unadjusted_raw_label",
+      "adjustment": "none",
+      "note": "GHB_L (2021-2023) switched mid-cycle from Tosoh G8 to Bio-Rad D-100 (Tosoh ~2.3% higher, r=0.999, unadjusted by CDC, no per-row analyzer flag); 2007-2008 also had rightward shift. Keep raw label and report 3-part sensitivity.",
+      "sensitivity_cutpoints": {
+        "standard": [
+          5.7,
+          6.5
+        ],
+        "symmetric_minus_0_1": [
+          5.6,
+          6.4
+        ],
+        "symmetric_plus_0_1": [
+          5.8,
+          6.6
+        ],
+        "biorad_asymmetric": [
+          5.57,
+          6.35
+        ],
+        "boundary_bands": [
+          [
+            5.6,
+            5.8
+          ],
+          [
+            6.4,
+            6.6
+          ]
+        ]
+      }
+    },
+    "LBXGLU": {
+      "units": "mg/dL",
+      "target_era": "Cobas_C311_C503_2015_2023",
+      "sources": [
+        "GLU_E.htm",
+        "GLU_I.htm"
+      ],
+      "equations": {
+        "2005-2006": "x_modp = x + 1.148; y = 1.023 * x_modp - 0.5108",
+        "2007-2012": "y = 1.023 * x - 0.5108",
+        "2013-2014": "y = 1.023 * x - 0.5108  # No ModP->C501 CDC eq; run 2015+ sensitivity",
+        "2015-2023": "native"
+      }
+    },
+    "LBXGLT": {
+      "units": "mg/dL",
+      "target_era": "Cobas_C311_2015_2016",
+      "sources": [
+        "OGTT_E.htm",
+        "OGTT_I.htm"
+      ],
+      "equations": {
+        "2005-2006": "x_modp = x + 1.148; y = 1.023 * x_modp - 0.5108",
+        "2007-2014": "y = 1.023 * x - 0.5108",
+        "2015-2016": "native"
+      }
+    },
+    "LBXIN": {
+      "units": "uU/mL",
+      "target_era": "Tosoh_AIA900_2013_2023",
+      "sources": [
+        "GLU_F.htm",
+        "GLU_G.htm",
+        "INS_H.htm"
+      ],
+      "equations": {
+        "2005-2010": "x_roche = 0.8868 * x + 0.0011 * x**2 - 0.0744; y = 10 ** (1.024 * log10(clip(x_roche, 1e-3, None)) - 0.0802)",
+        "2011-2012": "y = 10 ** (1.024 * log10(clip(x, 1e-3, None)) - 0.0802)",
+        "2013-2023": "native"
+      }
+    },
+    "TRIGLY": {
+      "units": "mg/dL",
+      "units_verified_in_htm": "TRIGLY_L.htm (weighted Deming regression, mg/dL, r=0.999)",
+      "target_era": "Cobas_8000_non_glycerol_blanked_2021_2023",
+      "sources": [
+        "TRIGLY_L.htm"
+      ],
+      "equations": {
+        "2005-2020": "LBXTLG = 12.45 + 1.022 * LBXTR",
+        "2021-2023": "native (LBXTLG)"
+      }
+    },
+    "BIOPRO": {
+      "target_era": "Cobas_6000_8000_2017_2023",
+      "sources": [
+        "BIOPRO_D.htm",
+        "P_BIOPRO.htm"
+      ],
+      "equations": {
+        "LBXSCR": {
+          "units": "mg/dL",
+          "2005-2006": "x_idms = -0.016 + 0.978 * x; y = 0.9515 * x_idms + 0.06608",
+          "2007-2016": "y = 0.9515 * x + 0.06608",
+          "2017-2023": "native"
+        },
+        "LBXSAL": {
+          "units": "g/dL",
+          "2005-2016": "y = 0.9581 * x - 0.0108",
+          "2017-2023": "native"
+        },
+        "LBXSASSI": {
+          "units": "U/L",
+          "2005-2016": "y = clip(0.9822 * x - 3.695, 1.0, None)",
+          "2017-2023": "native"
+        },
+        "LBXSATSI": {
+          "units": "U/L",
+          "2005-2016": "y = clip(0.9869 * x - 2.653, 1.0, None)",
+          "2017-2023": "native"
+        },
+        "LBXSBU": {
+          "units": "mg/dL",
+          "2005-2016": "y = clip(0.9992 * x - 0.4484, 1.0, None)",
+          "2017-2023": "native"
+        },
+        "LBXSGTSI": {
+          "units": "U/L",
+          "2005-2016": "y = clip(1.243 * x - 2.938, 1.0, None)",
+          "2017-2023": "native"
+        },
+        "LBXSUA": {
+          "units": "mg/dL",
+          "2005-2016": "y = clip(1.073 * x - 0.2495, 0.1, None)",
+          "2017-2023": "native"
+        },
+        "no_adjustment": [
+          "LBXSC3SI",
+          "LBXSCA",
+          "LBXSCLSI",
+          "LBXSKSI",
+          "LBXSNASI",
+          "LBXSPH",
+          "LBXSTB",
+          "LBXSTP",
+          "LBXSGB"
+        ]
+      }
+    },
+    "BPX_BPXO": {
+      "units": "mmHg",
+      "target_era": "drop_reading_1_consistent_policy",
+      "note": "Mercury (2005-2016) vs oscillometric Omron (2017-2023); drop reading 1 when >=2 valid readings exist and apply CDC DBP==0 rule. Residual device shift noted."
+    }
+  }
+}
