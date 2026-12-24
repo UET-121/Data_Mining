@@ -1,7 +1,8 @@
-"""Accessible, responsive Plotly and TreeSHAP visualizations for GlucoLens."""
+"""Biểu đồ Plotly và Matplotlib TreeSHAP tương thích Sáng/Tối (IAI · UET–VNU)."""
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Any
 
 import matplotlib
@@ -14,22 +15,38 @@ from plotly.subplots import make_subplots
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from app.ui.content import CLASS_META, FEATURE_NAMES, format_feature_value
-from app.ui.theme import FONT_STACK, TOKENS
-from data_mining.config import CLASS_IDS, CLASS_LABELS
+from app.ui.content import (
+    CLASS_META,
+    CLUSTER_NAMES_VI,
+    FEATURE_NAMES,
+    format_feature_value,
+)
+from app.ui.theme import FONT_STACK, get_class_colors, get_tokens, normalize_theme_mode
+from data_mining.config import CLASS_IDS
+
+
+def _hover_style(tokens: dict[str, str]) -> dict[str, Any]:
+    return {
+        "bgcolor": tokens["surface-elevated"],
+        "bordercolor": tokens["border"],
+        "font": {"color": tokens["text"], "family": FONT_STACK, "size": 12.5},
+    }
 
 
 def build_plain_probability_chart(
     probabilities: list[float],
     predicted_class: int,
+    theme_mode: str = "light",
 ) -> go.Figure:
-    """Create a clean, mobile-friendly horizontal bar chart of the 3 class probabilities."""
+    """Biểu đồ cột ngang xác suất 3 nhóm (tương thích chế độ Sáng/Tối)."""
+    tokens = get_tokens(theme_mode)
+    cls_colors = get_class_colors(theme_mode)
     labels = [
-        f"{CLASS_META[c].label}" + (" (Screening)" if c == predicted_class else "")
+        f"{CLASS_META[c].label}" + (" (Sàng lọc)" if c == predicted_class else "")
         for c in reversed(CLASS_IDS)
     ]
     probs_pct = [float(probabilities[c]) * 100.0 for c in reversed(CLASS_IDS)]
-    colors = [CLASS_META[c].color for c in reversed(CLASS_IDS)]
+    colors = [cls_colors[c][0] for c in reversed(CLASS_IDS)]
 
     fig = go.Figure(
         go.Bar(
@@ -39,21 +56,24 @@ def build_plain_probability_chart(
             marker={"color": colors, "line": {"width": 0}},
             text=[f"{p:.1f}%" for p in probs_pct],
             textposition="outside",
+            textfont={"color": tokens["text"]},
             cliponaxis=False,
-            hovertemplate="%{y}<br>Model Probability: %{x:.2f}%<extra></extra>",
+            hovertemplate="%{y}<br>Xác suất mô hình: %{x:.2f}%<extra></extra>",
         )
     )
     fig.update_layout(
         height=230,
-        margin={"l": 10, "r": 55, "t": 12, "b": 28},
+        margin={"l": 10, "r": 58, "t": 12, "b": 32},
         xaxis={
-            "title": "Model Probability (%)",
-            "range": [0, max(105.0, max(probs_pct) * 1.18)],
-            "gridcolor": TOKENS["border-soft"],
+            "title": {"text": "Xác suất mô hình (%)", "font": {"color": tokens["text-muted"]}},
+            "range": [0, max(105.0, max(probs_pct) * 1.2)],
+            "gridcolor": tokens["border-soft"],
+            "tickfont": {"color": tokens["text-muted"]},
             "zeroline": False,
         },
-        yaxis={"automargin": True},
-        font={"family": FONT_STACK, "color": TOKENS["text"], "size": 13},
+        yaxis={"automargin": True, "tickfont": {"color": tokens["text"]}},
+        font={"family": FONT_STACK, "color": tokens["text"], "size": 13},
+        hoverlabel=_hover_style(tokens),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         showlegend=False,
@@ -67,16 +87,23 @@ def build_plain_shap_chart(
     class_idx: int,
     top_n: int = 8,
     shap_space: str = "probability",
+    theme_mode: str = "light",
+    feature_names_map: dict[str, str] | None = None,
+    value_formatter: Callable[[str, float | None], str] | None = None,
 ) -> go.Figure:
-    """Plot top positive and negative plain-language SHAP contributions (pp or log-odds)."""
+    """Biểu đồ top yếu tố SHAP tăng/giảm dễ hiểu (điểm phần trăm hoặc log-odds)."""
+    names_map = feature_names_map or FEATURE_NAMES
+    val_fmt = value_formatter or format_feature_value
+    tokens = get_tokens(theme_mode)
+    neg_bar = "#506A8A" if normalize_theme_mode(theme_mode) == "dark" else "#5D738E"
     scale = 100.0 if shap_space == "probability" else 1.0
-    unit = "pp" if shap_space == "probability" else "log-odds"
+    unit = "đpt" if shap_space == "probability" else "log-odds"
     values = np.asarray(explanation.values, dtype=np.float64) * scale
     data_vals = np.asarray(explanation.data, dtype=np.float64)
     feat_names = list(explanation.feature_names)
 
     order = np.argsort(np.abs(values))[::-1][:top_n]
-    order = order[::-1]  # largest at top of horizontal bar chart
+    order = order[::-1]
 
     y_labels: list[str] = []
     x_vals: list[float] = []
@@ -85,26 +112,28 @@ def build_plain_shap_chart(
     text_labels: list[str] = []
 
     cls_label = CLASS_META[class_idx].label
-    metric_noun = "probability" if shap_space == "probability" else "log-odds score"
+    metric_noun = "xác suất" if shap_space == "probability" else "điểm log-odds"
     for idx in order:
         col = feat_names[idx]
-        pretty_name = FEATURE_NAMES.get(col, col)
-        pretty_val = format_feature_value(col, data_vals[idx])
+        pretty_name = names_map.get(col, col)
+        pretty_val = val_fmt(
+            col, None if not np.isfinite(data_vals[idx]) else float(data_vals[idx])
+        )
         shift = float(values[idx])
         arrow = "▲" if shift >= 0 else "▼"
         y_labels.append(f"{pretty_name}: {pretty_val}")
         x_vals.append(shift)
-        bar_colors.append(TOKENS["primary"] if shift >= 0 else "#64748B")
+        bar_colors.append(tokens["primary"] if shift >= 0 else neg_bar)
         text_labels.append(f"{arrow} {shift:+.2f} {unit}")
         direction = (
-            f"Pushes {cls_label} {metric_noun} up"
+            f"Đẩy {metric_noun} nhóm {cls_label} lên"
             if shift >= 0
-            else f"Pushes {cls_label} {metric_noun} down"
+            else f"Kéo {metric_noun} nhóm {cls_label} xuống"
         )
         hover_text.append(f"{pretty_name} ({pretty_val})<br>{direction}: {shift:+.2f} {unit}")
 
     max_abs = max((abs(v) for v in x_vals), default=1.0)
-    pad = max(max_abs * 0.35, 0.5)
+    pad = max(max_abs * 0.4, 0.6)
 
     fig = go.Figure(
         go.Bar(
@@ -114,23 +143,31 @@ def build_plain_shap_chart(
             marker_color=bar_colors,
             text=text_labels,
             textposition="outside",
+            textfont={"color": tokens["text"]},
             cliponaxis=False,
             hovertext=hover_text,
             hoverinfo="text",
         )
     )
-    fig.add_vline(x=0.0, line_color=TOKENS["border"], line_width=1.5)
+    fig.add_vline(x=0.0, line_color=tokens["border-control"], line_width=1.5)
+    axis_title = (
+        f"Thay đổi xác suất nhóm {cls_label} (điểm phần trăm — đpt)"
+        if shap_space == "probability"
+        else f"Thay đổi log-odds nhóm {cls_label}"
+    )
     fig.update_layout(
-        height=max(290, 38 * len(order) + 60),
-        margin={"l": 10, "r": 65, "t": 18, "b": 34},
+        height=max(300, 38 * len(order) + 64),
+        margin={"l": 10, "r": 72, "t": 18, "b": 40},
         xaxis={
-            "title": f"Shift in {cls_label} Probability (percentage points)",
+            "title": {"text": axis_title, "font": {"color": tokens["text-muted"]}},
             "range": [-(max_abs + pad), max_abs + pad],
-            "gridcolor": TOKENS["border-soft"],
+            "gridcolor": tokens["border-soft"],
+            "tickfont": {"color": tokens["text-muted"]},
             "zeroline": False,
         },
-        yaxis={"automargin": True},
-        font={"family": FONT_STACK, "color": TOKENS["text"], "size": 12.5},
+        yaxis={"automargin": True, "tickfont": {"color": tokens["text"]}},
+        font={"family": FONT_STACK, "color": tokens["text"], "size": 12.5},
+        hoverlabel=_hover_style(tokens),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         showlegend=False,
@@ -144,8 +181,13 @@ def build_all_clusters_chart(
     assigned_cluster_id: int,
     cohort_at_risk_pct: float,
     cluster_metadata: dict[int, dict[str, object]] | None = None,
+    theme_mode: str = "light",
 ) -> go.Figure:
-    """Compare diabetes + prediabetes prevalence across all 6 discovered health profiles."""
+    """So sánh tỷ lệ tiền tiểu đường + tiểu đường trên cả 6 nhóm hồ sơ sức khỏe."""
+    del cluster_metadata  # Dùng từ điển tiếng Việt chuẩn từ content.py (không sửa joblib gốc).
+    tokens = get_tokens(theme_mode)
+    muted_bar = "#506A8A" if normalize_theme_mode(theme_mode) == "dark" else "#6C829B"
+
     sorted_df = profiles_df.sort_values("pct_at_risk", ascending=True).reset_index(drop=True)
     y_labels: list[str] = []
     colors: list[str] = []
@@ -153,19 +195,13 @@ def build_all_clusters_chart(
 
     for _, row in sorted_df.iterrows():
         cid = int(row["cluster_id"])
-        meta_name = (
-            str(cluster_metadata[cid]["cluster_name"])
-            if cluster_metadata
-            and cid in cluster_metadata
-            and "cluster_name" in cluster_metadata[cid]
-            else str(row.get("cluster_name", f"Cluster {cid}"))
-        )
-        short_name = meta_name.split(": ", 1)[-1]
-        if len(short_name) > 42:
-            short_name = short_name[:39].rstrip() + "..."
-        prefix = f"★ Group {cid}" if cid == assigned_cluster_id else f"Group {cid}"
+        vi_name = CLUSTER_NAMES_VI.get(cid, f"Nhóm {cid}")
+        short_name = vi_name.split(": ", 1)[-1]
+        if len(short_name) > 40:
+            short_name = short_name[:37].rstrip() + "..."
+        prefix = f"★ Nhóm {cid}" if cid == assigned_cluster_id else f"Nhóm {cid}"
         y_labels.append(f"{prefix} — {short_name}")
-        colors.append(TOKENS["primary"] if cid == assigned_cluster_id else "#94A3B8")
+        colors.append(tokens["primary"] if cid == assigned_cluster_id else muted_bar)
 
     fig = go.Figure(
         go.Bar(
@@ -175,13 +211,14 @@ def build_all_clusters_chart(
             marker_color=colors,
             text=[f"{v:.1f}%" for v in x_vals],
             textposition="outside",
+            textfont={"color": tokens["text"]},
             cliponaxis=False,
             customdata=sorted_df[["pct_prediabetes", "pct_diabetes", "pct_total"]].to_numpy(),
             hovertemplate=(
                 "<b>%{y}</b><br>"
-                "Combined Prediabetes + Diabetes: %{x:.2f}%<br>"
-                "Prediabetes: %{customdata[0]:.2f}% · Diabetes: %{customdata[1]:.2f}%<br>"
-                "Share of training cohort: %{customdata[2]:.1f}%<extra></extra>"
+                "Tổng Tiền tiểu đường + Tiểu đường: %{x:.2f}%<br>"
+                "Tiền tiểu đường: %{customdata[0]:.2f}% · Tiểu đường: %{customdata[1]:.2f}%<br>"
+                "Tỷ trọng trong tập huấn luyện: %{customdata[2]:.1f}%<extra></extra>"
             ),
         )
     )
@@ -189,24 +226,29 @@ def build_all_clusters_chart(
         fig.add_vline(
             x=cohort_at_risk_pct,
             line_dash="dash",
-            line_color=TOKENS["secondary"],
-            line_width=1.8,
-            annotation_text=f"Cohort avg: {cohort_at_risk_pct:.1f}%",
+            line_color=tokens["brand-lime-ui"],
+            line_width=2.0,
+            annotation_text=f"TB quần thể: {cohort_at_risk_pct:.1f}%",
             annotation_position="top right",
-            annotation_font={"color": TOKENS["secondary"], "size": 12},
+            annotation_font={"color": tokens["brand-lime-text"], "size": 12},
         )
 
     max_x = max(float(x_vals.max()) if len(x_vals) else 35.0, cohort_at_risk_pct, 25.0)
     fig.update_layout(
-        height=320,
-        margin={"l": 10, "r": 55, "t": 34, "b": 34},
+        height=330,
+        margin={"l": 10, "r": 58, "t": 36, "b": 40},
         xaxis={
-            "title": "Survey Respondents with Prediabetes or Diabetes (%)",
-            "range": [0, max_x * 1.24],
-            "gridcolor": TOKENS["border-soft"],
+            "title": {
+                "text": "Tỷ lệ ghi nhận Tiền tiểu đường hoặc Tiểu đường (%)",
+                "font": {"color": tokens["text-muted"]},
+            },
+            "range": [0, max_x * 1.25],
+            "gridcolor": tokens["border-soft"],
+            "tickfont": {"color": tokens["text-muted"]},
         },
-        yaxis={"automargin": True},
-        font={"family": FONT_STACK, "color": TOKENS["text"], "size": 12.5},
+        yaxis={"automargin": True, "tickfont": {"color": tokens["text"]}},
+        font={"family": FONT_STACK, "color": tokens["text"], "size": 12.5},
+        hoverlabel=_hover_style(tokens),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         showlegend=False,
@@ -220,35 +262,36 @@ def build_advanced_probability_and_score_chart(
     multipliers: list[float],
     predicted_class: int,
     decision_rule: dict[str, Any] | None = None,
+    theme_mode: str = "light",
 ) -> go.Figure:
-    """Build dual-panel technical chart comparing calibrated probs and decision scores."""
-    labels = [f"Class {c}: {CLASS_LABELS[c]}" for c in CLASS_IDS]
-    colors = [CLASS_META[c].color for c in CLASS_IDS]
+    """Biểu đồ kỹ thuật 2 tầng so sánh xác suất hiệu chuẩn và điểm quyết định."""
+    tokens = get_tokens(theme_mode)
+    cls_colors = get_class_colors(theme_mode)
+    labels = [f"Lớp {c}: {CLASS_META[c].label}" for c in CLASS_IDS]
+    colors = [cls_colors[c][0] for c in CLASS_IDS]
     probs_pct = [p * 100.0 for p in probabilities]
 
     if decision_rule and decision_rule.get("type") == "affine":
         alphas = [float(x) for x in decision_rule["alpha"]]
         betas = [float(x) for x in decision_rule["beta"]]
         adj_scores = [p * a - b for p, a, b in zip(probabilities, alphas, betas)]
-        score_title = "Threshold-Adjusted Decision Scores (α·P − β Affine Rule)"
-        hover_tpl = "%{x}<br>Affine Score: %{y:.4f}<extra></extra>"
+        score_title = "Điểm quyết định sau hiệu chỉnh (Quy tắc Affine α·P − β)"
+        hover_tpl = "%{x}<br>Điểm Affine: %{y:.4f}<extra></extra>"
         custom_data = alphas
     else:
         adj_scores = [p * m for p, m in zip(probabilities, multipliers)]
-        score_title = "Threshold-Adjusted Decision Scores (P × Multiplier)"
-        hover_tpl = (
-            "%{x}<br>Decision Score: %{y:.4f}<br>Multiplier: %{customdata:.3f}x<extra></extra>"
-        )
+        score_title = "Điểm quyết định sau nhân hệ số (P × Hệ số)"
+        hover_tpl = "%{x}<br>Điểm quyết định: %{y:.4f}<br>Hệ số: %{customdata:.3f}x<extra></extra>"
         custom_data = multipliers
 
     fig = make_subplots(
         rows=2,
         cols=1,
         subplot_titles=(
-            "Survey-Model Calibrated Probabilities (%)",
+            "Xác suất hiệu chuẩn của mô hình (%)",
             score_title,
         ),
-        vertical_spacing=0.22,
+        vertical_spacing=0.24,
     )
 
     fig.add_trace(
@@ -258,14 +301,15 @@ def build_advanced_probability_and_score_chart(
             marker_color=colors,
             text=[f"{p:.2f}%" for p in probs_pct],
             textposition="outside",
-            hovertemplate="%{x}<br>Model Probability: %{y:.2f}%<extra></extra>",
+            textfont={"color": tokens["text"]},
+            hovertemplate="%{x}<br>Xác suất mô hình: %{y:.2f}%<extra></extra>",
         ),
         row=1,
         col=1,
     )
 
-    line_widths = [3.0 if c == predicted_class else 0.5 for c in CLASS_IDS]
-    line_colors = [TOKENS["text"] if c == predicted_class else "#FFFFFF" for c in CLASS_IDS]
+    line_widths = [3.0 if c == predicted_class else 0.75 for c in CLASS_IDS]
+    line_colors = [tokens["text"] if c == predicted_class else tokens["border"] for c in CLASS_IDS]
     fig.add_trace(
         go.Bar(
             x=labels,
@@ -276,6 +320,7 @@ def build_advanced_probability_and_score_chart(
                 for c, score in zip(CLASS_IDS, adj_scores)
             ],
             textposition="outside",
+            textfont={"color": tokens["text"]},
             customdata=custom_data,
             hovertemplate=hover_tpl,
         ),
@@ -287,19 +332,31 @@ def build_advanced_probability_and_score_chart(
     max_score = max(adj_scores) if adj_scores else 1.0
     min_score = min(adj_scores) if adj_scores else 0.0
     fig.update_yaxes(
-        title_text="Probability (%)", range=[0, max(18.0, max_prob * 1.24)], row=1, col=1
+        title_text="Xác suất (%)",
+        range=[0, max(18.0, max_prob * 1.26)],
+        gridcolor=tokens["border-soft"],
+        tickfont={"color": tokens["text-muted"]},
+        title_font={"color": tokens["text-muted"]},
+        row=1,
+        col=1,
     )
     fig.update_yaxes(
-        title_text="Decision Score",
-        range=[min(0.0, min_score * 1.2), max(0.3, max_score * 1.28)],
+        title_text="Điểm quyết định",
+        range=[min(0.0, min_score * 1.2), max(0.3, max_score * 1.3)],
+        gridcolor=tokens["border-soft"],
+        tickfont={"color": tokens["text-muted"]},
+        title_font={"color": tokens["text-muted"]},
         row=2,
         col=1,
     )
+    fig.update_xaxes(tickfont={"color": tokens["text"]})
+    fig.update_annotations(font={"color": tokens["text"], "family": FONT_STACK, "size": 13})
     fig.update_layout(
         showlegend=False,
-        height=490,
+        height=500,
         margin={"l": 25, "r": 25, "t": 44, "b": 30},
-        font={"family": FONT_STACK, "color": TOKENS["text"], "size": 12},
+        font={"family": FONT_STACK, "color": tokens["text"], "size": 12.5},
+        hoverlabel=_hover_style(tokens),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         dragmode=False,
@@ -310,43 +367,76 @@ def build_advanced_probability_and_score_chart(
 def render_technical_waterfall_figure(
     explanation: shap.Explanation,
     class_idx: int,
+    theme_mode: str = "light",
 ) -> plt.Figure:
-    """Create a Matplotlib TreeSHAP waterfall plot for the Advanced Technical expander."""
+    """Tạo biểu đồ TreeSHAP Waterfall Matplotlib rõ nét trên cả nền Sáng và Tối."""
+    mode = normalize_theme_mode(theme_mode)
+    tokens = get_tokens(mode)
+
     plt.close("all")
-    fig = plt.figure(figsize=(9.0, 5.2))
+    fig = plt.figure(figsize=(9.0, 5.2), facecolor=tokens["surface"])
     shap.plots.waterfall(explanation, max_display=12, show=False)
     fig = plt.gcf()
-    ax = plt.gca()
-    ax.set_title(
-        f"Local TreeSHAP Waterfall — Class {class_idx}: {CLASS_LABELS[class_idx]}",
-        fontsize=11,
-        pad=10,
+    fig.patch.set_facecolor(tokens["surface"])
+
+    for ax in fig.axes:
+        ax.set_facecolor(tokens["surface"])
+        ax.tick_params(colors=tokens["text"], which="both")
+        ax.xaxis.label.set_color(tokens["text-muted"])
+        ax.yaxis.label.set_color(tokens["text"])
+        for spine in ax.spines.values():
+            spine.set_color(tokens["border"])
+        for txt in ax.texts:
+            curr = txt.get_color()
+            if mode == "dark" and str(curr).lower() in ("#000000", "black", "k", "#333333", "gray"):
+                txt.set_color(tokens["text"])
+            elif mode == "dark" and str(curr).lower() in ("#999999", "#888888", "#666666"):
+                txt.set_color(tokens["text-muted"])
+
+    main_ax = fig.axes[0]
+    main_ax.set_title(
+        f"Biểu đồ Waterfall SHAP — Lớp {class_idx}: {CLASS_META[class_idx].label}",
+        fontsize=11.5,
+        pad=14,
+        color=tokens["text"],
+        fontweight="bold",
     )
     fig.tight_layout()
     return fig
 
 
-def build_shap_drivers_table(explanation: shap.Explanation, class_idx: int) -> pd.DataFrame:
-    """Build a sorted driver table from a single-row SHAP Explanation."""
+def build_shap_drivers_table(
+    explanation: shap.Explanation,
+    class_idx: int,
+    feature_names_map: dict[str, str] | None = None,
+    value_formatter: Callable[[str, float | None], str] | None = None,
+) -> pd.DataFrame:
+    """Tạo bảng xếp hạng toàn bộ yếu tố SHAP bằng tiếng Việt."""
+    names_map = feature_names_map or FEATURE_NAMES
+    val_fmt = value_formatter or format_feature_value
     values = np.asarray(explanation.values, dtype=np.float64)
     data_vals = np.asarray(explanation.data, dtype=np.float64)
     feat_names = list(explanation.feature_names)
+    cls_label = CLASS_META[class_idx].label
 
     df = pd.DataFrame(
         {
-            "Feature": [FEATURE_NAMES.get(c, c) for c in feat_names],
-            "Raw Key": feat_names,
-            "Your Value": [format_feature_value(c, v) for c, v in zip(feat_names, data_vals)],
-            "SHAP Impact": values,
+            "Yếu tố": [names_map.get(c, c) for c in feat_names],
+            "Mã biến": feat_names,
+            "Giá trị của bạn": [
+                val_fmt(c, None if not np.isfinite(v) else float(v))
+                for c, v in zip(feat_names, data_vals)
+            ],
+            "Tác động SHAP": values,
             "|SHAP|": np.abs(values),
-            "Direction": [
-                f"Increases P({CLASS_LABELS[class_idx]})"
+            "Chiều hướng": [
+                f"Tăng P({cls_label})"
                 if v > 0
-                else (f"Decreases P({CLASS_LABELS[class_idx]})" if v < 0 else "Neutral")
+                else (f"Giảm P({cls_label})" if v < 0 else "Trung tính")
                 for v in values
             ],
         }
     )
     df = df.sort_values("|SHAP|", ascending=False).drop(columns=["|SHAP|"]).reset_index(drop=True)
-    df["SHAP Impact"] = df["SHAP Impact"].map(lambda v: f"{v:+.4f}")
+    df["Tác động SHAP"] = df["Tác động SHAP"].map(lambda v: f"{v:+.4f}")
     return df

@@ -1,54 +1,88 @@
-"""Plain-language content model: questions, steps, labels, presets, and class metadata.
+"""Mô hình nội dung tiếng Việt cho GlucoLens (IAI · UET–VNU).
 
-All user-facing wording lives here so the views stay small and the copy stays consistent.
-Feature codes and value encodings mirror the BRFSS 2015 dataset used to train the model and
-must not be changed.
+Toàn bộ nhãn, câu hỏi, thông báo hướng dẫn, mô tả nhóm kết quả và hồ sơ sức khỏe
+đều dùng tiếng Việt tự nhiên, dễ hiểu. Mã đặc trưng gốc BRFSS 2015 và quy ước mã hóa
+số nguyên được giữ nguyên 100% để tương thích hoàn toàn với mô hình đã đóng băng.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Any
 
-from data_mining.config import (
-    AGE_CODE_LABELS,
-    BMI_CATEGORY_LABELS,
-    EDUCATION_LABELS,
-    INCOME_LABELS,
-    RAW_FEATURE_COLS,
-)
+from data_mining.config import RAW_FEATURE_COLS
 
 APP_NAME = "GlucoLens"
-APP_TAGLINE = "Diabetes Risk Explorer"
+APP_TAGLINE = "Khám phá Nguy cơ Tiểu đường"
 DISCLAIMER = (
-    "This application is for educational and research purposes only. "
-    "It does not replace professional medical diagnosis."
+    "Ứng dụng này chỉ phục vụ mục đích giáo dục và nghiên cứu. "
+    "Kết quả không thay thế chẩn đoán y khoa chuyên nghiệp."
 )
 
 BMI_MIN = 12.0
 BMI_MAX = 98.0
 BMI_MODEL_CAP = 70.0
 
-
-def _strip_code(label: str) -> str:
-    """Turn '3 - Some high school' into 'Some high school'."""
-    return label.split(" - ", 1)[1] if " - " in label else label
-
-
-YES_NO = {1: "Yes", 0: "No"}
-SEX_LABELS = {0: "Female", 1: "Male"}
-GENHLTH_PLAIN = {1: "Excellent", 2: "Very good", 3: "Good", 4: "Fair", 5: "Poor"}
-AGE_PLAIN = {
-    k: (f"{v} years" if k < 13 else "80 years or older") for k, v in AGE_CODE_LABELS.items()
+YES_NO = {1: "Có", 0: "Không"}
+SEX_LABELS = {0: "Nữ", 1: "Nam"}
+GENHLTH_PLAIN = {
+    1: "Xuất sắc",
+    2: "Rất tốt",
+    3: "Tốt",
+    4: "Trung bình",
+    5: "Kém",
 }
-EDUCATION_PLAIN = {k: _strip_code(v) for k, v in EDUCATION_LABELS.items()}
-INCOME_PLAIN = {k: _strip_code(v) for k, v in INCOME_LABELS.items()}
-BMI_CATEGORY_PLAIN = {k: v.split(" (")[0] for k, v in BMI_CATEGORY_LABELS.items()}
-AGE_GROUP_PLAIN = {0: "18–39 years", 1: "40–64 years", 2: "65 years or older"}
+AGE_PLAIN = {
+    1: "18–24 tuổi",
+    2: "25–29 tuổi",
+    3: "30–34 tuổi",
+    4: "35–39 tuổi",
+    5: "40–44 tuổi",
+    6: "45–49 tuổi",
+    7: "50–54 tuổi",
+    8: "55–59 tuổi",
+    9: "60–64 tuổi",
+    10: "65–69 tuổi",
+    11: "70–74 tuổi",
+    12: "75–79 tuổi",
+    13: "80 tuổi trở lên",
+}
+EDUCATION_PLAIN = {
+    1: "Chưa từng đi học / Mẫu giáo",
+    2: "Tiểu học / THCS (lớp 1–8)",
+    3: "Chưa tốt nghiệp THPT (lớp 9–11)",
+    4: "Tốt nghiệp THPT",
+    5: "Cao đẳng / Đại học chưa tốt nghiệp",
+    6: "Tốt nghiệp Đại học trở lên",
+}
+INCOME_PLAIN = {
+    1: "Dưới $10.000 / năm",
+    2: "$10.000 – dưới $15.000",
+    3: "$15.000 – dưới $20.000",
+    4: "$20.000 – dưới $25.000",
+    5: "$25.000 – dưới $35.000",
+    6: "$35.000 – dưới $50.000",
+    7: "$50.000 – dưới $75.000",
+    8: "Từ $75.000 trở lên",
+}
+BMI_CATEGORY_PLAIN = {
+    0: "Thiếu cân",
+    1: "Bình thường",
+    2: "Thừa cân",
+    3: "Béo phì độ I",
+    4: "Béo phì độ II",
+    5: "Béo phì độ III",
+}
+AGE_GROUP_PLAIN = {
+    0: "18–39 tuổi",
+    1: "40–64 tuổi",
+    2: "65 tuổi trở lên",
+}
 
 
 @dataclass(frozen=True)
 class Question:
-    """A single assessment question mapped to one BRFSS feature column."""
+    """Một câu hỏi đánh giá tương ứng với một biến đầu vào gốc BRFSS."""
 
     col: str
     label: str
@@ -61,181 +95,178 @@ class Question:
 QUESTIONS: dict[str, Question] = {
     "Age": Question(
         "Age",
-        "What is your age group?",
-        "Age group",
+        "Bạn thuộc nhóm tuổi nào?",
+        "Nhóm tuổi",
         "select",
-        "The survey records age in 5-year groups.",
+        "Khảo sát CDC ghi nhận độ tuổi theo từng khoảng 5 năm.",
         AGE_PLAIN,
     ),
     "Sex": Question(
         "Sex",
-        "What is your sex?",
-        "Sex",
+        "Giới tính của bạn?",
+        "Giới tính",
         "choice",
-        "Recorded as female or male in the original CDC survey.",
+        "Ghi nhận theo phân loại Nữ hoặc Nam trong khảo sát CDC gốc.",
         SEX_LABELS,
     ),
     "Education": Question(
         "Education",
-        "What is the highest level of school you completed?",
-        "Education",
+        "Trình độ học vấn cao nhất đã hoàn thành?",
+        "Học vấn",
         "select",
         None,
         EDUCATION_PLAIN,
     ),
     "Income": Question(
         "Income",
-        "What is your yearly household income?",
-        "Household income",
+        "Thu nhập hộ gia đình hàng năm?",
+        "Thu nhập hộ gia đình",
         "select",
-        "Annual household income from all sources, in US dollars (2015 survey scale).",
+        "Tổng thu nhập năm của hộ gia đình theo thang USD của khảo sát CDC BRFSS 2015.",
         INCOME_PLAIN,
     ),
     "BMI": Question(
         "BMI",
-        "Body Mass Index (BMI)",
+        "Chỉ số khối cơ thể (BMI)",
         "BMI",
         "bmi",
-        "BMI is your weight relative to your height (kg/m²). "
-        "If you don't know it, calculate it from your height and weight.",
+        "BMI đo mức cân nặng tương ứng với chiều cao (kg/m²). "
+        "Nếu chưa nhớ, bạn có thể tính nhanh từ chiều cao và cân nặng ở khung bên cạnh.",
     ),
     "HighBP": Question(
         "HighBP",
-        "Has a doctor or health professional ever told you that you have high blood pressure?",
-        "High blood pressure",
+        "Bạn đã từng được bác sĩ chẩn đoán tăng huyết áp chưa?",
+        "Tăng huyết áp",
         "yesno",
-        "Also called hypertension.",
+        "Còn gọi là huyết áp cao.",
         YES_NO,
     ),
     "HighChol": Question(
         "HighChol",
-        "Has a doctor or health professional ever told you that you have high cholesterol?",
-        "High cholesterol",
+        "Bạn đã từng được chẩn đoán cholesterol máu cao chưa?",
+        "Cholesterol cao",
         "yesno",
-        "Cholesterol is a fatty substance in the blood measured by a blood test.",
+        "Cholesterol là chất béo trong máu được phát hiện qua xét nghiệm máu.",
         YES_NO,
     ),
     "CholCheck": Question(
         "CholCheck",
-        "Have you had your cholesterol checked in the past 5 years?",
-        "Cholesterol check (5 yrs)",
+        "Bạn có kiểm tra cholesterol trong 5 năm gần đây không?",
+        "Kiểm tra cholesterol (5 năm)",
         "yesno",
-        "A routine blood test that measures cholesterol and other fats in your blood.",
+        "Xét nghiệm máu định kỳ đo nồng độ cholesterol và mỡ máu.",
         YES_NO,
     ),
     "Stroke": Question(
         "Stroke",
-        "Have you ever been told you had a stroke?",
-        "Previous stroke",
+        "Bạn đã từng được chẩn đoán đột quỵ (tai biến mạch máu não) chưa?",
+        "Tiền sử đột quỵ",
         "yesno",
         None,
         YES_NO,
     ),
     "HeartDiseaseorAttack": Question(
         "HeartDiseaseorAttack",
-        "Have you ever had coronary heart disease or a heart attack?",
-        "Heart disease or attack",
+        "Bạn đã từng mắc bệnh mạch vành hoặc nhồi máu cơ tim chưa?",
+        "Bệnh tim / nhồi máu cơ tim",
         "yesno",
-        "Coronary heart disease is a narrowing of the blood vessels that supply the heart.",
+        "Bệnh mạch vành là tình trạng hẹp hoặc tắc mạch máu nuôi tim.",
         YES_NO,
     ),
     "Smoker": Question(
         "Smoker",
-        "Have you smoked at least 100 cigarettes in your entire life?",
-        "Smoked 100+ cigarettes",
+        "Bạn đã từng hút ít nhất 100 điếu thuốc lá trong đời chưa?",
+        "Đã hút ≥ 100 điếu thuốc",
         "yesno",
-        "100 cigarettes is about 5 packs.",
+        "100 điếu tương đương khoảng 5 bao thuốc lá.",
         YES_NO,
     ),
     "PhysActivity": Question(
         "PhysActivity",
-        "In the past 30 days, did you do any physical activity or exercise "
-        "outside of your regular job?",
-        "Physical activity (30 days)",
+        "Trong 30 ngày qua, bạn có tập thể dục hoặc vận động ngoài công việc không?",
+        "Vận động thể chất (30 ngày)",
         "yesno",
-        "For example walking, running, cycling, gardening, or sports.",
+        "Ví dụ: đi bộ, chạy bộ, đạp xe, làm vườn hoặc chơi thể thao.",
         YES_NO,
     ),
     "Fruits": Question(
         "Fruits",
-        "Do you usually eat fruit at least once a day?",
-        "Fruit daily",
+        "Bạn có thường ăn trái cây ít nhất 1 lần mỗi ngày không?",
+        "Ăn trái cây hằng ngày",
         "yesno",
         None,
         YES_NO,
     ),
     "Veggies": Question(
         "Veggies",
-        "Do you usually eat vegetables at least once a day?",
-        "Vegetables daily",
+        "Bạn có thường ăn rau xanh ít nhất 1 lần mỗi ngày không?",
+        "Ăn rau hằng ngày",
         "yesno",
         None,
         YES_NO,
     ),
     "HvyAlcoholConsump": Question(
         "HvyAlcoholConsump",
-        "Do you drink alcohol heavily?",
-        "Heavy alcohol use",
+        "Bạn có sử dụng rượu bia ở mức nặng không?",
+        "Uống rượu bia mức nặng",
         "yesno",
-        "Heavy drinking means more than 14 drinks per week for men, "
-        "or more than 7 drinks per week for women.",
+        "Mức nặng theo chuẩn CDC: hơn 14 ly/tuần đối với nam hoặc hơn 7 ly/tuần đối với nữ.",
         YES_NO,
     ),
     "GenHlth": Question(
         "GenHlth",
-        "In general, how would you rate your health?",
-        "General health",
+        "Nhìn chung, bạn tự đánh giá sức khỏe của mình ở mức nào?",
+        "Sức khỏe tổng quát",
         "choice",
-        "Your own overall sense of how healthy you feel day to day, from Excellent to Poor.",
+        "Cảm nhận chung của bản thân về tình trạng sức khỏe hằng ngày, từ Xuất sắc đến Kém.",
         GENHLTH_PLAIN,
     ),
     "MentHlth": Question(
         "MentHlth",
-        "In the past 30 days, on how many days was your mental health not good?",
-        "Poor mental health days",
+        "Trong 30 ngày qua, có bao nhiêu ngày sức khỏe tinh thần không tốt?",
+        "Số ngày tinh thần kém",
         "days",
-        "Include stress, depression, and problems with emotions. Enter 0 if none.",
+        "Bao gồm căng thẳng, trầm cảm hoặc vấn đề cảm xúc. Nhập 0 nếu không có.",
     ),
     "PhysHlth": Question(
         "PhysHlth",
-        "In the past 30 days, on how many days was your physical health not good?",
-        "Poor physical health days",
+        "Trong 30 ngày qua, có bao nhiêu ngày sức khỏe thể chất không tốt?",
+        "Số ngày thể chất kém",
         "days",
-        "Include physical illness and injury. Enter 0 if none.",
+        "Bao gồm ốm đau hoặc chấn thương thể chất. Nhập 0 nếu không có.",
     ),
     "DiffWalk": Question(
         "DiffWalk",
-        "Do you have serious difficulty walking or climbing stairs?",
-        "Difficulty walking",
+        "Bạn có gặp khó khăn nghiêm trọng khi đi bộ hoặc leo cầu thang không?",
+        "Khó khăn khi đi lại",
         "yesno",
-        "Mobility limits can affect daily physical activity and are strongly linked to overall metabolic health.",
+        "Hạn chế vận động thường ảnh hưởng tới hoạt động thể chất và sức khỏe chuyển hóa.",
         YES_NO,
     ),
     "AnyHealthcare": Question(
         "AnyHealthcare",
-        "Do you have any kind of health care coverage?",
-        "Health care coverage",
+        "Bạn có bảo hiểm y tế hoặc gói chăm sóc sức khỏe nào không?",
+        "Bảo hiểm y tế",
         "yesno",
-        "Includes health insurance, prepaid plans, or government plans such as Medicare.",
+        "Bao gồm bảo hiểm y tế nhà nước, bảo hiểm tư nhân hoặc các gói chăm sóc trả trước.",
         YES_NO,
     ),
     "NoDocbcCost": Question(
         "NoDocbcCost",
-        "In the past 12 months, was there a time you needed to see a doctor "
-        "but could not because of cost?",
-        "Skipped doctor due to cost",
+        "Trong 12 tháng qua, có lúc nào bạn cần đi khám nhưng không thể vì chi phí không?",
+        "Bỏ khám vì chi phí",
         "yesno",
-        "Helps reflect financial barriers to routine screening or preventive care.",
+        "Phản ánh rào cản tài chính khi tiếp cận tầm soát và chăm sóc y tế định kỳ.",
         YES_NO,
     ),
 }
 
-assert set(QUESTIONS) == set(RAW_FEATURE_COLS), "Every model feature needs exactly one question."
+assert set(QUESTIONS) == set(RAW_FEATURE_COLS), "Mỗi đặc trưng mô hình cần đúng một câu hỏi."
 
 
 @dataclass(frozen=True)
 class Step:
-    """A group of related questions shown together in the multi-step form."""
+    """Một nhóm câu hỏi liên quan trong biểu mẫu nhiều bước."""
 
     key: str
     title: str
@@ -247,61 +278,70 @@ class Step:
 STEPS: tuple[Step, ...] = (
     Step(
         "personal",
-        "Personal Information",
-        "A few background questions. Survey patterns show these correlate with diabetes prevalence.",
+        "Thông tin cá nhân",
+        "Một vài thông tin nền. Dữ liệu khảo sát cho thấy các yếu tố này liên quan tới tỷ lệ mắc tiểu đường.",
         ":material/person:",
         ("Age", "Sex", "Education", "Income"),
     ),
     Step(
         "body",
-        "Body Measurements",
-        "Enter your BMI directly, or calculate it from your height and weight below.",
+        "Chỉ số cơ thể",
+        "Nhập trực tiếp chỉ số BMI hoặc dùng công cụ tính nhanh bên cạnh.",
         ":material/straighten:",
         ("BMI",),
     ),
     Step(
         "medical",
-        "Medical History",
-        "Conditions a doctor or health professional has told you about.",
+        "Tiền sử y tế",
+        "Các tình trạng bạn đã từng được bác sĩ hoặc nhân viên y tế thông báo.",
         ":material/medical_information:",
         ("HighBP", "HighChol", "CholCheck", "Stroke", "HeartDiseaseorAttack"),
     ),
     Step(
         "lifestyle",
-        "Lifestyle",
-        "Everyday habits. Answer for what is usual for you.",
+        "Lối sống",
+        "Những thói quen sinh hoạt thường ngày của bạn.",
         ":material/directions_walk:",
         ("Smoker", "PhysActivity", "Fruits", "Veggies", "HvyAlcoholConsump"),
     ),
     Step(
         "general",
-        "General Health",
-        "How you have been feeling physically and mentally over the past month.",
+        "Sức khỏe tổng quát",
+        "Cảm nhận về thể chất và tinh thần của bạn trong 30 ngày gần nhất.",
         ":material/favorite:",
         ("GenHlth", "MentHlth", "PhysHlth", "DiffWalk"),
     ),
     Step(
         "access",
-        "Healthcare Access",
-        "Coverage and affordability for visiting a doctor when needed.",
+        "Tiếp cận y tế",
+        "Khả năng chi trả và mức độ tiếp cận dịch vụ y tế khi cần.",
         ":material/local_hospital:",
         ("AnyHealthcare", "NoDocbcCost"),
     ),
 )
 
 REVIEW_STEP_INDEX = len(STEPS)
-STEP_TITLES: tuple[str, ...] = (*(s.title for s in STEPS), "Review & Submit")
+STEP_TITLES: tuple[str, ...] = (*(s.title for s in STEPS), "Xem lại & Gửi")
+STEP_SHORT_TITLES: tuple[str, ...] = (
+    "Cá nhân",
+    "Chỉ số BMI",
+    "Tiền sử",
+    "Lối sống",
+    "Tổng quát",
+    "Y tế",
+    "Xem lại",
+)
 
 
 @dataclass(frozen=True)
 class ClassMeta:
-    """Presentation metadata for one of the three model output classes."""
+    """Siêu dữ liệu hiển thị cho một trong ba nhóm kết quả của mô hình."""
 
     label: str
     tone: str  # success | warning | danger
     color: str
     soft: str
-    icon: str  # material icon for native widgets
+    icon: str
     summary: str
     meaning: str
     next_steps: tuple[str, ...]
@@ -309,116 +349,92 @@ class ClassMeta:
 
 CLASS_META: dict[int, ClassMeta] = {
     0: ClassMeta(
-        "No Diabetes",
+        "Không mắc tiểu đường",
         "success",
-        "#15803D",
-        "#ECFDF3",
+        "#16A34A",
+        "#DCFCE7",
         ":material/check_circle:",
-        "Your answers most closely match survey respondents who did not report diabetes.",
-        "People in this category reported neither diabetes nor prediabetes in the survey.",
+        "Câu trả lời của bạn tương đồng nhất với nhóm không báo cáo mắc tiểu đường trong khảo sát.",
+        "Những người thuộc nhóm này không ghi nhận tiền tiểu đường hay tiểu đường tại thời điểm khảo sát.",
         (
-            (
-                "Keep up regular check-ups. Routine blood tests are the only way to know your "
-                "blood sugar level."
-            ),
-            (
-                "If you have risk factors such as a family history of diabetes, ask a healthcare "
-                "professional whether screening is right for you."
-            ),
-            "Habits like regular activity and a balanced diet support long-term metabolic health.",
+            "Duy trì khám sức khỏe định kỳ; chỉ xét nghiệm máu mới cho biết chính xác mức đường huyết.",
+            "Nếu gia đình có người mắc tiểu đường hoặc có yếu tố nguy cơ, hãy trao đổi với bác sĩ về lịch tầm soát phù hợp.",
+            "Giữ thói quen vận động đều đặn và chế độ ăn cân bằng để bảo vệ sức khỏe chuyển hóa lâu dài.",
         ),
     ),
     1: ClassMeta(
-        "Prediabetes",
+        "Tiền tiểu đường",
         "warning",
-        "#92400E",
-        "#FFF7E6",
+        "#F59E0B",
+        "#FEF3C7",
         ":material/error:",
-        "Your answers share patterns with survey respondents who reported prediabetes.",
-        "Prediabetes means blood sugar is higher than normal but not high enough for a "
-        "diabetes diagnosis. It is often reversible.",
+        "Hồ sơ của bạn có nhiều điểm tương đồng với nhóm tiền tiểu đường trong khảo sát CDC.",
+        "Tiền tiểu đường là giai đoạn đường huyết cao hơn bình thường nhưng chưa đạt ngưỡng chẩn đoán tiểu đường và thường có thể cải thiện.",
         (
-            (
-                "Consider asking a healthcare professional about a blood sugar test, such as an "
-                "HbA1c or fasting glucose test."
-            ),
-            (
-                "This category is the hardest for the model to recognise, so treat it as a prompt "
-                "for a conversation, not a conclusion."
-            ),
-            (
-                "Lifestyle changes such as more activity and weight management are known to help "
-                "many people with prediabetes."
-            ),
+            "Cân nhắc hỏi bác sĩ về việc thực hiện xét nghiệm đường huyết như HbA1c hoặc glucose máu lúc đói.",
+            "Đây là nhóm khó phân tách nhất trên dữ liệu khảo sát tự khai; hãy xem kết quả như gợi ý trao đổi y khoa, không phải kết luận.",
+            "Tăng cường vận động thể chất, ăn uống hợp lý và kiểm soát cân nặng thường hỗ trợ cải thiện tốt ở giai đoạn này.",
         ),
     ),
     2: ClassMeta(
-        "Diabetes",
+        "Tiểu đường",
         "danger",
-        "#B42318",
-        "#FEF3F2",
+        "#DC2626",
+        "#FEE2E2",
         ":material/warning:",
-        "Your answers share patterns with survey respondents who reported a diabetes diagnosis.",
-        "Diabetes is a long-term condition affecting how the body uses blood sugar. "
-        "It can only be confirmed by a blood test ordered by a clinician.",
+        "Hồ sơ của bạn chia sẻ nhiều đặc điểm với nhóm từng báo cáo mắc tiểu đường trong khảo sát.",
+        "Tiểu đường là bệnh mạn tính ảnh hưởng đến cách cơ thể sử dụng đường huyết và chỉ được xác nhận bằng xét nghiệm y khoa.",
         (
-            (
-                "Consider booking an appointment with a healthcare professional to discuss "
-                "blood sugar testing."
-            ),
-            "If you already have a diagnosis, keep following the plan agreed with your care team.",
-            (
-                "This result reflects similarity to survey answers, not a measurement of your "
-                "blood sugar."
-            ),
+            "Nên đặt lịch gặp bác sĩ hoặc cơ sở y tế để trao đổi về xét nghiệm tầm soát đường huyết chuyên sâu.",
+            "Nếu bạn đã được chẩn đoán trước đó, hãy tiếp tục tuân thủ phác đồ theo dõi của bác sĩ điều trị.",
+            "Kết quả này phản ánh độ giống với mẫu khảo sát, không phải chỉ số đường huyết thực tế của bạn.",
         ),
     ),
 }
 
-# Plain-language names for the 26 model input features (21 raw + 5 engineered).
+# Tên tiếng Việt dễ hiểu cho 26 đặc trưng mô hình (21 biến gốc + 5 biến kỹ thuật).
 FEATURE_NAMES: dict[str, str] = {
-    "BMI": "BMI",
-    "MentHlth": "Poor mental health days",
-    "PhysHlth": "Poor physical health days",
-    "GenHlth": "General health rating",
-    "Age": "Age group",
-    "Education": "Education",
-    "Income": "Household income",
-    "BMI_Category": "BMI category",
-    "Age_Group": "Life stage",
-    "CardioRiskScore": "Heart & blood vessel risk score",
-    "LifestyleScore": "Healthy lifestyle score",
-    "TotalUnhealthyDays": "Total unwell days",
-    "HighBP": "High blood pressure",
-    "HighChol": "High cholesterol",
-    "CholCheck": "Cholesterol check (5 yrs)",
-    "Smoker": "Smoking history",
-    "Stroke": "Previous stroke",
-    "HeartDiseaseorAttack": "Heart disease or attack",
-    "PhysActivity": "Physical activity",
-    "Fruits": "Daily fruit",
-    "Veggies": "Daily vegetables",
-    "HvyAlcoholConsump": "Heavy alcohol use",
-    "AnyHealthcare": "Health care coverage",
-    "NoDocbcCost": "Skipped doctor due to cost",
-    "DiffWalk": "Difficulty walking",
-    "Sex": "Sex",
+    "BMI": "Chỉ số BMI",
+    "MentHlth": "Số ngày tinh thần kém",
+    "PhysHlth": "Số ngày thể chất kém",
+    "GenHlth": "Sức khỏe tổng quát",
+    "Age": "Nhóm tuổi",
+    "Education": "Trình độ học vấn",
+    "Income": "Thu nhập hộ gia đình",
+    "BMI_Category": "Phân loại BMI",
+    "Age_Group": "Giai đoạn tuổi",
+    "CardioRiskScore": "Điểm nguy cơ tim mạch",
+    "LifestyleScore": "Điểm lối sống lành mạnh",
+    "TotalUnhealthyDays": "Tổng số ngày sức khỏe kém",
+    "HighBP": "Tăng huyết áp",
+    "HighChol": "Cholesterol cao",
+    "CholCheck": "Kiểm tra cholesterol (5 năm)",
+    "Smoker": "Tiền sử hút thuốc",
+    "Stroke": "Tiền sử đột quỵ",
+    "HeartDiseaseorAttack": "Bệnh tim / nhồi máu cơ tim",
+    "PhysActivity": "Vận động thể chất",
+    "Fruits": "Ăn trái cây hằng ngày",
+    "Veggies": "Ăn rau hằng ngày",
+    "HvyAlcoholConsump": "Uống rượu bia mức nặng",
+    "AnyHealthcare": "Bảo hiểm y tế",
+    "NoDocbcCost": "Bỏ khám vì chi phí",
+    "DiffWalk": "Khó khăn khi đi lại",
+    "Sex": "Giới tính",
 }
 
 FEATURE_HELP: dict[str, str] = {
-    "CardioRiskScore": "Count of: high blood pressure, high cholesterol, heart disease, stroke.",
-    "LifestyleScore": "Count of: activity, daily fruit, daily vegetables, non-smoker, "
-    "no heavy drinking.",
-    "TotalUnhealthyDays": "Poor physical plus poor mental health days in the past 30 days.",
-    "BMI_Category": "World Health Organization BMI category.",
-    "Age_Group": "Age grouped into three life stages.",
+    "CardioRiskScore": "Tổng số yếu tố: tăng huyết áp, cholesterol cao, bệnh tim và đột quỵ.",
+    "LifestyleScore": "Tổng số thói quen tốt: vận động, ăn trái cây, ăn rau, không hút thuốc, không uống rượu nặng.",
+    "TotalUnhealthyDays": "Tổng số ngày sức khỏe thể chất và tinh thần kém trong 30 ngày qua.",
+    "BMI_Category": "Phân loại chỉ số BMI theo ngưỡng của Tổ chức Y tế Thế giới (WHO).",
+    "Age_Group": "Độ tuổi được gộp thành ba giai đoạn.",
 }
 
 
 def format_feature_value(col: str, value: float | None) -> str:
-    """Render a model feature value in plain language."""
+    """Hiển thị giá trị một đặc trưng bằng tiếng Việt dễ đọc."""
     if value is None:
-        return "Not answered"
+        return "Chưa trả lời"
     v = float(value)
     iv = round(v)
     if col in QUESTIONS and QUESTIONS[col].kind == "yesno":
@@ -436,36 +452,101 @@ def format_feature_value(col: str, value: float | None) -> str:
     if col == "BMI":
         return f"{v:.1f}"
     if col in ("MentHlth", "PhysHlth", "TotalUnhealthyDays"):
-        return f"{iv} day" + ("" if iv == 1 else "s")
+        return f"{iv} ngày"
     if col == "BMI_Category":
         return BMI_CATEGORY_PLAIN.get(iv, str(iv))
     if col == "Age_Group":
         return AGE_GROUP_PLAIN.get(iv, str(iv))
     if col == "CardioRiskScore":
-        return f"{iv} of 4"
+        return f"{iv} / 4"
     if col == "LifestyleScore":
-        return f"{iv} of 5"
+        return f"{iv} / 5"
     return f"{v:g}"
 
 
 def bmi_category(bmi: float) -> str:
-    """WHO adult BMI category label (same cut-offs as the model's feature engineering)."""
+    """Phân loại BMI người trưởng thành theo WHO (khớp ngưỡng trong pipeline mô hình)."""
     if bmi < 18.5:
-        return "Underweight"
+        return "Thiếu cân"
     if bmi < 25:
-        return "Normal weight"
+        return "Bình thường"
     if bmi < 30:
-        return "Overweight"
+        return "Thừa cân"
     if bmi < 35:
-        return "Obesity class I"
+        return "Béo phì độ I"
     if bmi < 40:
-        return "Obesity class II"
-    return "Obesity class III"
+        return "Béo phì độ II"
+    return "Béo phì độ III"
 
 
-# Fictional example profiles so first-time users can explore without entering personal data.
+# Bản dịch tiếng Việt cho 6 cụm sức khỏe K-Means đã đóng băng (không sửa artifact gốc).
+CLUSTER_NAMES_VI: dict[int, str] = {
+    0: "Trung niên: BMI cao / Béo phì và gánh nặng tim mạch chuyển hóa",
+    1: "Trung niên – cao tuổi: Thể chất kém, khó đi lại và bệnh tim cao",
+    2: "Người trẻ: Năng động, ít yếu tố tim mạch và thu nhập cao",
+    3: "Người lớn tuổi: Thu nhập khá và sức khỏe nền tốt",
+    4: "Trung niên: Căng thẳng tinh thần cao, thể chất yếu và hạn chế đi lại",
+    5: "Người lớn tuổi: Điều kiện kinh tế thấp hơn và nhiều yếu tố tim mạch",
+}
+
+RISK_TIER_VI: dict[str, str] = {
+    "Low Risk": "Mức nền thấp",
+    "Moderate Risk": "Mức nền trung bình",
+    "Elevated Risk": "Mức nền tăng cao",
+    "Very High Risk": "Mức nền rất cao",
+}
+
+
+def localize_cluster_profile(cluster_profile: dict[str, Any]) -> dict[str, Any]:
+    """Trả về tên cụm, mức nền và đoạn mô tả tiếng Việt từ kết quả cluster_model."""
+    cid = int(cluster_profile.get("cluster_id", 0))
+    raw_tier = str(cluster_profile.get("risk_tier", ""))
+    tier_vi = RISK_TIER_VI.get(raw_tier, raw_tier or "Chưa phân loại")
+    name_vi = CLUSTER_NAMES_VI.get(
+        cid, str(cluster_profile.get("cluster_name", f"Nhóm sức khỏe {cid}"))
+    )
+    summary = cluster_profile.get("profile_summary") or {}
+    rates = cluster_profile.get("diabetes_rates") or {}
+
+    if summary:
+        size = int(summary.get("size", 0))
+        pct_total = float(summary.get("pct_total", 0.0))
+        mean_bmi = float(summary.get("mean_BMI", 0.0))
+        mean_gen = float(summary.get("mean_GenHlth", 0.0))
+        mean_phys = float(summary.get("mean_PhysHlth", 0.0))
+        mean_ment = float(summary.get("mean_MentHlth", 0.0))
+        pct_bp = float(summary.get("pct_HighBP", 0.0))
+        pct_chol = float(summary.get("pct_HighChol", 0.0))
+        pct_act = float(summary.get("pct_PhysActivity", 0.0))
+        pct_walk = float(summary.get("pct_DiffWalk", 0.0))
+        pct_diab = float(rates.get("diabetes_pct", 0.0))
+        pct_pre = float(rates.get("prediabetes_pct", 0.0))
+        pct_at_risk = float(rates.get("at_risk_pct", 0.0))
+        desc_vi = (
+            f"Chiếm {pct_total:.1f}% tập khảo sát huấn luyện (n = {size:,}). "
+            f"Đặc trưng trung bình: BMI {mean_bmi:.1f}, sức khỏe chung {mean_gen:.2f}/5, "
+            f"{mean_phys:.1f} ngày thể chất kém và {mean_ment:.1f} ngày tinh thần kém mỗi tháng. "
+            f"Tỷ lệ trong nhóm: tăng huyết áp {pct_bp:.1f}%, cholesterol cao {pct_chol:.1f}%, "
+            f"vận động {pct_act:.1f}%, khó đi lại {pct_walk:.1f}%. "
+            f"Tỷ lệ ghi nhận sau phân cụm: {pct_diab:.2f}% tiểu đường, {pct_pre:.2f}% tiền tiểu đường "
+            f"(tổng {pct_at_risk:.2f}%)."
+        )
+    else:
+        desc_vi = str(cluster_profile.get("description", ""))
+
+    return {
+        "cluster_id": cid,
+        "cluster_name": name_vi,
+        "risk_tier": tier_vi,
+        "raw_risk_tier": raw_tier,
+        "description": desc_vi,
+        "diabetes_rates": rates,
+    }
+
+
+# 3 hồ sơ mẫu hư cấu giúp người dùng trải nghiệm nhanh kết quả chỉ với 1 chạm.
 EXAMPLE_PROFILES: dict[str, dict[str, int | float]] = {
-    "Active younger adult": {
+    "Người trẻ năng động": {
         "HighBP": 0,
         "HighChol": 0,
         "CholCheck": 1,
@@ -488,7 +569,7 @@ EXAMPLE_PROFILES: dict[str, dict[str, int | float]] = {
         "Education": 6,
         "Income": 8,
     },
-    "Middle-aged, some risk factors": {
+    "Trung niên, có vài yếu tố nguy cơ": {
         "HighBP": 0,
         "HighChol": 1,
         "CholCheck": 1,
@@ -511,7 +592,7 @@ EXAMPLE_PROFILES: dict[str, dict[str, int | float]] = {
         "Education": 4,
         "Income": 4,
     },
-    "Older adult, several conditions": {
+    "Người lớn tuổi, nhiều bệnh nền": {
         "HighBP": 1,
         "HighChol": 1,
         "CholCheck": 1,
@@ -536,5 +617,11 @@ EXAMPLE_PROFILES: dict[str, dict[str, int | float]] = {
     },
 }
 
+EXAMPLE_PROFILE_DESCRIPTIONS: dict[str, str] = {
+    "Người trẻ năng động": "BMI bình thường, vận động đều, không tăng huyết áp hay cholesterol cao.",
+    "Trung niên, có vài yếu tố nguy cơ": "BMI cao, cholesterol cao và có nhiều ngày sức khỏe kém gần đây.",
+    "Người lớn tuổi, nhiều bệnh nền": "Tăng huyết áp, cholesterol cao, hạn chế vận động và tiền sử tim mạch.",
+}
+
 for _name, _profile in EXAMPLE_PROFILES.items():
-    assert set(_profile) == set(RAW_FEATURE_COLS), f"Example '{_name}' is incomplete."
+    assert set(_profile) == set(RAW_FEATURE_COLS), f"Hồ sơ mẫu '{_name}' chưa đủ 21 biến."
