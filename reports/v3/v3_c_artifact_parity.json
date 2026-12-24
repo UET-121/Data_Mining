@@ -6,8 +6,8 @@
     "cpu_count": 16,
     "python": "3.12.10"
   },
-  "bundle_dir": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\models\\v3\\v3_c_bundle",
-  "bundle_manifest_path": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\models\\v3\\v3_c_bundle\\bundle_manifest.json",
+  "bundle_dir": "models/v3/v3_c_bundle",
+  "bundle_manifest_path": "models/v3/v3_c_bundle/bundle_manifest.json",
   "n_active_boosters": 48,
   "check1_exact_native_artifact_parity": {
     "n_rows": 200,

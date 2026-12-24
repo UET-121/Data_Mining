@@ -617,5 +617,5 @@
     },
     "max_abs_demographic_smd": 0.203
   },
-  "output_dir": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\data\\processed\\nhanes_v3"
+  "output_dir": "data/processed/nhanes_v3"
 }

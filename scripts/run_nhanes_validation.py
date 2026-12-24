@@ -16,6 +16,7 @@ from data_mining.nhanes import (
     run_signal_ceiling_benchmark,
     write_json_atomic,
 )
+from data_mining.paths import to_repo_relative
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -71,7 +72,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "audit_meta": audit_meta,
         "pooled_rates": rates_df[rates_df["cycle"] == "pooled"].to_dict(orient="records"),
         "signal_ceiling": bench_df.to_dict(orient="records"),
-        "figures": [str(fig1), str(fig2)],
+        "figures": [to_repo_relative(fig1), to_repo_relative(fig2)],
     }
     summary_path = args.report_dir / "nhanes_validation_summary.json"
     write_json_atomic(summary, summary_path)

@@ -1,0 +1,7 @@
+track,source_file,n_rows,winner_name,verdict,tau_ref,coverage,refer_rate,full_cohort_macro_f1,auto_only_macro_f1,delta_macro_f1,retention_c0,retention_c1,retention_c2,recall_1_auto,recall_2_auto,subgroup_refer_rate_gap
+V3-A (NHIS 2024),reports/v3/holdout_v3_a_results.json,32282,pure_gbdt_committee,,0.181642,0.85565,0.14435,0.512209,0.521211,0.009002,0.89775,0.73152,0.69183,0.20251,0.44779,0.21873
+V3-B1a,reports/v3/holdout_v3_b1a_results.json,5943,pure_gbdt_committee,,0.400445,0.69931,0.30069,0.615613,0.681716,0.066103,0.74718,0.5947,0.6875,0.64756,0.72323,0.31277
+V3-B1b,reports/v3/holdout_v3_b1b_results.json,3059,pure_gbdt_committee,,0.427018,0.71036,0.28964,0.619653,0.674919,0.055266,0.74135,0.6402,0.70588,0.67442,0.65909,0.3243
+V3-B2,reports/v3/holdout_v3_b2_results.json,3059,pure_gbdt_committee,,0.624958,0.69761,0.30239,0.724188,0.791368,0.06718,0.70942,0.61166,0.82353,0.77079,0.77922,0.3486
+V3-C,reports/v3/holdout_v3_c_results.json,2159,pure_gbdt_committee,,0.593669,0.71098,0.28902,0.65788,0.704775,0.046895,0.73109,0.62857,0.81579,0.72378,0.45161,0.43794
+V3-C-OGTT,reports/v3/holdout_v3_c_ogtt_results.json,1516,pure_gbdt_committee,,0.601489,0.72098,0.27902,0.704482,0.74375,0.039268,0.73699,0.66098,0.96667,0.79336,0.58621,0.24103

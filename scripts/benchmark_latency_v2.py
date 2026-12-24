@@ -15,6 +15,7 @@ import pandas as pd
 from data_mining.bundle_v2 import V2_BUNDLE_PATH, load_model_bundle_checked
 from data_mining.config import DATA_PROCESSED_DIR, RAW_FEATURE_COLS, REPORTS_DIR, TARGET_COL
 from data_mining.explain import explain_single_row, warm_shap_explainer
+from data_mining.paths import to_repo_relative
 
 
 def run_benchmark(bundle_path: Path = V2_BUNDLE_PATH, n_warmup: int = 5, n_calls: int = 50) -> dict:
@@ -49,7 +50,7 @@ def run_benchmark(bundle_path: Path = V2_BUNDLE_PATH, n_warmup: int = 5, n_calls
             "cpu_count": os.cpu_count(),
             "python": platform.python_version(),
         },
-        "bundle_path": str(bundle_path),
+        "bundle_path": to_repo_relative(bundle_path),
         "bundle_size_mb": round(bundle_path.stat().st_size / 1e6, 3),
         "model_version": bundle.get("model_version"),
         "shap_space": bundle.get("shap_space"),

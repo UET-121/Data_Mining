@@ -30,6 +30,7 @@ from data_mining.brfss_raw import (
     TIER_2B_COLS,
 )
 from data_mining.config import CLASS_IDS, DATA_PROCESSED_DIR, REPORTS_DIR, TARGET_COL
+from data_mining.paths import to_repo_relative
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -432,7 +433,7 @@ def main() -> int:
             ["feature", "tier", "smd_1_vs_0", "smd_2_vs_1", "smd_2_vs_0", "is_monotonic_012"]
         ].to_dict(orient="records"),
         "temporal_splits": split_df.to_dict(orient="records"),
-        "figures": [str(fig_miss), str(fig_sep)],
+        "figures": [to_repo_relative(fig_miss), to_repo_relative(fig_sep)],
     }
     _write_json_atomic(summary, EDA_DIR / "parquet_eda_summary.json")
     print(f"[eda] Done! Reports saved under {EDA_DIR} and figures under {V2_FIGURES_DIR}")
