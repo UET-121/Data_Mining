@@ -9,6 +9,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import streamlit as st
+from huggingface_hub.errors import (
+    HfHubHTTPError,
+    LocalEntryNotFoundError,
+    XetDownloadError,
+)
 
 from app.ui.charts import (
     build_advanced_probability_and_score_chart,
@@ -74,12 +79,16 @@ from app.ui.v3_clinical import (
     convert_nhanes_to_display,
     format_v3_feature_value,
     get_display_unit,
+    get_v3_bundle_repo_id,
     is_v3_bundle_available,
+    is_v3_bundle_local,
     load_v3_benchmark_summary,
+    load_v3_bundle,
     run_v3_prediction,
     run_v3_shap_explanation,
     validate_v3_inputs,
 )
+from data_mining.bundle_v2 import BundleIntegrityError
 from data_mining.config import CLASS_IDS
 from data_mining.nhanes_clinical_v3 import ALLOWED_FEATURES_V3_C
 
@@ -528,10 +537,47 @@ def _render_v3_assessment_tab(pages: dict[str, st.Page]) -> None:
     if not is_v3_bundle_available():
         render_callout(
             "Chưa tìm thấy tệp mô hình V3-C",
-            "Thư mục models/v3/v3_c_bundle/ hiện chưa sẵn sàng trên đĩa. Vui lòng kiểm tra lại bản cài đặt.",
+            "Thư mục models/v3/v3_c_bundle/ hiện chưa sẵn sàng trên đĩa và tính năng tự động tải "
+            "từ Hugging Face đang tắt (GLUCOLENS_V3_AUTO_DOWNLOAD=0).",
             tone="warning",
         )
         return
+
+    if not is_v3_bundle_local():
+        repo_id = get_v3_bundle_repo_id()
+        render_callout(
+            "Model V3-C sẽ tự động tải từ Hugging Face",
+            f"Máy hiện chưa có đầy đủ tệp mô hình trong models/v3/v3_c_bundle/. "
+            f"Khi phân tích lần đầu (hoặc khi nhấn nút bên dưới), ứng dụng sẽ tự động tải "
+            f"từ {repo_id} (~90 MB) và xác minh checksum SHA-256 trước khi chạy.",
+            tone="info",
+        )
+        if st.button(
+            "Tải trước Model V3-C từ Hugging Face (~90 MB)",
+            key="btn_v3_preload_hf",
+            icon=":material/cloud_download:",
+        ):
+            try:
+                load_v3_bundle()
+                st.toast("Đã tải và xác minh Model V3-C thành công.")
+                st.rerun()
+            except (
+                BundleIntegrityError,
+                FileNotFoundError,
+                HfHubHTTPError,
+                LocalEntryNotFoundError,
+                OSError,
+                RuntimeError,
+                ValueError,
+                XetDownloadError,
+            ) as exc:
+                render_callout(
+                    "Không thể tải Model V3-C từ Hugging Face",
+                    f"Vui lòng kiểm tra kết nối mạng hoặc tải thủ công bằng lệnh "
+                    f"`uv run python scripts/hf_v3_bundle.py download` ({exc}).",
+                    tone="warning",
+                )
+        st.space("small")
 
     render_callout(
         "Chế độ Nghiên cứu · Model V3-C (NHANES · 48 bộ tăng cường GBDT)",
@@ -1028,7 +1074,27 @@ def _render_v3_results_view(
             st.switch_page(pages["assessment"])
         return
 
-    pred = run_v3_prediction(v3_df)
+    try:
+        pred = run_v3_prediction(v3_df)
+    except (
+        BundleIntegrityError,
+        FileNotFoundError,
+        HfHubHTTPError,
+        LocalEntryNotFoundError,
+        OSError,
+        RuntimeError,
+        ValueError,
+        XetDownloadError,
+    ) as exc:
+        render_callout(
+            "Không thể nạp hoặc tải Model V3-C",
+            "Vui lòng kiểm tra kết nối mạng hoặc tải thủ công bằng lệnh "
+            f"`uv run python scripts/hf_v3_bundle.py download` ({exc}).",
+            tone="warning",
+        )
+        if st.button("Quay về nhập liệu Model V3", type="primary", key="btn_v3_back_load_err"):
+            st.switch_page(pages["assessment"])
+        return
     probs: list[float] = pred["probabilities"]
     pred_cls = int(pred["predicted_class"])
     highest_prob_cls = int(np.argmax(probs))
