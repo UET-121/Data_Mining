@@ -37,6 +37,7 @@ from data_mining.distributional_v3 import (
     LGBMQuantile13HbA1c,
     aggregate_5fold_committee_probs,
 )
+from data_mining.paths import join_relative_posix
 
 SUPPORTED_V3_SCHEMA = "3.0.0"
 V3_MANIFEST_FILENAME = "bundle_manifest.json"
@@ -177,7 +178,8 @@ class V3CommitteeServingPipeline:
                     continue
                 rel_dir = fspec["bundle_member_dirs"][mid]
                 obj = _load_native_fast(
-                    self.bundle_dir / rel_dir, n_threads=self.n_threads_per_fold
+                    join_relative_posix(self.bundle_dir, rel_dir),
+                    n_threads=self.n_threads_per_fold,
                 )
                 active.append((float(w), obj))
                 n_boosters += len(obj[1]) if obj[0] == "ens" else 1

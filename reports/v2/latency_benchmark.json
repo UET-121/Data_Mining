@@ -5,7 +5,7 @@
     "cpu_count": 16,
     "python": "3.12.10"
   },
-  "bundle_path": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\models\\final_model_bundle_v2.joblib",
+  "bundle_path": "models/final_model_bundle_v2.joblib",
   "bundle_size_mb": 1.797,
   "model_version": "v2",
   "shap_space": "probability",

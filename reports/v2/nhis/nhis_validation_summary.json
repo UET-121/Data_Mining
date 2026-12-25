@@ -8,7 +8,7 @@
       2023,
       2024
     ],
-    "output_file": "/home/leduc1009/Data_Mining/data/processed/nhis/nhis_adults_clean.parquet",
+    "output_file": "data/processed/nhis/nhis_adults_clean.parquet",
     "rows_total_raw": 182849,
     "rows_total_valid": 182548,
     "rows_2020_hhx_reinterview_overlap": 14393,
@@ -196,5 +196,5 @@
       "fit_time_sec": 0.0
     }
   ],
-  "figure": "/home/leduc1009/Data_Mining/reports/v2/figures/nhis_overview_and_separability.png"
+  "figure": "reports/v2/figures/nhis_overview_and_separability.png"
 }

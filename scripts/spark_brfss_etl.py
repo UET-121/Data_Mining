@@ -60,6 +60,7 @@ from data_mining.config import (
     REPORTS_DIR,
     TARGET_COL,
 )
+from data_mining.paths import to_repo_relative
 
 
 def normalize_spark_uri(path_or_uri: str) -> str:
@@ -386,8 +387,8 @@ def _run_spark_backend(args: argparse.Namespace) -> int:
             "backend": "spark",
             "spark_version": spark.version,
             "master": args.master,
-            "input_uri": input_uri,
-            "gold_output_uri": gold_out_uri,
+            "input_uri": to_repo_relative(input_uri),
+            "gold_output_uri": to_repo_relative(gold_out_uri),
             "years": sorted(int(y) for y in args.years),
             "rows_before_cross_year_dedup": n_before,
             "rows_after_cross_year_dedup": n_after,

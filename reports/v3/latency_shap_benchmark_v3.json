@@ -7,7 +7,7 @@
     "cpu_count": 16,
     "python": "3.12.10"
   },
-  "bundle_dir": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\models\\v3\\v3_c_bundle",
+  "bundle_dir": "models/v3/v3_c_bundle",
   "track": "V3-C",
   "n_features": 64,
   "n_active_boosters": 48,

@@ -682,5 +682,5 @@
   "partial_excluded_from_core": [
     "URBRRL_partial"
   ],
-  "output_dir": "C:\\Study\\DataMining\\Big_Project\\Data_Mining\\data\\processed\\nhis_v3"
+  "output_dir": "data/processed/nhis_v3"
 }

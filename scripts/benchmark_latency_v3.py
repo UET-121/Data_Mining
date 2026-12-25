@@ -30,6 +30,7 @@ from data_mining.bundle_v3 import (
     load_v3_bundle_checked,
 )
 from data_mining.config import DATA_PROCESSED_DIR, REPORTS_DIR
+from data_mining.paths import to_repo_relative
 
 DEV_PARQUET: Path = DATA_PROCESSED_DIR / "nhanes_v3" / "v3_c_dev.parquet"
 OUT_REPORT: Path = REPORTS_DIR / "v3" / "latency_shap_benchmark_v3.json"
@@ -106,7 +107,7 @@ def run_benchmark(
             "cpu_count": os.cpu_count(),
             "python": platform.python_version(),
         },
-        "bundle_dir": str(bundle_dir),
+        "bundle_dir": to_repo_relative(bundle_dir),
         "track": bundle["track"],
         "n_features": len(feats),
         "n_active_boosters": int(pipeline.n_active_boosters),

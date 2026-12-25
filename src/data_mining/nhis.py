@@ -46,6 +46,7 @@ from data_mining.config import (
     TARGET_COL,
 )
 from data_mining.nhanes import map_age_to_brfss
+from data_mining.paths import to_repo_relative
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -305,7 +306,7 @@ def build_nhis_clean_dataset(
 
     meta = {
         "years": list(years),
-        "output_file": str(out_path),
+        "output_file": to_repo_relative(out_path),
         "rows_total_raw": int(sum(s["rows_raw"] for s in year_stats)),
         "rows_total_valid": len(df),
         "rows_2020_hhx_reinterview_overlap": n_reinterview,
@@ -570,7 +571,7 @@ def run_nhis_validation(
         "knn_k15_balanced_3c": knn_bal,
         "silhouette_balanced_3c": sil_meta,
         "model_probe_groupcv": probe_df.to_dict(orient="records"),
-        "figure": str(fig_path),
+        "figure": to_repo_relative(fig_path),
     }
     summary_path = report_dir / "nhis_validation_summary.json"
     tmp = summary_path.with_name(summary_path.name + ".tmp")

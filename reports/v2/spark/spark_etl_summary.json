@@ -2,8 +2,8 @@
   "backend": "python",
   "spark_version": null,
   "master": "local-python",
-  "input_uri": "file:///C:/Study/DataMining/Big_Project/Data_Mining/data/processed/brfss_staging",
-  "gold_output_uri": "file:///C:/Study/DataMining/Big_Project/Data_Mining/data/processed/brfss_spark_gold/brfss_gold_partitioned",
+  "input_uri": "data/processed/brfss_staging",
+  "gold_output_uri": "data/processed/brfss_spark_gold/brfss_gold_partitioned",
   "years": [
     2011,
     2013,

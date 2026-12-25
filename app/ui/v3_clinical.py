@@ -33,6 +33,7 @@ from data_mining.nhanes_clinical_v3 import (
     ALLOWED_FEATURES_V3_C,
     compute_clinical_derived_features,
 )
+from data_mining.paths import join_relative_posix
 
 V3_UNIT_MGDL = "mg/dL (chuẩn NHANES / Mỹ)"
 V3_UNIT_MMOLL = "mmol/L (phổ biến tại Việt Nam)"
@@ -501,9 +502,20 @@ def is_v3_bundle_local() -> bool:
 
 
 def is_v3_bundle_available() -> bool:
-    """Kiểm tra bundle V3-C sẵn sàng cục bộ hoặc có thể tự động tải từ Hugging Face."""
-    return is_v3_bundle_local() or is_v3_auto_download_enabled()
-
+    """Kiểm tra manifest và toàn bộ tệp trọng số/nền của bundle V3-C có sẵn trên đĩa."""
+    manifest_path = V3_BUNDLE_DIR / V3_MANIFEST_FILENAME
+    if not manifest_path.is_file():
+        return False
+    if not (V3_BUNDLE_DIR / "shap_background.parquet").is_file():
+        return False
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    files = manifest.get("files", {})
+    if not isinstance(files, dict) or not files:
+        return False
+    return all(join_relative_posix(V3_BUNDLE_DIR, rel_path).is_file() for rel_path in files)
 
 def get_v3_bundle_repo_id() -> str:
     """Trả về repo ID Hugging Face dùng để tự động tải bundle V3-C."""

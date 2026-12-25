@@ -29,6 +29,8 @@ from sklearn.metrics import (
 )
 from sklearn.model_selection import StratifiedGroupKFold
 
+from data_mining.paths import to_repo_relative
+
 from data_mining.config import (
     DATA_PROCESSED_DIR,
     MODELS_DIR,
@@ -43,6 +45,7 @@ from data_mining.nhis_v3 import (
     harmonize_brfss_for_nhis_teacher,
     harmonize_nhis_for_brfss_teacher,
 )
+from data_mining.paths import to_repo_relative
 
 TEACHER_BRFSS_YEARS: tuple[int, ...] = (2011, 2013, 2017)
 TEACHER_MODEL_PATH: Path = MODELS_DIR / "v3" / "brfss_nhis_teacher_v3.joblib"
@@ -320,7 +323,7 @@ def main() -> int:
         ),
         "nhis_dev_ood_check": dev_zero_shot,
         "incremental_utility_dev_5fold": inc_util,
-        "model_path": str(TEACHER_MODEL_PATH),
+        "model_path": to_repo_relative(TEACHER_MODEL_PATH),
     }
     TEACHER_AUDIT_PATH.parent.mkdir(parents=True, exist_ok=True)
     TEACHER_AUDIT_PATH.write_text(json.dumps(audit, indent=2) + "\n", encoding="utf-8")
