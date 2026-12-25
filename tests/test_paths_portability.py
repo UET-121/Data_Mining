@@ -92,7 +92,12 @@ def test_non_frozen_reports_and_docs_have_no_hardcoded_abs_paths() -> None:
         assert BAD_PATH_RE.search(rel_key) is None
 
     # Docs files updated to relative Markdown links
-    for doc_name in ("data_diagnostics_and_model_selection.md", "FINAL_SYNTHESIS_REPORT.md"):
+    for doc_name in (
+        "data_diagnostics_and_model_selection.md",
+        "FINAL_SYNTHESIS_REPORT.md",
+        "HF_MODEL_CARD_V3_C.md",
+        "extended_data_sources.md",
+    ):
         doc = (PROJECT_ROOT / "docs" / doc_name).read_text(encoding="utf-8")
         assert BAD_PATH_RE.search(doc) is None, f"Absolute/OS path found in docs/{doc_name}"
 

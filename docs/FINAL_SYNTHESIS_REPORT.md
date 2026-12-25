@@ -4,7 +4,7 @@
 
 Tài liệu này tổng hợp toàn bộ hành trình dữ liệu, kiểm định mô hình, giải thích hình học nguyên nhân trần hiệu năng, thử nghiệm **Phương án 1 (Selective Prediction / Phân luồng từ chối vùng biên)**, đánh giá độ trễ/giải thích SHAP, và chuẩn hóa đa nền tảng (Windows + Linux) của dự án.
 
-- **Tài liệu kỹ thuật liên quan:** [PLAN.md](./PLAN.md) (V1), [PLAN_v2.md](./PLAN_v2.md) (V2), [PLAN_v3.md](./PLAN_v3.md) (V3), [data_diagnostics_and_model_selection.md](./data_diagnostics_and_model_selection.md), [extended_data_sources.md](./extended_data_sources.md), [v2_pipeline_guide.md](./v2_pipeline_guide.md).
+- **Tài liệu kỹ thuật liên quan:** [PLAN.md](./PLAN.md) (V1), [PLAN_v2.md](./PLAN_v2.md) (V2), [PLAN_v3.md](./PLAN_v3.md) (V3), [HF_MODEL_CARD_V3_C.md](./HF_MODEL_CARD_V3_C.md) (Model Card V3-C), [data_diagnostics_and_model_selection.md](./data_diagnostics_and_model_selection.md), [extended_data_sources.md](./extended_data_sources.md), [v2_pipeline_guide.md](./v2_pipeline_guide.md).
 - **Script sinh biểu đồ tổng hợp cuối:** [generate_final_summary_figures.py](../scripts/generate_final_summary_figures.py) và [generate_v3_evaluation_figures.py](../scripts/generate_v3_evaluation_figures.py) (đọc trực tiếp từ các tệp JSON/CSV đã xác minh).
 - **Báo cáo học thuật LaTeX (29 trang, XeLaTeX):** [bao_cao_tieu_duong.tex](./latex/bao_cao_tieu_duong.tex) · [bao_cao_tieu_duong.pdf](./latex/bao_cao_tieu_duong.pdf).
 
@@ -68,11 +68,12 @@ Toàn bộ nguồn dữ liệu gốc được giữ tách biệt nghiêm ngặt 
 
 ![Why Data Volume Alone Cannot Break the Ceiling](../reports/v2/figures/final_synthesis_data_vs_signal.png)
 
-### 3.2. Kiểm định giá trị lâm sàng so với quy tắc ADA FPG-Only
+### 3.2. Kiểm định giá trị lâm sàng so với quy tắc ADA FPG-Only & cấu trúc bundle V3-C
 - **`V3-B1b`** (chưa có đường huyết lúc đói): Δ Macro-F1 = `-0.0135` (`[-0.0363, +0.0067]`, tương đương ADA FPG `0.633`).
-- **`V3-C`** (chưa từng chẩn đoán + `FPG`): Δ Macro-F1 = **`+0.0853`** (`[+0.0313, +0.1299]`, vượt ADA FPG `0.573`).
+- **`V3-C`** (chưa từng chẩn đoán + `FPG`): Δ Macro-F1 = **`+0.0853`** (`[+0.0313, +0.1299]`, vượt ADA FPG `0.573`) và vượt **Calibrated FPG-Only** (`0.5826`) thêm **`+0.0753`** (`[+0.0429, +0.1117]`). Theo trọng số khảo sát, **Survey-Weighted Jackknife Macro-F1 = `0.6723`** (`95% CI [0.6061, 0.7385]`, `SE = 0.0311`, `df = 15`).
 - **`V3-B2`** (đầy đủ lâm sàng + `FPG`): Δ Macro-F1 = **`+0.0910`** (`[+0.0761, +0.1053]`, vượt ADA FPG `0.633`).
 - **`V3-C-OGTT`** (chưa từng chẩn đoán + `FPG + OGTT`): Δ Macro-F1 = **`+0.1663`** (`[+0.1267, +0.2032]`, vượt ADA FPG `0.538`).
+- **Cấu trúc bundle phục vụ `GlucoLens V3-C`** ([HF_MODEL_CARD_V3_C.md](./HF_MODEL_CARD_V3_C.md)): `schema_version = "3.0.0"`, thuần CPU (`~90.2 MB`, `110` tệp), kết hợp **48 native booster** từ 6 thành viên hoạt động (`cb_cls_ab0_3s`, `cb_cls_a00_g025`, `lgbm_cls_ab0_hpo_3s`, `xgb_cls_ab0_3s`, `xgb_cls_a025_g00`, `cb_cls_a00_g05`), hiệu chỉnh `CumulativeLogisticPAVCalibrator` 5 fold, `multipliers = [1.0, 1.8012, 1.7328]`, và ngưỡng phân luồng biên S2 `s2_tau_ref_median = 0.5937`.
 
 ---
 
@@ -116,13 +117,17 @@ Từ [cluster_profiles.csv](../reports/cluster_profiles.csv) (V1 Track A, `n = 2
 | **V2** ([latency_benchmark.json](../reports/v2/latency_benchmark.json)) | Probability (`KernelSHAP`, `n_bg=50`) | `40.1 ms` | — | **`101.4 ms`** | — | Sẵn sàng demo tương tác |
 | **V3-C** ([latency_shap_benchmark_v3.json](../reports/v3/latency_shap_benchmark_v3.json)) | Probability (`KernelSHAP`, 48 boosters) | `1,315.4 ms` | **`10.6 ms`** | **`895.3 ms`** | **`5.55e-17`** (`< 1e-4` đạt) | `RESEARCH_ONLY` (trễ SHAP > cổng) |
 
-Ứng dụng **GlucoLens** ([streamlit_app.py](../app/streamlit_app.py)) tích hợp đa trang: trang chủ khám phá hồ sơ mẫu, khảo sát nhiều bước kèm kiểm tra hợp lệ, kết quả rủi ro + SHAP cục bộ, phân cụm hồ sơ, luật kết hợp, tab lâm sàng V3 ([v3_clinical.py](../app/ui/v3_clinical.py) — tự kiểm tra toàn vẹn `bundle_manifest.json` và chỉ bật khi đủ trọng số cục bộ), cùng trang giới thiệu/giới hạn.
+Ứng dụng **GlucoLens** ([streamlit_app.py](../app/streamlit_app.py)) tích hợp đa trang: trang chủ khám phá hồ sơ mẫu, khảo sát nhiều bước kèm kiểm tra hợp lệ, kết quả rủi ro + SHAP cục bộ, phân cụm hồ sơ, luật kết hợp, **tab lâm sàng V3-C** ([v3_clinical.py](../app/ui/v3_clinical.py)) và trang giới thiệu/giới hạn. Tab V3-C hỗ trợ:
+- **Quy đổi đơn vị hai chiều Việt Nam / Mỹ:** chuyển đổi chính xác `mg/dL` (chuẩn NHANES) $\leftrightarrow$ `mmol/L` / `µmol/L` cho đường huyết, mỡ máu và creatinine.
+- **Tính tự động chỉ số sinh hóa phái sinh:** `WHtR`, `MAP`, `eGFR_CKD_EPI_2021`, `TyG`, `HOMA-IR`, `HOMA-B`, `QUICKI`, `AIP` trước khi suy luận `predict_with_triage` (`~10 ms`) và gọi SHAP chính xác theo yêu cầu (on-demand).
+- **Tự động tải & xác minh SHA-256 từ Hugging Face Hub (PR #14):** Khi máy chưa có trọng số cục bộ, ứng dụng tự động tải bundle `V3-C` (`~90.2 MB`, `110` tệp) từ `Dante1802/GlucoLens` kèm kiểm tra checksum fail-fast (điều khiển qua `GLUCOLENS_V3_AUTO_DOWNLOAD=0`, `GLUCOLENS_V3_HF_REPO_ID`, `GLUCOLENS_V3_HF_REVISION`).
 
 ---
 
 ## 6. Chuẩn hóa Đa nền tảng, Quản trị Tái lập & Hướng phát triển
 
 - **Độc lập hệ điều hành (Windows + Linux):** Module [paths.py](../src/data_mining/paths.py) (`resolve_repo_path`, `to_repo_relative`, `join_relative_posix`) chuẩn hóa toàn bộ đường dẫn JSON/manifest/docs sang **POSIX tương đối**, bảo toàn URI từ xa (`hdfs://`, `https://`), và được bảo vệ tự động bởi [test_paths_portability.py](../tests/test_paths_portability.py).
+- **Phân phối mô hình qua Hugging Face Hub (`Dante1802/GlucoLens`):** Trọng số nhị phân không được đẩy vào Git; nhóm chia sẻ tái lập qua [download_models_hf.py](../scripts/download_models_hf.py) (V1/V2, không cần thư viện ngoài) và [hf_v3_bundle.py](../scripts/hf_v3_bundle.py) (V3-C, upload/download kèm Model Card [HF_MODEL_CARD_V3_C.md](./HF_MODEL_CARD_V3_C.md) và xác minh SHA-256).
 - **Quản trị tính bất biến:** Toàn bộ artifact V1/V2 đã khóa trong [v1_v2_frozen_checksums.json](../data/manifests/v1_v2_frozen_checksums.json) và 6 holdout V3 (`reports/v3/holdout_v3_*_results.json`) đều **giữ nguyên 100% không chỉnh sửa**.
 - **Giới hạn hiện tại được ghi nhận trung thực:**
   - Trên máy Linux cục bộ này có 5 test cũ liên quan đến file bị gitignore/chưa đồng bộ: `models/final_model_bundle.joblib` khác checksum đóng băng trên Windows; thiếu `kaggle_kernels/common/torch_v3.py` và thư mục dữ liệu gitignored `data/processed/nhanes_v3/`.

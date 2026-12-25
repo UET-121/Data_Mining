@@ -409,7 +409,7 @@ def is_v3_bundle_complete(bundle_dir: Path = V3_BUNDLE_DIR) -> bool:
         files = manifest.get("files")
         if not isinstance(files, dict) or not files:
             return False
-        return all((bdir / rel_path).is_file() for rel_path in files)
+        return all(join_relative_posix(bdir, rel_path).is_file() for rel_path in files)
     except (OSError, json.JSONDecodeError, TypeError, KeyError):
         return False
 
@@ -446,7 +446,7 @@ def verify_v3_bundle_checksums(bundle_dir: Path = V3_BUNDLE_DIR) -> dict[str, An
     if not isinstance(files, dict) or not files:
         raise BundleIntegrityError("V3 bundle manifest contains no file checksums.")
     for rel_path, meta in files.items():
-        fp = bdir / rel_path
+        fp = join_relative_posix(bdir, rel_path)
         if not fp.is_file():
             raise BundleIntegrityError(f"Missing V3 bundle file: {fp}")
         actual_sha = _sha256_file(fp)

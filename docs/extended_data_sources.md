@@ -4,6 +4,8 @@
 > **Phạm vi:** Nguồn dữ liệu bổ sung cho Track B của `PLAN_v2.md`, **không trùng** với Track A/B1/B2 đã có trong repo (BRFSS 2011, 2013, 2017, 2019, 2023; NHANES; NHIS)  
 > **Cập nhật:** 2026-12-23 (thêm mục nguồn cho lớp tiền tiểu đường); 2026-12-19 — số liệu lấy từ trang dữ liệu chính thức của CDC (xem mục Nguồn tham khảo)
 
+> **Cập nhật trạng thái tích hợp trên `main` (2026-12-26):** Các nguồn ưu tiên gồm **BRFSS 2011, 2013, 2017, 2019, 2023** (`2,292,620` dòng sạch), **NHANES 2005–2023** (mở rộng đầy đủ 8 chu kỳ + `OGTT_D..I`, `54,133` người lớn, `11,112` ca Class-1 theo HbA1c, `406` ca chỉ OGTT) và **NHIS Sample Adult 2019–2024** (`182,548` dòng hợp lệ, `16,886` ca Class-1, đã gắn cờ `14,393` dòng hộ `HHX` phỏng vấn lại năm 2020) **đều đã được tải, xác minh SHA-256 manifest và tích hợp kiểm định đầy đủ**. Xem kết quả chi tiết tại [data_diagnostics_and_model_selection.md](./data_diagnostics_and_model_selection.md) và [FINAL_SYNTHESIS_REPORT.md](./FINAL_SYNTHESIS_REPORT.md). Bảng khảo sát ban đầu bên dưới được giữ nguyên làm tài liệu đối chiếu lịch sử.
+
 ---
 
 ## Tóm tắt
