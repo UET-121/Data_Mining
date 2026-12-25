@@ -434,9 +434,9 @@ def test_v3_clinical_feature_derivation_and_unit_conversion() -> None:
 
 
 def test_apptest_v3_clinical_tab_prediction_and_exact_shap() -> None:
-    from app.ui.v3_clinical import is_v3_bundle_available
+    from app.ui.v3_clinical import is_v3_bundle_local
 
-    if not is_v3_bundle_available():
+    if not is_v3_bundle_local():
         return
 
     expected = [

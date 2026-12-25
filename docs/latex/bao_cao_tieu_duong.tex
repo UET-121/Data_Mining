@@ -151,8 +151,9 @@ trên CDC BRFSS (2015--2023), NHIS (2019--2024) và NHANES (2005--2023)}\\[1.0cm
 \sffamily\bfseries Phạm vi dữ liệu: & \sffamily 7 tập dữ liệu độc lập (253K -- 2.29M dòng khảo sát \& 54K hồ sơ xét nghiệm)\\
 \sffamily\bfseries Kiến trúc đánh giá: & \sffamily Nested Out-of-Fold CV, Locked Holdout 1-Shot, Probability-Space SHAP\\
 \sffamily\bfseries Ứng dụng minh họa: & \sffamily GlucoLens (Streamlit đa trang, chuẩn hóa Windows + Linux)\\
-\sffamily\bfseries Phiên bản báo cáo: & \sffamily Tổng hợp cuối (V1, V2, V3 \& Phương án 1 Selective Triage)\\
-\sffamily\bfseries Ngày hoàn thành: & \sffamily 24 tháng 12 năm 2026\\
+\sffamily\bfseries Phân phối mô hình: & \sffamily Hugging Face Hub (\texttt{Dante1802/GlucoLens}) kèm xác minh SHA-256\\
+\sffamily\bfseries Phiên bản báo cáo: & \sffamily Tổng hợp cuối (V1, V2, V3, Selective Triage \& PR \#14 HF Hub)\\
+\sffamily\bfseries Ngày hoàn thành: & \sffamily 26 tháng 12 năm 2026\\
 \end{tabularx}
 
 \vfill
@@ -458,10 +459,14 @@ V3-C-OGTT & 1,516 & 0.7045 \footnotesize{[0.650, 0.749]} & 0.82/0.62/0.68 & 0.87
 Khi so sánh ghép cặp trực tiếp (bootstrap) với quy tắc ngưỡng cố định lâm sàng \textbf{ADA FPG-Only}:
 \begin{itemize}[leftmargin=1.4em]
   \item \textbf{V3-B1b} (chưa có đường huyết lúc đói): $\Delta = -0.0135$ (95\% CI \texttt{[-0.0363, +0.0067]}), tương đương thống kê với ADA FPG (\texttt{0.633}).
-  \item \textbf{V3-C} (chưa chẩn đoán + FPG): $\Delta = \mathbf{+0.0853}$ (\texttt{[+0.0313, +0.1299]}), vượt rõ rệt ADA FPG (\texttt{0.573}).
+  \item \textbf{V3-C} (chưa chẩn đoán + FPG): $\Delta = \mathbf{+0.0853}$ (\texttt{[+0.0313, +0.1299]}), vượt rõ rệt ADA FPG (\texttt{0.573}), đồng thời vượt \textbf{Calibrated FPG-Only} (\texttt{0.5826}) thêm \textbf{+0.0753} (\texttt{[+0.0429, +0.1117]}). Theo trọng số khảo sát phức tạp, \textbf{Survey-Weighted Jackknife Macro-F1 = 0.6723} (\texttt{95\% CI [0.6061, 0.7385]}, \texttt{SE=0.0311}, \texttt{df=15}).
   \item \textbf{V3-B2} (đầy đủ lâm sàng + FPG): $\Delta = \mathbf{+0.0910}$ (\texttt{[+0.0761, +0.1053]}), vượt mạnh ADA FPG (\texttt{0.633}).
   \item \textbf{V3-C-OGTT} (chưa chẩn đoán + FPG + OGTT): $\Delta = \mathbf{+0.1663}$ (\texttt{[+0.1267, +0.2032]}), vượt vượt trội ADA FPG (\texttt{0.538}).
 \end{itemize}
+
+\begin{notebox}[Cấu trúc bundle phục vụ GlucoLens V3-C (schema 3.0.0)]
+\small Gói \texttt{GlucoLens V3-C} thuần CPU (\textasciitilde 90.2\,MB, 110 tệp, xem \texttt{docs/HF\_MODEL\_CARD\_V3\_C.md}) kết hợp \textbf{48 native booster} từ 6 thành viên: \texttt{cb\_cls\_ab0\_3s}, \texttt{cb\_cls\_a00\_g025}, \texttt{lgbm\_cls\_ab0\_hpo\_3s}, \texttt{xgb\_cls\_ab0\_3s}, \texttt{xgb\_cls\_a025\_g00} và \texttt{cb\_cls\_a00\_g05}; hiệu chỉnh bằng \texttt{CumulativeLogisticPAVCalibrator} trên 5 outer fold; hệ số quyết định \texttt{multipliers = [1.0, 1.8012, 1.7328]} và ngưỡng phân luồng biên S2 \texttt{tau\_ref = 0.5937}.
+\end{notebox}
 
 \section{Hiệu chỉnh xác suất và độ bền dịch chuyển xét nghiệm}
 Hình~\ref{fig:v3_cal_shift} cho thấy sai khác LogLoss giữa Dev Outer-CV và Locked Holdout nhỏ và nhất quán (ví dụ \texttt{V3-B2}: \texttt{0.514} $\rightarrow$ \texttt{0.525}; \texttt{V3-C}: \texttt{0.462} $\rightarrow$ \texttt{0.435}), trong khi \texttt{Holdout ECE-10} dao động nhẹ trong khoảng \texttt{1.4\%--4.5\%}. Đặc biệt, mô hình rất bền vững trước nhiễu máy đo \texttt{HbA1c} ($\pm 0.1\%$ hoặc sai số Bio-Rad \texttt{2.3\%}): \texttt{V3-C} chỉ giảm từ \texttt{0.658} xuống \texttt{0.640--0.643}, \texttt{V3-C-OGTT} giữ vững \texttt{0.676--0.686}, và khác biệt giữa triglyceride thô vs bắc cầu (\texttt{Raw vs Bridged TG}) trên \texttt{V3-C} có tỷ lệ đảo nhãn cực nhỏ (\textbf{0.23\%}, $\Delta F_1 = +0.0014$). Tuy nhiên, đúng như kỳ vọng lý thuyết, hiệu năng giảm rõ ở vùng biên \emph{In-Band} (\texttt{V3-C}: \texttt{0.424} so với \texttt{0.697} ngoài vùng biên).
@@ -590,8 +595,13 @@ Cả hai bản \texttt{V2} và \texttt{V3-C} đều diễn giải đóng góp đ
 \label{fig:v3_latency}
 \end{figure}
 
-\section{Kiến trúc ứng dụng GlucoLens và chuẩn hóa đa nền tảng}
-Ứng dụng web \textbf{GlucoLens} (\texttt{app/streamlit\_app.py}) được tổ chức dạng mô-đun giao diện sạch gồm: trang chủ khám phá 3 hồ sơ mẫu đại diện, biểu mẫu khảo sát nhiều bước kèm kiểm tra tính hợp lệ, màn hình kết quả xác suất + biểu đồ SHAP cục bộ, khám phá phân cụm sức khỏe, tra cứu luật kết hợp FP-Growth, tab lâm sàng V3 (tự kiểm tra toàn vẹn \texttt{bundle\_manifest.json} trước khi kích hoạt) và trang giới hạn y tế.
+\section{Kiến trúc ứng dụng GlucoLens, phân phối Hugging Face và chuẩn hóa đa nền tảng}
+Ứng dụng web \textbf{GlucoLens} (\texttt{app/streamlit\_app.py}) được tổ chức dạng mô-đun giao diện sạch gồm: trang chủ khám phá 3 hồ sơ mẫu đại diện, biểu mẫu khảo sát nhiều bước kèm kiểm tra tính hợp lệ, màn hình kết quả xác suất + biểu đồ SHAP cục bộ, khám phá phân cụm sức khỏe, tra cứu luật kết hợp FP-Growth, \textbf{tab lâm sàng V3-C} ({\footnotesize\texttt{app/ui/v3\_clinical.py}}) và trang giới hạn y tế. Tab lâm sàng V3-C tích hợp ba năng lực trọng yếu (cập nhật PR \#14):
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Quy đổi đơn vị hai chiều Việt Nam / Mỹ:} chuyển đổi chính xác giữa \texttt{mg/dL} (chuẩn NHANES) và \texttt{mmol/L} / \texttt{$\mu$mol/L} cho đường huyết, mỡ máu và creatinine, phù hợp trực tiếp với phiếu xét nghiệm tại Việt Nam.
+  \item \textbf{Chỉ số sinh hóa phái sinh tự động:} tính \texttt{WHtR}, \texttt{MAP}, \texttt{eGFR\_CKD\_EPI\_2021}, \texttt{TyG}, \texttt{HOMA-IR}, \texttt{HOMA-B}, \texttt{QUICKI}, \texttt{AIP} trước khi gọi \texttt{predict\_with\_triage} (\textasciitilde 10\,ms) và SHAP chính xác theo yêu cầu.
+  \item \textbf{Tự động tải \& xác minh SHA-256 từ Hugging Face Hub:} trọng số nhị phân không đẩy lên Git mà phân phối qua {\footnotesize\texttt{Dante1802/GlucoLens}} bằng {\footnotesize\texttt{scripts/download\_models\_hf.py}} (V1/V2) và {\footnotesize\texttt{scripts/hf\_v3\_bundle.py}} (V3-C, \textasciitilde 90.2\,MB, 110 tệp, Model Card tại {\footnotesize\texttt{docs/HF\_MODEL\_CARD\_V3\_C.md}}). Ứng dụng tự động tải và kiểm tra checksum fail-fast khi khởi chạy lần đầu; có thể chuyển chế độ ngoại tuyến qua biến môi trường {\footnotesize\texttt{GLUCOLENS\_V3\_AUTO\_DOWNLOAD=0}}.
+\end{itemize}
 
 Toàn bộ kho mã nguồn được chuẩn hóa chạy độc lập trên cả \textbf{Windows và Linux} thông qua \texttt{src/data\_mining/paths.py}:
 \begin{itemize}[leftmargin=1.4em]

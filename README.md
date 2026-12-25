@@ -17,6 +17,7 @@ Data_Mining/
 ├── app/
 │   ├── assets/                       # GlucoLens SVG logo & page icon
 │   ├── ui/                           # Modular design system (theme, content, state, components, charts, views)
+│   │   └── v3_clinical.py            # V3-C clinical tab (mg/dL <-> mmol/L VN conversion, derived labs, HF auto-download)
 │   └── streamlit_app.py              # GlucoLens multi-page Streamlit entrypoint
 ├── data/
 │   ├── manifests/                    # Committable sizes + SHA-256 manifests (Tracks A/B1/B2, BRFSS, NHANES, NHIS, frozen V1/V2)
@@ -24,6 +25,7 @@ Data_Mining/
 │   └── processed/                    # Splits, BRFSS staging/Spark Gold, NHANES & NHIS Parquets (excluded from git)
 ├── docs/
 │   ├── FINAL_SYNTHESIS_REPORT.md     # End-to-end synthesis report (V1 -> V2 -> V3 -> Selective Triage)
+│   ├── HF_MODEL_CARD_V3_C.md         # Hugging Face Model Card for GlucoLens V3-C bundle (schema 3.0.0)
 │   ├── latex/                        # XeLaTeX academic report (bao_cao_tieu_duong.tex / .pdf, 29 pages)
 │   ├── data_diagnostics_and_model_selection.md # Cross-dataset diagnostics, model probe & Option 1 triage
 │   ├── PLAN.md                       # Master 5-member project specification (v1)
@@ -47,6 +49,9 @@ Data_Mining/
 │   ├── run_selective_triage_experiment.py   # Option 1 nested OOF risk-coverage & 5-policy comparison
 │   ├── generate_final_summary_figures.py    # Generates the 3 final synthesis PNG figures
 │   ├── generate_v3_evaluation_figures.py    # Generates the 4 V3 evaluation PNG figures
+│   ├── download_models_hf.py         # Zero-extra-dependency V1/V2 model downloader from Hugging Face Hub
+│   ├── push_models_hf.py             # V1/V2 Hugging Face Hub publisher
+│   ├── hf_v3_bundle.py               # V3-C pure-GBDT bundle upload/download + SHA-256 verification CLI
 │   ├── build_nhanes_clinical_v3.py / build_nhis_v3.py # V3 clinical & NHIS schema builders
 │   └── run_v3_locked_holdout.py / benchmark_latency_v3.py # V3 locked holdout & SHAP latency benchmarks
 ├── models/                           # Serialized joblib/V3 bundle artifacts (binaries excluded from git)
@@ -124,7 +129,28 @@ uv run jupyter nbconvert --to notebook --execute --inplace notebooks/06_advanced
 uv run jupyter nbconvert --to notebook --execute --inplace notebooks/07_explainability.ipynb
 ```
 
-### 4. Launch Streamlit Demo App
+### 4. Pre-trained Models via Hugging Face Hub (`Dante1802/GlucoLens`)
+
+Pre-trained model binaries are excluded from Git and distributed with SHA-256 verification on Hugging Face Hub ([docs/HF_MODEL_CARD_V3_C.md](docs/HF_MODEL_CARD_V3_C.md)):
+
+```bash
+# V1 / V2 bundles (zero extra dependencies; set HF_TOKEN if repo is private)
+uv run python scripts/download_models_hf.py --version all
+
+# V3-C pure-GBDT clinical bundle (~90.2 MB, 110 files, 48 CPU boosters, schema 3.0.0)
+uv run python scripts/hf_v3_bundle.py download --repo-id Dante1802/GlucoLens
+# Optional flags: --anonymous, --force, --revision <rev>
+
+# Publish verified local V3-C bundle + Model Card (requires `hf auth login`)
+uv run python scripts/hf_v3_bundle.py upload --repo-id Dante1802/GlucoLens --public
+```
+
+When running the **GlucoLens** Streamlit app, the **V3-C clinical tab** automatically downloads `models/v3/v3_c_bundle/` on first use and verifies every SHA-256 checksum fail-fast. Configure via environment variables:
+- `GLUCOLENS_V3_AUTO_DOWNLOAD=0` — disable auto-download for strictly offline execution.
+- `GLUCOLENS_V3_HF_REPO_ID` — override the default `Dante1802/GlucoLens` repository ID.
+- `GLUCOLENS_V3_HF_REVISION` — pin a specific Hugging Face branch, tag, or commit hash.
+
+### 5. Launch Streamlit Demo App
 
 ```bash
 uv run streamlit run app/streamlit_app.py
@@ -391,5 +417,5 @@ For the complete narrative, statistical tests, fairness caveats, and embedded vi
 
 - **Core Takeaway:** 9× more survey rows add only `+0.013` Macro-F1, whereas ADA lab labels + fasting glucose/OGTT jump `+0.259` Macro-F1 (and lift Class-1 F1 more than 11×). Under **selective triage**, `V3-B2 S2` reaches `0.7914 @ 69.8% coverage` and `per_class_equal_q` preserves minority Class-1 recall while cutting age-group deferral gap in half vs raw MSP (`64.8 → 30.3 pp`).
 - **Final Synthesis Figures:** [final_synthesis_progression.png](reports/v2/figures/final_synthesis_progression.png) · [final_synthesis_data_vs_signal.png](reports/v2/figures/final_synthesis_data_vs_signal.png) · [final_synthesis_triage_frontier.png](reports/v2/figures/final_synthesis_triage_frontier.png).
-- **Serving & Explainability:** V2 serves interactive probability-space SHAP at `p95 = 101.4 ms`; V3-C achieves `predict_only p95 = 10.6 ms` and SHAP additivity error `5.55e-17` (`e2e SHAP p95 = 895.3 ms` → marked `RESEARCH_ONLY`).
+- **Serving, Distribution & Explainability:** V2 serves interactive probability-space SHAP at `p95 = 101.4 ms`. V3-C ([HF Model Card](docs/HF_MODEL_CARD_V3_C.md), `48` native CPU boosters, `~90.2 MB`, auto-downloaded from `Dante1802/GlucoLens` with fail-fast SHA-256 verification) achieves **Survey-Weighted Jackknife Macro-F1 = `0.6723`** (`95% CI [0.6061, 0.7385]`), paired lift **`+0.0753`** vs calibrated FPG-only (`+0.0853` vs ADA FPG cutoffs), `predict_only p95 = 10.6 ms`, and SHAP additivity error `5.55e-17` (`e2e SHAP p95 = 895.3 ms` → marked `RESEARCH_ONLY`).
 - **Unsupervised Discovery:** `k = 6` clustering (fitted strictly without `Diabetes_012`) uncovered profiles ranging from `2.08%` at-risk (*Cluster 2: Younger Adults Active & Healthy*) up to `32.72%` at-risk (*Cluster 1: Poor Physical Health & Mobility Limits*); FP-Growth highlights `GenHlth_Poor & HighBP=1 & HighChol=1 -> Diabetes=2` (`lift = 3.23`) and `Age_Middle_40_64 & GenHlth_Poor & HighChol=1 -> Diabetes=1` (`lift = 2.28`).
