@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import platform
 import shutil
 from concurrent.futures import ThreadPoolExecutor
@@ -41,6 +42,12 @@ from data_mining.paths import join_relative_posix
 SUPPORTED_V3_SCHEMA = "3.0.0"
 V3_MANIFEST_FILENAME = "bundle_manifest.json"
 V3_BUNDLE_DIR: Path = MODELS_DIR / "v3" / "v3_c_bundle"
+DEFAULT_HF_V3_REPO_ID = "Dante1802/GlucoLens"
+V3_HF_ALLOW_PATTERNS: tuple[str, ...] = (
+    "bundle_manifest.json",
+    "shap_background.parquet",
+    "artifacts/**",
+)
 
 _V3_EXPLAINER_CACHE: list[dict[str, Any]] = []
 _MAX_CACHE = 4
@@ -374,15 +381,44 @@ def build_and_save_v3_bundle(
     return manifest_path
 
 
-def load_v3_bundle_checked(
-    bundle_path: Path,
-    verify_checksums: bool = True,
-    n_threads_per_fold: int = 2,
-) -> dict[str, Any]:
-    """Fail-fast loader for V3 pure-GBDT bundles (directory or bundle_manifest.json)."""
-    p = Path(bundle_path)
+def get_v3_hf_repo_id(repo_id: str | None = None) -> str:
+    """Resolve the Hugging Face Hub repository ID hosting the V3-C bundle."""
+    if repo_id is not None:
+        return repo_id.strip()
+    return os.environ.get("GLUCOLENS_V3_HF_REPO_ID", DEFAULT_HF_V3_REPO_ID).strip()
+
+
+def is_v3_auto_download_enabled() -> bool:
+    """Return True when Hugging Face auto-download is enabled and configured."""
+    flag = os.environ.get("GLUCOLENS_V3_AUTO_DOWNLOAD", "1").strip().lower()
+    if flag in {"0", "false", "no", "off"}:
+        return False
+    return bool(get_v3_hf_repo_id())
+
+
+def is_v3_bundle_complete(bundle_dir: Path = V3_BUNDLE_DIR) -> bool:
+    """Return True only if manifest parses cleanly and every listed file exists locally."""
+    bdir = Path(bundle_dir)
+    manifest_path = bdir / V3_MANIFEST_FILENAME
+    if not manifest_path.is_file():
+        return False
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if str(manifest.get("schema_version", "")) != SUPPORTED_V3_SCHEMA:
+            return False
+        files = manifest.get("files")
+        if not isinstance(files, dict) or not files:
+            return False
+        return all((bdir / rel_path).is_file() for rel_path in files)
+    except (OSError, json.JSONDecodeError, TypeError, KeyError):
+        return False
+
+
+def verify_v3_bundle_checksums(bundle_dir: Path = V3_BUNDLE_DIR) -> dict[str, Any]:
+    """Validate V3 manifest contract and SHA-256 checksums for every bundled file."""
+    p = Path(bundle_dir)
     manifest_path = p / V3_MANIFEST_FILENAME if p.is_dir() else p
-    bundle_dir = manifest_path.parent
+    bdir = manifest_path.parent
     if not manifest_path.is_file():
         raise FileNotFoundError(f"V3 bundle manifest not found: {manifest_path}")
 
@@ -406,17 +442,109 @@ def load_v3_bundle_checked(
     if compute_feature_schema_hash(feat_names) != str(manifest.get("feature_schema_hash", "")):
         raise BundleIntegrityError("V3 bundle feature_schema_hash mismatch.")
 
+    files = manifest.get("files")
+    if not isinstance(files, dict) or not files:
+        raise BundleIntegrityError("V3 bundle manifest contains no file checksums.")
+    for rel_path, meta in files.items():
+        fp = bdir / rel_path
+        if not fp.is_file():
+            raise BundleIntegrityError(f"Missing V3 bundle file: {fp}")
+        actual_sha = _sha256_file(fp)
+        if actual_sha != str(meta.get("sha256", "")):
+            raise BundleIntegrityError(
+                f"V3 bundle SHA-256 mismatch on {rel_path}: "
+                f"actual={actual_sha[:12]} != expected={str(meta.get('sha256', ''))[:12]}"
+            )
+    return manifest
+
+
+def download_v3_bundle_from_hf(
+    dest_dir: Path = V3_BUNDLE_DIR,
+    *,
+    repo_id: str | None = None,
+    revision: str | None = None,
+    token: str | bool | None = None,
+    force_download: bool = False,
+) -> Path:
+    """Download the V3-C bundle from Hugging Face Hub and verify every SHA-256 checksum."""
+    from huggingface_hub import snapshot_download
+
+    target_repo = get_v3_hf_repo_id(repo_id)
+    if not target_repo:
+        raise ValueError("Hugging Face repo_id for GlucoLens V3-C bundle cannot be empty.")
+    target_rev = revision or os.environ.get("GLUCOLENS_V3_HF_REVISION") or None
+
+    dest = Path(dest_dir)
+    dest.mkdir(parents=True, exist_ok=True)
+    snapshot_download(
+        repo_id=target_repo,
+        repo_type="model",
+        revision=target_rev,
+        local_dir=str(dest),
+        allow_patterns=list(V3_HF_ALLOW_PATTERNS),
+        token=token,
+        force_download=force_download,
+    )
+    verify_v3_bundle_checksums(dest)
+    return dest / V3_MANIFEST_FILENAME
+
+
+def ensure_v3_bundle_local(
+    bundle_dir: Path = V3_BUNDLE_DIR,
+    *,
+    repo_id: str | None = None,
+    revision: str | None = None,
+    allow_download: bool | None = None,
+    token: str | bool | None = None,
+) -> Path:
+    """Return local V3 manifest path, auto-downloading from Hugging Face only if incomplete."""
+    bdir = Path(bundle_dir)
+    if is_v3_bundle_complete(bdir):
+        return bdir / V3_MANIFEST_FILENAME
+    can_dl = is_v3_auto_download_enabled() if allow_download is None else bool(allow_download)
+    if can_dl:
+        return download_v3_bundle_from_hf(bdir, repo_id=repo_id, revision=revision, token=token)
+    raise FileNotFoundError(
+        f"V3 bundle incomplete or missing at {bdir} and auto-download is disabled."
+    )
+
+
+def load_v3_bundle_checked(
+    bundle_path: Path,
+    verify_checksums: bool = True,
+    n_threads_per_fold: int = 2,
+) -> dict[str, Any]:
+    """Fail-fast loader for V3 pure-GBDT bundles (directory or bundle_manifest.json)."""
+    p = Path(bundle_path)
+    manifest_path = p / V3_MANIFEST_FILENAME if p.is_dir() else p
+    bundle_dir = manifest_path.parent
     if verify_checksums:
-        for rel_path, meta in manifest.get("files", {}).items():
-            fp = join_relative_posix(bundle_dir, rel_path)
-            if not fp.is_file():
-                raise BundleIntegrityError(f"Missing V3 bundle file: {fp}")
-            actual_sha = _sha256_file(fp)
-            if actual_sha != str(meta.get("sha256", "")):
-                raise BundleIntegrityError(
-                    f"V3 bundle SHA-256 mismatch on {rel_path}: "
-                    f"actual={actual_sha[:12]} != expected={str(meta.get('sha256', ''))[:12]}"
-                )
+        manifest = verify_v3_bundle_checksums(manifest_path)
+        schema_ver = str(manifest["schema_version"])
+        feat_names = list(manifest["feature_names"])
+    else:
+        if not manifest_path.is_file():
+            raise FileNotFoundError(f"V3 bundle manifest not found: {manifest_path}")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        schema_ver = str(manifest.get("schema_version", ""))
+        if schema_ver != SUPPORTED_V3_SCHEMA:
+            raise BundleIntegrityError(
+                f"Unsupported V3 schema_version {schema_ver!r}; expected {SUPPORTED_V3_SCHEMA!r}."
+            )
+        if bool(manifest.get("has_torch_artifacts", False)):
+            raise BundleIntegrityError(
+                "V3 bundle contains PyTorch artifacts (Research-Only on Windows)."
+            )
+        class_order = tuple(int(c) for c in manifest.get("class_order", []))
+        if class_order != CLASS_IDS:
+            raise BundleIntegrityError(
+                f"Invalid class_order {list(class_order)}; expected [0, 1, 2]."
+            )
+        feat_names = list(manifest.get("feature_names", []))
+        if len(feat_names) != int(manifest.get("n_features", -1)):
+            raise BundleIntegrityError("V3 bundle feature count mismatch.")
+        if compute_feature_schema_hash(feat_names) != str(manifest.get("feature_schema_hash", "")):
+            raise BundleIntegrityError("V3 bundle feature_schema_hash mismatch.")
 
     pipeline = V3CommitteeServingPipeline(
         bundle_dir=bundle_dir, manifest=manifest, n_threads_per_fold=n_threads_per_fold

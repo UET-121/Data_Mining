@@ -13,7 +13,10 @@ import pytest
 from data_mining.bundle_v2 import BundleIntegrityError, load_model_bundle_checked
 from data_mining.bundle_v3 import (
     build_and_save_v3_bundle,
+    download_v3_bundle_from_hf,
+    ensure_v3_bundle_local,
     explain_v3_end_to_end,
+    is_v3_bundle_complete,
     load_v3_bundle_checked,
 )
 from data_mining.nhanes_clinical_v3 import ALLOWED_FEATURES_V3_C
@@ -203,3 +206,73 @@ def test_v3_bundle_roundtrip_routing_tamper_and_e2e_shap(tmp_path: Path) -> None
     (out_dir / any_rel).write_bytes(b"corrupted")
     with pytest.raises(BundleIntegrityError, match="SHA-256 mismatch"):
         load_v3_bundle_checked(manifest_p)
+
+
+def test_v3_bundle_completeness_and_auto_download_mocked(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import shutil
+
+    import huggingface_hub
+
+    recipe_path, df, ctx = _make_synth_v3_bundle(tmp_path)
+    src_bundle = tmp_path / "src_bundle"
+    build_and_save_v3_bundle(
+        recipe_path=recipe_path,
+        artifacts_dir=ctx["art_dir"],
+        artifacts_manifest_path=ctx["art_m_path"],
+        shap_background_df=df.iloc[:15],
+        out_dir=src_bundle,
+    )
+    assert is_v3_bundle_complete(src_bundle) is True
+
+    partial_dir = tmp_path / "partial_bundle"
+    partial_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src_bundle / "bundle_manifest.json", partial_dir / "bundle_manifest.json")
+    assert is_v3_bundle_complete(partial_dir) is False
+
+    # Auto-download disabled -> fail fast without calling Hub
+    monkeypatch.setenv("GLUCOLENS_V3_AUTO_DOWNLOAD", "0")
+    with pytest.raises(FileNotFoundError, match="auto-download is disabled"):
+        ensure_v3_bundle_local(partial_dir, repo_id="Dante1802/GlucoLens")
+
+    # Auto-download enabled -> downloads once and caches locally
+    monkeypatch.setenv("GLUCOLENS_V3_AUTO_DOWNLOAD", "1")
+    calls: list[dict] = []
+
+    def _fake_snapshot_download(**kwargs):
+        calls.append(kwargs)
+        dest = Path(kwargs["local_dir"])
+        shutil.copytree(src_bundle, dest, dirs_exist_ok=True)
+        return str(dest)
+
+    monkeypatch.setattr(huggingface_hub, "snapshot_download", _fake_snapshot_download)
+
+    manifest_out = ensure_v3_bundle_local(partial_dir, repo_id="Dante1802/GlucoLens")
+    assert manifest_out.is_file()
+    assert is_v3_bundle_complete(partial_dir) is True
+    assert len(calls) == 1
+    assert calls[0]["repo_id"] == "Dante1802/GlucoLens"
+    assert calls[0]["repo_type"] == "model"
+
+    loaded = load_v3_bundle_checked(partial_dir, verify_checksums=True)
+    loaded["pipeline"].close()
+
+    # Second call sees complete local bundle -> zero redundant Hub calls
+    ensure_v3_bundle_local(partial_dir, repo_id="Dante1802/GlucoLens")
+    assert len(calls) == 1
+
+    # Tampered downloaded file fails SHA-256 verification immediately
+    bad_dir = tmp_path / "tampered_download"
+
+    def _fake_corrupt_download(**kwargs):
+        dest = Path(kwargs["local_dir"])
+        shutil.copytree(src_bundle, dest, dirs_exist_ok=True)
+        bg = dest / "shap_background.parquet"
+        bg.write_bytes(bg.read_bytes() + b"corrupt")
+        return str(dest)
+
+    monkeypatch.setattr(huggingface_hub, "snapshot_download", _fake_corrupt_download)
+    with pytest.raises(BundleIntegrityError, match="SHA-256 mismatch"):
+        download_v3_bundle_from_hf(bad_dir, repo_id="Dante1802/GlucoLens")

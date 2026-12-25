@@ -21,8 +21,11 @@ import streamlit as st
 
 from data_mining.bundle_v3 import (
     V3_BUNDLE_DIR,
-    V3_MANIFEST_FILENAME,
+    ensure_v3_bundle_local,
     explain_v3_end_to_end,
+    get_v3_hf_repo_id,
+    is_v3_auto_download_enabled,
+    is_v3_bundle_complete,
     load_v3_bundle_checked,
 )
 from data_mining.config import CLASS_IDS, REPORTS_DIR
@@ -493,6 +496,11 @@ def format_v3_feature_value(col: str, value: float | None) -> str:
     return f"{formatted} {unit}".strip()
 
 
+def is_v3_bundle_local() -> bool:
+    """Kiểm tra toàn bộ tệp trong manifest của bundle V3-C đã có sẵn trên đĩa."""
+    return is_v3_bundle_complete(V3_BUNDLE_DIR)
+
+
 def is_v3_bundle_available() -> bool:
     """Kiểm tra manifest và toàn bộ tệp trọng số/nền của bundle V3-C có sẵn trên đĩa."""
     manifest_path = V3_BUNDLE_DIR / V3_MANIFEST_FILENAME
@@ -509,10 +517,20 @@ def is_v3_bundle_available() -> bool:
         return False
     return all(join_relative_posix(V3_BUNDLE_DIR, rel_path).is_file() for rel_path in files)
 
+def get_v3_bundle_repo_id() -> str:
+    """Trả về repo ID Hugging Face dùng để tự động tải bundle V3-C."""
+    return get_v3_hf_repo_id()
 
-@st.cache_resource(show_spinner="Đang tải Model V3-C (48 mô hình GBDT chuẩn NHANES)...")
+
+@st.cache_resource(
+    show_spinner=(
+        "Đang tải Model V3-C (48 mô hình GBDT chuẩn NHANES; "
+        "tự động tải từ Hugging Face nếu chưa có trên máy)..."
+    )
+)
 def load_v3_bundle() -> dict[str, Any]:
-    """Nạp lười (lazy-load) bundle V3-C thuần CPU kèm kiểm tra checksum SHA-256."""
+    """Nạp lười (lazy-load) bundle V3-C thuần CPU; tự động tải từ Hugging Face nếu thiếu."""
+    ensure_v3_bundle_local(V3_BUNDLE_DIR)
     return load_v3_bundle_checked(V3_BUNDLE_DIR, verify_checksums=True)
 
 
